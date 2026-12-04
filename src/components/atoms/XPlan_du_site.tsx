@@ -140,6 +140,10 @@ const sections = [
         href: '/guide-utile-gyroroue#navi',
       },
       { label: '😉 Savoir en vrac', href: '/guide-utile-gyroroue#vrac' },
+      {
+        label: '💸 Revente occasion',
+        href: '/guide-utile-gyroroue#vente_occasion',
+      },
     ],
   },
   {
@@ -236,8 +240,9 @@ export default function Page() {
         <p className="text-sm text-justify">
           <strong>Bonheur Sur Seine</strong> est un site indépendant dédié à la
           gyroroue et à la mobilité électrique. Tu y trouveras guides, tests,
-          retours d’expérience et conseils pratiques pour bien choisir,
-          entretenir et rouler en toute sécurité.
+          retours d&apos;expérience, conseils pratiques et les bases
+          indispensables pour apprendre, débuter, choisir, entretenir et rouler
+          sereinement en France.
         </p>
         <p className="mt-3 text-sm text-justify">
           Pour contribuer, participer et soutenir mon travail, rejoins-moi sur

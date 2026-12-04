@@ -1,13 +1,12 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
-import { notFound } from 'next/navigation'
 
-// import CountTimer from '../components/atoms/CounTimer'
-//import FinishSection from '@/src/components/atoms/Accueil_FinishSection'
-import Hero from '@/src/components/atoms/Accueil_Hero'
-import Quote_financement from '@/src/components/atoms/Accueil_block_CTA'
+import YouTubeSubscribeButton from '@/src/components/atoms/Accueil_abonnement'
+import Quote_Accueil_block_CTA from '@/src/components/atoms/Accueil_block_CTA'
 
-import { createClient } from '@/prismicio'
+import accueil2 from '@/public/BonheurSurSeine_accueil_logo.png'
+import accueil1 from '@/public/BonheurSurSeine_accueil_photo.avif'
 
 export const metadata: Metadata = {
   title: 'Bonheur Sur Seine - Vidéaste et Spécialiste Gyroroues',
@@ -18,20 +17,74 @@ export const metadata: Metadata = {
   },
 }
 export default async function Page() {
-  const client = createClient()
-  const accueil = await client.getSingle('accueil').catch(() => notFound())
-
   return (
     <section className="mx-auto max-w-2xl md:max-w-6xl lg:max-w-7xl px-2 sm:px-4 md:px-6 lg:px-8 text-gray-900 dark:text-white mb-8 space-y-4">
       {/*----------------------------------------------*/}
-      {/*            CONTENU PRISMIC + PHOTO           */}
+      {/*            TEXTE ACCUEIL +  PHOTO            */}
       {/*----------------------------------------------*/}
-      <Hero
-        photo_back={accueil.data.photo_back}
-        photo_front={accueil.data.photo_front}
-        text={accueil.data.text}
-        titre={accueil.data.titre}
-      />
+
+      <section className="mx-auto px-4 md:px-6 lg:px-8 mt-8 mb-2 sm:mb-4 md:mb-8 lg:mb-10">
+        <div className="flex flex-wrap justify-between">
+          <aside className="flex w-full md:w-5/12 lg:w-1/3 flex-col justify-center">
+            <h1 className="text-3xl font-bold">Salut à toi !</h1>
+            <div className="space-y-2">
+              <p>
+                Bienvenue dans le monde passionnant de{' '}
+                <span className="font-bold">la mobilité électrique</span>, là où{' '}
+                <span className="font-bold">gyroroues</span> et{' '}
+                <span className="font-bold">monoroues électriques</span> sont
+                les vedettes incontestées.
+              </p>
+              <p>
+                <span className="font-bold">Je partage ici mon expérience</span>
+                &nbsp;: mes reviews, mes tests, mes conseils pratiques et mes
+                réflexions pour t&apos;aider à bien choisir et à rouler
+                sereinement.
+              </p>
+              <p>
+                Tu y découvriras des contenus complémentaires à{' '}
+                <Link
+                  href="https://www.youtube.com/@BonheurSurSeine"
+                  className="link-style font-bold hover:text-cyan-700 dark:hover:text-cyan-200"
+                >
+                  ma chaine YouTube Bonheur sur Seine
+                </Link>
+                , et plein d&apos;autres informations exclusives difficiles à
+                partager sur les réseaux !
+              </p>
+            </div>
+            {/* Bouton S'abonner YouTube */}
+            <div className="flex justify-center py-2">
+              <YouTubeSubscribeButton channelUrl="https://www.youtube.com/@BonheurSurSeine?sub_confirmation=1" />
+            </div>
+          </aside>
+
+          <aside className="mt-2 flex w-full relative md:w-7/12 lg:w-2/3 h-[200px] sm:h-[300px] md:h-[500px] lg:h-[400px]">
+            {/* Image de Derrière */}
+            <div className="absolute inset-0 lg:m-10 overflow-hidden rounded-lg shadow-lg w-full h-full lg:min-w-full">
+              <Image
+                src={accueil1}
+                alt=""
+                className="object-cover"
+                fill
+                priority
+                sizes="(max-width: 768px) 100vw, 66vw"
+              />
+            </div>
+
+            {/* Image de Devant */}
+            <div className="z-10 relative w-1/4 md:w-1/3 lg:w-1/6 aspect-square lg:ml-12 mt-auto mb-2">
+              <Image
+                src={accueil2}
+                alt=""
+                className="object-cover rounded-full"
+                fill
+                sizes="(max-width: 768px) 30vw, 20vw"
+              />
+            </div>
+          </aside>
+        </div>
+      </section>
 
       {/*----------------------------------------------*/}
       {/*             BLOC MENUS                       */}
@@ -43,7 +96,7 @@ export default async function Page() {
           <strong>curieux, aux débutants et aux passionnés</strong>.
         </p>
         <p className="mt-2 text-left font-bold">Que souhaites-tu faire ?</p>
-        <div className="mt-1 mb-3 grid mx-3 grid-cols-2 sm:grid-cols-3 gap-3 text-center">
+        <div className="mt-3 mb-3 grid mx-3 grid-cols-2 sm:grid-cols-3 gap-3 text-center">
           <Link
             href="/apprendre-gyroroue"
             className="px-1 py-2 rounded-lg font-semibold bg-white hover:bg-cyan-200 dark:bg-cyan-800 shadow dark:hover:bg-cyan-700 transition-all duration-100 hover:scale-105 flex items-center justify-center"
@@ -89,6 +142,13 @@ export default async function Page() {
             plus loin
           </Link>
         </div>
+        <Link
+          href="/boite-a-idees"
+          className="mx-3 flex items-center justify-center rounded-lg bg-white hover:bg-cyan-200 px-4 py-3 text-center font-semibold transition-colors
+            dark:bg-cyan-800 shadow dark:hover:bg-cyan-700"
+        >
+          💡 Proposer des idées et voter
+        </Link>
       </div>
 
       {/*----------------------------------------------*/}
@@ -123,7 +183,7 @@ export default async function Page() {
         </p>
       </section>
 
-      <Quote_financement />
+      <Quote_Accueil_block_CTA />
 
       {/*----------------------------------------------*/}
       {/*            English content                   */}

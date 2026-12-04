@@ -7,16 +7,12 @@ import { FiInstagram } from 'react-icons/fi'
 import Image from 'next/image'
 import Link from 'next/link'
 
-//import { Article } from '@/src/components/molecules/Article1'
 import { DoubleColumn } from '@/src/components/molecules/DoubleColumns'
 
-//import { FooterColumn } from '@/src/components/molecules/FooterColumn'
 import logo from '@/public/quote_foot/BonheurSurSeine_logo.png'
 import Discord from '@/public/quote_foot/Discord.png'
 import Patreon from '@/public/quote_foot/Patreon.svg'
 import Tipeee from '@/public/quote_foot/Tipeee.svg'
-
-//import dix31 from '@/public/white_DIX31.png'
 
 export function Footer() {
   const currentYear = new Date().getFullYear()
@@ -67,24 +63,16 @@ export function Footer() {
                   {/*---------------------------------------------*/}
                   <Tooltip
                     showArrow={true}
-                    color="default"
-                    content="Patreon"
+                    color={'danger'}
+                    content="Instagram"
                     className="bg-white text-red-600 hover:text-red-500 flex items-center rounded-xl p-0.5"
                   >
                     <Link
-                      href="https://www.patreon.com/c/BonheursurSeine"
+                      href="https://www.instagram.com/bonheursurseine/"
                       target="_blank"
-                      className="flex items-center rounded-2xl p-1 transition-transform transform hover:scale-110"
+                      className="text-rose-500 hover:text-rose-400 flex items-center justify-center rounded-2xl p-1 transition-transform transform hover:scale-110"
                     >
-                      <picture className="w-8 h-8">
-                        <Image
-                          alt="Patreon logo"
-                          src={Patreon}
-                          width={32} // 👈 Ajouté pour Next.js
-                          height={32} // 👈 Ajouté pour Next.js
-                          className="opacity-80 hover:opacity-100 w-auto h-auto"
-                        />
-                      </picture>
+                      <FiInstagram size={32} />
                     </Link>
                   </Tooltip>
 
@@ -113,16 +101,24 @@ export function Footer() {
                   {/*---------------------------------------------*/}
                   <Tooltip
                     showArrow={true}
-                    color={'danger'}
-                    content="Instagram"
+                    color="default"
+                    content="Patreon"
                     className="bg-white text-red-600 hover:text-red-500 flex items-center rounded-xl p-0.5"
                   >
                     <Link
-                      href="https://www.instagram.com/bonheursurseine/"
+                      href="https://www.patreon.com/c/BonheursurSeine"
                       target="_blank"
-                      className="text-rose-500 hover:text-rose-400 flex items-center justify-center rounded-2xl p-1 transition-transform transform hover:scale-110"
+                      className="flex items-center rounded-2xl p-1 transition-transform transform hover:scale-110"
                     >
-                      <FiInstagram size={32} />
+                      <picture className="w-8 h-8">
+                        <Image
+                          alt="Patreon logo"
+                          src={Patreon}
+                          width={32} // 👈 Ajouté pour Next.js
+                          height={32} // 👈 Ajouté pour Next.js
+                          className="opacity-80 hover:opacity-100 w-auto h-auto"
+                        />
+                      </picture>
                     </Link>
                   </Tooltip>
 
