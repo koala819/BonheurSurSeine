@@ -25,7 +25,10 @@ export default function Page() {
       </div>
 
       {/* 🧑‍💻 À propos */}
-      <section className="max-w-6xl mx-auto bg-green-50 border border-green-100 rounded-2xl p-6 md:p-8 shadow-sm dark:bg-green-950/40 dark:border-green-800">
+      <section
+        className="max-w-6xl mx-auto bg-green-50 border border-green-100 rounded-2xl p-6 md:p-8 shadow-sm dark:bg-green-950/40 dark:border-green-800"
+        id="projet"
+      >
         <h2 className="text-2xl font-semibold mb-2">🧑‍💻 À propos</h2>
         <p className="text-sm text-justify">
           <strong>Bonheur Sur Seine </strong>est un site indépendant dédié à la

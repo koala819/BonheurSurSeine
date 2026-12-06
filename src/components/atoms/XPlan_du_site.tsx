@@ -7,11 +7,17 @@ const sections = [
     title: 'Accueil',
     items: [
       { label: '🏠 Présentation', href: '/' },
+      { label: 'ℹ️ Le projet', href: '/#projet' },
       {
         label: '📹 Chaîne YouTube',
-        href: 'https://www.youtube.com/c/BonheursurSeine',
+        href: 'https://www.youtube.com/@BonheurSurSeine',
+        isExternal: true,
       },
-      { label: 'ℹ️ Le projet', href: '/#projet' },
+      {
+        label: '📷 Instagram',
+        href: 'https://www.instagram.com/bonheursurseine/',
+        isExternal: true,
+      },
     ],
   },
   {
@@ -28,7 +34,39 @@ const sections = [
     title: 'Profiter des Codes Promo',
     items: [
       { label: '🛒 Boutiques & Partenaires', href: '/codes-promo' },
-      { label: '🏷️ Codes promo & Réductions', href: '/codes-promo' },
+      {
+        label: '🏷️ Codes promo & Réductions',
+        href: '/codes-promo#grille_partenaires',
+      },
+    ],
+  },
+  {
+    title: 'Tout savoir sur la gyroroue',
+    items: [
+      {
+        label: '📚 Tout savoir sur la gyroroue',
+        href: '/tout-savoir-gyroroue',
+      },
+    ],
+  },
+  {
+    title: 'Boîte à idées',
+    items: [
+      { label: '💡 Proposer une idée', href: '/boite-a-idees#proposition' },
+      { label: '🗳️ Participer', href: '/boite-a-idees#parcourir' },
+    ],
+  },
+  {
+    title: 'Vidéos YouTube',
+    items: [{ label: '📺 Vidéos YouTube', href: '/videos-youtube' }],
+  },
+  {
+    title: "Le p'tit Dico du Bonheur",
+    items: [
+      {
+        label: "📖 Le p'tit Dico du Bonheur",
+        href: '/le-petit-dico-bonheur',
+      },
     ],
   },
   {
@@ -81,7 +119,7 @@ const sections = [
     ],
   },
   {
-    title: "L'essentiel pour bien démarrer",
+    title: "L'essentiel pour débuter",
     items: [
       { label: '📦 Le premier déballage', href: '/debuter-gyroroue#deballage' },
       { label: '📱 Les applications', href: '/debuter-gyroroue#applis' },
@@ -108,10 +146,6 @@ const sections = [
         href: '/guide-utile-gyroroue#infocles',
       },
       {
-        label: "📖 Le p'tit Dico du Bonheur",
-        href: '/guide-utile-gyroroue#dico',
-      },
-      {
         label: '⚡ Batterie - fonctionnement, autonomie',
         href: '/guide-utile-gyroroue#batterie',
       },
@@ -136,32 +170,41 @@ const sections = [
         href: '/guide-utile-gyroroue#suspension_reglages',
       },
       {
-        label: '🛣️ Trouver son chemin - applis GPS & cartes',
+        label: '🛣️ Se déplacer - applis GPS & cartes',
         href: '/guide-utile-gyroroue#navi',
       },
       { label: '😉 Savoir en vrac', href: '/guide-utile-gyroroue#vrac' },
       {
-        label: '💸 Revente occasion',
+        label: "💸 Achat/Vente d'occasion",
         href: '/guide-utile-gyroroue#vente_occasion',
       },
     ],
   },
   {
-    title: 'Soutenir',
+    title: 'Soutenir Bonheur Sur Seine',
     items: [
       {
-        label: '💬 Donner ton avis',
-        href: '/mille-merci#tonavis',
+        label: '💝 Soutenir le projet',
+        href: '/mille-merci#soutien',
       },
       {
-        label: '💲 Financement (Tipeee, Patreon, etc.)',
+        label: '💲 Soutenir sur Tipeee',
         href: 'https://fr.tipeee.com/bonheur-sur-seine',
+        isExternal: true,
+      },
+      {
+        label: '💲 Soutenir sur Patreon',
+        href: 'https://www.patreon.com/c/BonheursurSeine',
         isExternal: true,
       },
       {
         label: '🌐 Rejoindre le Discord',
         href: 'https://discord.com/invite/Jhgw7C96Jf',
         isExternal: true,
+      },
+      {
+        label: '💬 Donner ton avis',
+        href: '/mille-merci#tonavis',
       },
       { label: '🙏 Remerciements', href: '/mille-merci#copains' },
     ],
@@ -170,6 +213,7 @@ const sections = [
     title: 'Autres informations',
     items: [
       { label: '⚖️ Mentions légales', href: '/mentions' },
+      { label: '🗺️ Plan du site', href: '/plan-du-site' },
       {
         label: '#️⃣ Plan du site XML (Sitemap)',
         href: '/sitemap.xml',
@@ -180,15 +224,7 @@ const sections = [
 
 export default function Page() {
   return (
-    <div className="py-10 px-4 sm:px-6 lg:px-8 space-y-8">
-      <h1 className="">Plan du site</h1>
-
-      <header className="max-w-6xl mx-auto text-center">
-        <p className="text-sm text-gray-500 mt-1">
-          Navigation, recherche & accès rapides à toutes les rubriques du site
-        </p>
-      </header>
-
+    <div className="space-y-8">
       {/* 🔍 Recherche Google sur tout le site */}
       <form
         onSubmit={(e) => {
@@ -200,7 +236,7 @@ export default function Page() {
               '_blank',
             )
         }}
-        className="max-w-2xl mx-auto"
+        className="max-w-2xl mx-auto my-8"
       >
         <input
           type="search"
@@ -232,23 +268,6 @@ export default function Page() {
             </ul>
           </div>
         ))}
-      </section>
-
-      {/* 🧑‍💻 À propos */}
-      <section className="max-w-6xl mx-auto bg-green-50 border border-green-100 rounded-2xl p-6 md:p-8 shadow-sm dark:bg-green-950/40 dark:border-green-800">
-        <h2 className="text-2xl font-semibold mb-2">🧑‍💻 À propos</h2>
-        <p className="text-sm text-justify">
-          <strong>Bonheur Sur Seine</strong> est un site indépendant dédié à la
-          gyroroue et à la mobilité électrique. Tu y trouveras guides, tests,
-          retours d&apos;expérience, conseils pratiques et les bases
-          indispensables pour apprendre, débuter, choisir, entretenir et rouler
-          sereinement en France.
-        </p>
-        <p className="mt-3 text-sm text-justify">
-          Pour contribuer, participer et soutenir mon travail, rejoins-moi sur
-          Tipeee ou Patreon. Tu peux aussi rejoindre la communauté sur le
-          serveur Discord.
-        </p>
       </section>
     </div>
   )
