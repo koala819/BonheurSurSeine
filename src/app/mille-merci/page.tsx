@@ -1,7 +1,11 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
-import Contact from '@/src/components/atoms/Merci_1'
+import Merci_Accueil from '@/src/components/atoms/Merci_0Accueil'
+import RatingStars from '@/src/components/atoms/Merci_1RatingStars'
+import PageMerci from '@/src/components/atoms/Merci_2Remercier'
+import Quote_financement from '@/src/components/molecules/Block_CallToAction'
+import { TitrePageHeader } from '@/src/components/molecules/TitrePages'
 
 import { createClient } from '@/prismicio'
 
@@ -25,9 +29,31 @@ export default async function Page() {
   )
 
   return (
-    <Contact
-      // text={contact.data.phrase}
-      friends={sortedFriends}
-    />
+    <div className="py-10 px-2 sm:px-4 md:px-6 lg:px-8">
+      <TitrePageHeader
+        eyebrow="MERCI LES COPAINS !!!"
+        title="Soutenir Bonheur Sur Seine"
+      />
+      <p className="mx-auto max-w-5xl"></p>
+
+      {/* ACCUEIL*/}
+      <div className="mx-auto max-w-5xl scroll-mt-36 mb-6" id="accueil">
+        <Merci_Accueil />
+      </div>
+      {/* BLOCK CTA*/}
+      <div className="scroll-mt-36 my-6" id="soutien">
+        <Quote_financement />
+      </div>
+
+      {/* BLOCK CTA*/}
+      <div className="scroll-mt-36 my-6" id="tonavis">
+        <RatingStars />
+      </div>
+
+      {/* BLOC REMERCIEMENT COPAINS*/}
+      <div className="scroll-mt-36 mt-8" id="copains">
+        <PageMerci friends={sortedFriends} />
+      </div>
+    </div>
   )
 }
