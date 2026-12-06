@@ -1,55 +1,54 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 
-import { VideoSuggestions } from '@/src/components/atoms/Idées_1Boite'
+import { BoiteAIdees } from '@/src/components/atoms/Boite_à_Idées'
 
-import { createClient } from '@/prismicio'
+import image_idées from '@/public/5.boite-a-idées/boite-a-idees-illustration(light).jpg'
 
 export const metadata: Metadata = {
-  title: 'Boîte à idées vidéo - Bonheur Sur Seine',
+  title: 'Boîte à idées - Bonheur Sur Seine',
   description:
-    'Propose un sujet de vidéo autour de la gyroroue, découvre les idées déjà suggérées et vote pour les prochaines vidéos.',
+    'Propose un sujet de vidéo autour de la gyroroue et vote pour les prochaines vidéos.',
   alternates: {
     canonical: `${process.env.CLIENT_URL}/boite-a-idees`,
   },
 }
 
-export default async function Page() {
-  const prismicClient = createClient()
-  const publishedVideos: {
-    id: string
-    title: string
-    url: string
-    date: string | null
-  }[] = []
+export default function Page() {
+  return (
+    <div className="py-10 px-2 sm:px-4 md:px-6 lg:px-8">
+      {/***********************************************************************/}
+      {/* HEADER PARTICULIER POUR IMAGE */}
+      <header className="mx-auto max-w-5xl text-left">
+        <div className="w-full items-center gap-2 md:gap-10 grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(220px,0.65fr)] ">
+          <div>
+            <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-cyan-700 dark:text-cyan-300">
+              Participe à la vie de la chaîne
+            </p>
+            <h1>Boîte à idées</h1>
+            <p className="max-w-2xl">
+              Quel sujet aimerais-tu voir en vidéo&nbsp;? <br />
+              Propose ton idée et/ou vote pour les thèmes qui
+              t&apos;intéressent. Les propositions qui obtiennent le plus de
+              votes pourront se transformer en vidéo Bonheur Sur Seine.
+            </p>
+          </div>
+          <Image
+            alt=""
+            aria-hidden="true"
+            className="mx-auto h-auto w-full max-w-[280px] md:max-w-[320px]"
+            height={260}
+            priority
+            src={image_idées}
+            width={360}
+          />
+        </div>
+      </header>
 
-  let page = 1
-  let hasMorePages = true
-
-  while (hasMorePages) {
-    const result = await prismicClient.getByType('gyroroue', {
-      page,
-      pageSize: 100,
-    })
-
-    for (const document of result.results) {
-      const url = document.data.lien_video_youtube.url
-      if (!url) continue
-
-      const title = [document.data.constructeur, document.data.modele]
-        .filter(Boolean)
-        .join(' ')
-
-      publishedVideos.push({
-        id: document.id,
-        title: title || 'Vidéo Bonheur Sur Seine',
-        url,
-        date: document.data.date,
-      })
-    }
-
-    hasMorePages = result.next_page !== null
-    page += 1
-  }
-
-  return <VideoSuggestions publishedVideos={publishedVideos} />
+      {/***********************************************************************/}
+      <div className="mt-8">
+        <BoiteAIdees />
+      </div>
+    </div>
+  )
 }

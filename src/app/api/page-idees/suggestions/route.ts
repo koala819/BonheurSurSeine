@@ -1,13 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server'
 
-import client from '@/src/lib/turso'
 import {
   VOTER_COOKIE,
   ensureVideoSuggestionsDb,
   hashApprovalToken,
   hashVoterId,
   isValidVoterId,
-} from '@/src/lib/video-suggestions'
+} from '@/src/lib/page-idees-suggestions'
+import client from '@/src/lib/turso'
 import { randomBytes, randomUUID } from 'node:crypto'
 import nodemailer from 'nodemailer'
 
@@ -93,7 +93,10 @@ function getMailConfig(): MailConfig {
       password: password!,
       host: host!,
       port,
-      approvalBaseUrl: new URL('/api/suggestions/approve', parsedSiteUrl),
+      approvalBaseUrl: new URL(
+        '/api/page-idees/suggestions/approve',
+        parsedSiteUrl,
+      ),
     }
   } catch {
     return {
@@ -120,8 +123,8 @@ export async function GET(request: NextRequest) {
         s.created_at,
         COUNT(v.suggestion_id) AS votes,
         MAX(CASE WHEN v.voter_hash = ? THEN 1 ELSE 0 END) AS has_voted
-      FROM video_suggestions s
-      LEFT JOIN video_suggestion_votes v ON v.suggestion_id = s.id
+      FROM boite_a_idees_liste s
+      LEFT JOIN boite_a_idees_vote v ON v.suggestion_id = s.id
       WHERE s.approved = 1
       GROUP BY s.id
       ORDER BY votes DESC, s.created_at DESC
@@ -216,7 +219,7 @@ export async function POST(request: NextRequest) {
   const duplicate = await client.execute({
     sql: `
       SELECT id
-      FROM video_suggestions
+      FROM boite_a_idees_liste
       WHERE lower(title) = lower(?)
       LIMIT 1
     `,
@@ -241,7 +244,7 @@ export async function POST(request: NextRequest) {
   const voterHash = hashVoterId(voterId)
   const submissionLimit = await client.execute({
     sql: `
-      INSERT INTO video_suggestion_submission_limits (voter_hash)
+      INSERT INTO boite_a_idees_limite_envois (voter_hash)
       VALUES (?)
       ON CONFLICT (voter_hash) DO UPDATE
         SET submitted_at = CURRENT_TIMESTAMP
@@ -263,7 +266,7 @@ export async function POST(request: NextRequest) {
   try {
     const inserted = await client.execute({
       sql: `
-        INSERT INTO video_suggestions (title, description)
+        INSERT INTO boite_a_idees_liste (title, description)
         VALUES (?, ?)
         RETURNING id
       `,
@@ -283,7 +286,7 @@ export async function POST(request: NextRequest) {
 
     await client.execute({
       sql: `
-        INSERT INTO video_suggestion_approval_tokens (
+        INSERT INTO boite_a_idees_token_validation (
           suggestion_id,
           token_hash,
           expires_at
@@ -326,17 +329,17 @@ export async function POST(request: NextRequest) {
 
     if (suggestionId > 0) {
       await client.execute({
-        sql: 'DELETE FROM video_suggestion_approval_tokens WHERE suggestion_id = ?',
+        sql: 'DELETE FROM boite_a_idees_token_validation WHERE suggestion_id = ?',
         args: [suggestionId],
       })
       await client.execute({
-        sql: 'DELETE FROM video_suggestions WHERE id = ? AND approved = 0',
+        sql: 'DELETE FROM boite_a_idees_liste WHERE id = ? AND approved = 0',
         args: [suggestionId],
       })
     }
 
     await client.execute({
-      sql: 'DELETE FROM video_suggestion_submission_limits WHERE voter_hash = ?',
+      sql: 'DELETE FROM boite_a_idees_limite_envois WHERE voter_hash = ?',
       args: [voterHash],
     })
 
