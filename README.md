@@ -79,6 +79,22 @@ MAIL_USER
 
     Set the username or email address of the email account used to send emails.
 
+TURSO_DATABASE_URL and TURSO_AUTH_TOKEN
+
+    Set the URL and authentication token for the existing database-rating database, used for ratings, reviews, and suggestions.
+
+TURSO_YOUTUBE_DATABASE_URL and TURSO_YOUTUBE_AUTH_TOKEN
+
+    Set the URL and authentication token for the separate Turso database named database-youtube-videos. The YouTube video cache is stored there.
+
+YOUTUBE_API_KEY
+
+    Set a server-side Google API key with YouTube Data API v3 enabled. It is used to list the videos on the Bonheur Sur Seine channel.
+
+BATCH_LISTE_YTBE_SECRET
+
+    Set a random secret used to authorize the scheduled YouTube video cache refresh batch at `/api/videos-youtube/batch_liste_ytbe`. Vercel invokes the batch on Fridays at 20:00 and 21:00 UTC; it refreshes only at 22:00 Europe/Paris, accounting for daylight saving time. Add this variable to `.env.local` and Vercel project settings.
+
 ## 🚀 Run Locally
 
 1.Clone the StarterPack repository:

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 
 import PlanDuSiteClient from '@/src/components/atoms/XPlan_du_site'
+import { TitrePageHeader } from '@/src/components/molecules/TitrePages'
 
 export const metadata: Metadata = {
   title: 'Rechercher dans le site Bonheur Sur Seine',
@@ -11,5 +12,34 @@ export const metadata: Metadata = {
   },
 }
 export default function Page() {
-  return <PlanDuSiteClient />
+  return (
+    <div className="py-10 px-2 sm:px-4 md:px-6 lg:px-8">
+      <TitrePageHeader eyebrow="Navigation" title="Plan du site" />
+      <p className="mx-auto max-w-5xl text-gray-500">
+        Navigation, recherche & accès rapides à toutes les rubriques du site
+        Bonheur Sur Seine.
+      </p>
+
+      <div className="space-y-8">
+        <PlanDuSiteClient />
+      </div>
+
+      {/* 🧑‍💻 À propos */}
+      <section className="max-w-6xl mx-auto bg-green-50 border border-green-100 rounded-2xl p-6 md:p-8 shadow-sm dark:bg-green-950/40 dark:border-green-800">
+        <h2 className="text-2xl font-semibold mb-2">🧑‍💻 À propos</h2>
+        <p className="text-sm text-justify">
+          <strong>Bonheur Sur Seine </strong>est un site indépendant dédié à la
+          gyroroue et à la mobilité électrique. Tu y trouveras guides, tests,
+          retours d&apos;expérience, conseils pratiques et les bases
+          indispensables pour apprendre, débuter, choisir, entretenir et rouler
+          sereinement en France.
+        </p>
+        <p className="mt-3 text-sm text-justify">
+          Pour contribuer, participer et soutenir mon travail, rejoins-moi sur
+          Tipeee ou Patreon. Tu peux aussi rejoindre la communauté sur le
+          serveur Discord.
+        </p>
+      </section>
+    </div>
+  )
 }

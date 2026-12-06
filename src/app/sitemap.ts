@@ -13,9 +13,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1.0,
     },
     {
+      url: `${process.env.CLIENT_URL}/boite-a-idees`,
+      lastModified: new Date(),
+      priority: 0.7,
+    },
+    {
+      url: `${process.env.CLIENT_URL}/videos-youtube`,
+      lastModified: new Date(),
+      priority: 0.7,
+    },
+    {
       url: `${process.env.CLIENT_URL}/codes-promo`,
       lastModified: new Date(),
       priority: 1.0,
+    },
+    {
+      url: `${process.env.CLIENT_URL}/tout-savoir-gyroroue`,
+      lastModified: new Date(),
+      priority: 0.9,
     },
     {
       url: `${process.env.CLIENT_URL}/apprendre-gyroroue`,
@@ -36,6 +51,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${process.env.CLIENT_URL}/guide-utile-gyroroue`,
       lastModified: new Date(),
       priority: 0.9,
+    },
+    {
+      url: `${process.env.CLIENT_URL}/le-petit-dico-bonheur`,
+      lastModified: new Date(),
+      priority: 0.8,
     },
     {
       url: `${process.env.CLIENT_URL}/mille-merci`,

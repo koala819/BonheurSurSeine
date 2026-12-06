@@ -15,6 +15,7 @@ const nextConfig = {
       { protocol: 'https', hostname: 'lh6.googleusercontent.com' },
       { protocol: 'https', hostname: 'images.prismic.io' },
       { protocol: 'https', hostname: 'bonheursurseine.cdn.prismic.io' },
+      { protocol: 'https', hostname: 'i.ytimg.com' },
       { protocol: 'https', hostname: 's2.wklcdn.com' },
       { protocol: 'https', hostname: 's0.wklcdn.com' },
       { protocol: 'https', hostname: 'avatars.githubusercontent.com' },

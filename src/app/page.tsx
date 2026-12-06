@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 
-import YouTubeSubscribeButton from '@/src/components/atoms/Accueil_abonnement'
-import Quote_Accueil_block_CTA from '@/src/components/atoms/Accueil_block_CTA'
+import Quote_Accueil_block_CTA from '@/src/components/molecules/Block_CallToAction'
+import YouTubeSubscribeButton from '@/src/components/molecules/Boutton_abonnement'
 
 import accueil2 from '@/public/BonheurSurSeine_accueil_logo.png'
 import accueil1 from '@/public/BonheurSurSeine_accueil_photo.avif'
@@ -160,7 +160,7 @@ export default async function Page() {
           ➡️ <strong>Un terme trop technique&nbsp;?</strong> <br />
           &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Découvre{' '}
           <Link
-            href="/guide-utile-gyroroue#dico"
+            href="/le-petit-dico-bonheur"
             className="link-style font-bold hover:text-cyan-700 dark:hover:text-cyan-200"
           >
             Le P&apos;tit Dico du Bonheur
