@@ -28,11 +28,11 @@ export function ToutSavoirPageDico() {
             Le p&apos;tit Dico du Bonheur
           </span>
           <span className="mt-2 max-w-xl text-sm leading-relaxed text-slate-200 sm:text-base">
-            Des explications simples et concises des mots et expressions
-            utilisés dans l&apos;univers de la roue électrique.
+            Des définitions claires et concises pour maîtriser le vocabulaire de
+            la roue électrique.
           </span>
           <span className="mt-5 inline-flex items-center gap-2 rounded-lg bg-cyan-300 px-4 py-2 text-sm font-bold text-slate-950 transition-colors group-hover:bg-cyan-200">
-            Découvrir le dico
+            Découvre le dico
             <span
               aria-hidden="true"
               className="inline-block transition-transform group-hover:translate-x-1"

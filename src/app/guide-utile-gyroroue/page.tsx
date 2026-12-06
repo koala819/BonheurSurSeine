@@ -9,8 +9,7 @@ import Vrac from '@/src/components/atoms/SavoirUtile_5Vrac'
 import { TitrePageHeader } from '@/src/components/molecules/TitrePages'
 
 export const metadata: Metadata = {
-  title:
-    'Gyroroue – Comment fonctionne la monoroue électrique (tout savoir sur la gyroroue)',
+  title: 'Gyroroue – Comment fonctionne une monoroue électrique ?',
   description:
     'Guide et Infos Pratiques. Comprenez le fonctionnement de votre monoroue électrique et découvrez des conseils pratiques sur les réglages, la batterie, les pneus, la suspension et l’entretien. Devenez expert et roulez en toute confiance ! ',
   alternates: {

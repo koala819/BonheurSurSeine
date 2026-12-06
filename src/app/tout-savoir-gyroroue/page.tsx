@@ -23,8 +23,9 @@ export default function Page() {
         title="Tout savoir sur la gyroroue"
       />
       <p className="mx-auto max-w-5xl text-left">
-        Que tu découvres la gyroroue ou que tu souhaites progresser, commence
-        ici ou accède directement à la rubrique adaptée à ta situation.
+        Nouveau dans l&apos;univers de la gyroroue ou déjà en selle, laisse-toi
+        guider au fil des étapes ou choisis simplement la rubrique qui te
+        concerne.
       </p>
 
       <ToutSavoirPageYtbe />

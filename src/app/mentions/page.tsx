@@ -119,7 +119,7 @@ export default function Page() {
         </p>
         <p>
           Le site a pour objet de fournir des articles informatifs.{' '}
-          <i>Bonheur sur Seine</i> s&apos;efforce de fournir sur le site des
+          <i>Bonheur sur Seine </i>s&apos;efforce de fournir sur le site des
           informations aussi précises que possible. Toutefois, il ne pourra être
           tenue responsable des omissions, des inexactitudes et des carences
           dans la mise à jour, qu&apos;elles soient de son fait ou du fait des
@@ -142,7 +142,7 @@ export default function Page() {
           </li>
           <p>
             <b>
-              <i>Bonheur sur Seine</i> ne saurait être tenu responsable des
+              <i>Bonheur sur Seine </i>ne saurait être tenu responsable des
               accidents ou problèmes occasionnés par la conduite d&apos;un
               véhicule électrique tels que ceux évoqués sur le site ou dans les
               vidéos publiées sur{' '}
@@ -225,9 +225,9 @@ export default function Page() {
           </li>
           <p>
             Vous ne pouvez pas accéder au contenu du site{' '}
-            <i>Bonheur sur Seine</i> ni l&apos;utiliser à d&apos;autres fins que
+            <i>Bonheur sur Seine </i>ni l&apos;utiliser à d&apos;autres fins que
             celles pour lesquelles elles sont mises à votre disposition. Le site
-            web et/ou la marque <i>Bonheur sur Seine</i> ne peuvent être
+            web et/ou la marque <i>Bonheur sur Seine </i>ne peuvent être
             utilisés dans le cadre d&apos;activités commerciales, à
             l&apos;exception de celles que nous soutenons ou approuvons
             explicitement.
@@ -238,14 +238,14 @@ export default function Page() {
           <p>
             Nous nous réservons le droit, mais non l&apos;obligation, de :{' '}
             <br />
-            &emsp;1.&ensp; Surveiller le site <i>Bonheur sur Seine</i> pour
+            &emsp;1.&ensp; Surveiller le site <i>Bonheur sur Seine </i>pour
             repérer tout cas de violation des présentes conditions
             d&apos;utilisation. <br />
             &emsp;2.&ensp; Prendre les mesures juridiques qui s&apos;imposent à
             l&apos;encontre de toute personne qui, à notre seule discrétion,
             enfreint la loi ou les présentes conditions d&apos;utilisation.{' '}
             <br />
-            &emsp;3.&ensp; Gérer le site <i>Bonheur sur Seine</i> de manière à
+            &emsp;3.&ensp; Gérer le site <i>Bonheur sur Seine </i>de manière à
             protéger nos droits et nos biens et à faciliter le bon
             fonctionnement du site.
           </p>

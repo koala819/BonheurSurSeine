@@ -168,7 +168,7 @@ export default async function Page() {
           .
         </p>
         <p className="mt-3">
-          💡{' '}
+          🔍{' '}
           <strong>À la recherche d&apos;un thème en particulier&nbsp;?</strong>
           <br />
           &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Consulte{' '}

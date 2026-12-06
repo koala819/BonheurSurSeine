@@ -6,7 +6,7 @@ import { BoiteAIdees } from '@/src/components/atoms/Boite_à_Idées'
 import image_idées from '@/public/5.boite-a-idées/boite-a-idees-illustration(light).jpg'
 
 export const metadata: Metadata = {
-  title: 'Boîte à idées - Bonheur Sur Seine',
+  title: 'Bonheur Sur Seine - Boîte à idées',
   description:
     'Propose un sujet de vidéo autour de la gyroroue et vote pour les prochaines vidéos.',
   alternates: {

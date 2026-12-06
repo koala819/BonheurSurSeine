@@ -13,8 +13,7 @@ import { TitrePageHeader } from '@/src/components/molecules/TitrePages'
 import HeroPhoto from '@/public/3.debuter/PhotoBSS - Bien Démarrer.jpg'
 
 export const metadata: Metadata = {
-  title:
-    'Gyroroue - L’essentiel pour débuter en monoroue électrique (conseils pratiques et fondamentaux à connaître)',
+  title: 'Gyroroue - L’essentiel pour débuter (les fondamentaux à connaître)',
   description:
     "Les bases pour débuter en gyroroue, monoroue, roue électrique : prise en main, conseils indispensables, sécurité, assurances, code de la route, entretien, informations essentielles avant d'aller rouler et plus encore. Débutez et progressez en toute confiance. ",
   alternates: {

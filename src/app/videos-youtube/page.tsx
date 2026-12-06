@@ -5,9 +5,9 @@ import YouTubeSubscribeButton from '@/src/components/molecules/Boutton_abonnemen
 import { TitrePageHeader } from '@/src/components/molecules/TitrePages'
 
 export const metadata: Metadata = {
-  title: 'Vidéos YouTube - Bonheur Sur Seine',
+  title: 'Bonheur Sur Seine - Mes Vidéos YouTube',
   description:
-    'Retrouve les vidéos YouTube de Bonheur Sur Seine classées par date, avec recherche par titre et filtre par période.',
+    'Retrouvez les vidéos YouTube de Bonheur Sur Seine classées par date, avec recherche par titre et filtre par période.',
   alternates: {
     canonical: `${process.env.CLIENT_URL}/videos-youtube`,
   },

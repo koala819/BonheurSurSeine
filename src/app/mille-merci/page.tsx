@@ -10,7 +10,7 @@ import { TitrePageHeader } from '@/src/components/molecules/TitrePages'
 import { createClient } from '@/prismicio'
 
 export const metadata: Metadata = {
-  title: 'Soutenir Bonheur Sur Seine',
+  title: 'Bonheur Sur Seine - Soutenir la chaîne',
   description:
     'Découvrez comment soutenir ce travail indépendant sur les gyroroues, monoroues, roues électriques. Exprimez-vous. Donnez votre avis sur le site et participez à l’aventure. Les tests et vidéos de Bonheur sur Seine sont gratuits et accessibles à toutes et à tous. ',
   alternates: {

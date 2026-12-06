@@ -142,7 +142,7 @@ const sections = [
     title: 'Aller plus loin',
     items: [
       {
-        label: "👁️ Comprendre sa roue en un coup d'oeil",
+        label: "👁️ Comprendre la roue en 1 coup d'oeil",
         href: '/guide-utile-gyroroue#infocles',
       },
       {

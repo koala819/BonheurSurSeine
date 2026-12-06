@@ -34,7 +34,7 @@ export default function Page() {
             <p className="text-left">
               Découvre des <strong>explications simples et concises </strong>de
               quelques expressions et mots fréquemment utilisés par les wheelers
-              dans l&apos;univers de la roue électrique.
+              et dans l&apos;univers de la roue électrique.
             </p>
             <div className="blueBlockDico">
               <b>

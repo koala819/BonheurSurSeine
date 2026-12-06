@@ -13,7 +13,7 @@ const guides = [
     sstitre: 'Maîtriser les bases',
     description:
       'Découvre comment une monoroue réagit, et suis une méthode pas à pas pour te lancer en toute confiance…',
-    cta: 'Commencer l’apprentissage',
+    cta: 'Démarre ton apprentissage',
     sections: [
       { label: 'Les bases', href: '/apprendre-gyroroue#cestquoi' },
       { label: 'Mes formations', href: '/apprendre-gyroroue#mes_formations' },
@@ -63,7 +63,7 @@ const guides = [
     sstitre: 'Guide d’achat',
     description:
       'Tu hésites ? Tu ne sais pas par où commencer ? Fais le point sur tes besoins, explore les marques et compare les modèles pour choisir la roue faite pour toi…',
-    cta: 'Trouver sa roue',
+    cta: 'Choisis ta future roue',
     sections: [
       { label: 'Le marché', href: '/choisir-gyroroue#marche' },
       { label: 'Les principales marques', href: '/choisir-gyroroue#marques' },
