@@ -187,7 +187,7 @@ const CommonSense = () => {
               Certains chercheurs parlent{' '}
               <strong>«&nbsp;d&apos;homéostasie du risque&nbsp;»</strong> (cf.{' '}
               <Link
-                href="/guide-utile-gyroroue#dico"
+                href="/le-petit-dico-bonheur"
                 className="link-style hover:text-cyan-700 dark:hover:text-cyan-200"
               >
                 Le P&apos;tit Dico du Bonheur
@@ -333,7 +333,7 @@ const CommonSense = () => {
               </strong>
               (cf.{' '}
               <Link
-                href="/guide-utile-gyroroue#dico"
+                href="/le-petit-dico-bonheur"
                 className="link-style hover:text-cyan-700 dark:hover:text-cyan-200"
               >
                 Le P&apos;tit Dico du Bonheur

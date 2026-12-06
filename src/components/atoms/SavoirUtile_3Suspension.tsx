@@ -644,7 +644,7 @@ const Suspension = () => {
                 «&nbsp;d&apos;homéostasie du risque&nbsp;»
               </strong> (cf.{' '}
               <Link
-                href="/guide-utile-gyroroue#dico"
+                href="/le-petit-dico-bonheur"
                 className="link-style hover:text-cyan-700 dark:hover:text-cyan-200"
               >
                 Le P&apos;tit Dico du Bonheur
@@ -792,8 +792,8 @@ const Suspension = () => {
                       <span className="w-3 h-3 rounded-full bg-red-500 animate-pulse"></span>
                       Suspension trop souple
                     </span>
-                    <span className="text-xs px-2 py-0.5 rounded-full bg-red-100 dark:bg-red-900/60 text-red-700 dark:text-red-300 font-medium">
-                      Manque de fermeté
+                    <span className="text-xs px-2 py-0.5 rounded-full bg-red-100 dark:bg-red-900/60 text-red-700 dark:text-red-300 font-medium text-center">
+                      Plus de fermeté
                     </span>
                   </div>
                   <p className="text-sm text-neutral-600 dark:text-neutral-300 mb-3 italic">
@@ -833,8 +833,8 @@ const Suspension = () => {
                       <span className="w-3 h-3 rounded-full bg-orange-500"></span>
                       Suspension trop dure
                     </span>
-                    <span className="text-xs px-2 py-0.5 rounded-full bg-orange-100 dark:bg-orange-900/60 text-orange-700 dark:text-orange-300 font-medium">
-                      Manque de souplesse
+                    <span className="text-xs px-2 py-0.5 rounded-full bg-orange-100 dark:bg-orange-900/60 text-orange-700 dark:text-orange-300 font-medium text-center">
+                      Plus de souplesse
                     </span>
                   </div>
                   <p className="text-sm text-neutral-600 dark:text-neutral-300 mb-3 italic">
@@ -888,7 +888,7 @@ const Suspension = () => {
                   La suspension utilise une partie significative de son
                   débattement sans talonner (cf.{' '}
                   <Link
-                    href="/guide-utile-gyroroue#dico"
+                    href="/le-petit-dico-bonheur"
                     className="link-style hover:text-cyan-700 dark:hover:text-cyan-200 underline font-medium"
                   >
                     Le P&apos;tit Dico du Bonheur

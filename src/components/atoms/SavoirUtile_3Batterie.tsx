@@ -154,7 +154,7 @@ const Practical_Battery = () => {
             Pour cela, l&apos;indicateur le plus utilisé est le P.W.M. (pour en
             savoir plus sur le PWM, consulte{' '}
             <Link
-              href="/guide-utile-gyroroue#dico"
+              href="/le-petit-dico-bonheur"
               className="link-style font-semibold text-black dark:text-white"
             >
               Le P&apos;tit Dico du Bonheur
@@ -175,7 +175,7 @@ const Practical_Battery = () => {
               <strong>composées de cellules </strong> lithium-ion (pour en
               savoir plus sur les cellules, consulte{' '}
               <Link
-                href="/guide-utile-gyroroue#dico"
+                href="/le-petit-dico-bonheur"
                 className="link-style font-semibold text-black dark:text-white"
               >
                 Le P&apos;tit Dico du Bonheur
