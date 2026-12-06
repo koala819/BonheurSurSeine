@@ -3,6 +3,7 @@ import Link from 'next/link'
 
 import Cestquoi from '@/src/components/atoms/Apprendre_0Cestquoi'
 import Apprendre from '@/src/components/atoms/Apprendre_1Apprendre'
+import { TitrePageHeader } from '@/src/components/molecules/TitrePages'
 
 export const metadata: Metadata = {
   title: 'Gyroroue – Tutoriel pour apprendre la monoroue électrique',
@@ -16,15 +17,24 @@ export const metadata: Metadata = {
 const Page = () => {
   return (
     <div className="py-10 px-2 sm:px-4 md:px-6 lg:px-8 space-y-8">
-      <h1>Apprendre</h1>
+      <TitrePageHeader
+        eyebrow="Découvrir & apprendre"
+        title="Apprendre la gyroroue"
+      />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-2 gap-y-0 items-center">
         {/* Texte gauche */}
         <div>
           <p>
             Tu t&apos;intéresses à la gyroroue ou tu envisages
-            d&apos;apprendre&nbsp;? Tu&nbsp;es motivé&nbsp;? <br />
-            Bravo&nbsp;! Cette page t&apos;est entièrement dédiée.
+            d&apos;apprendre&nbsp;?
+            <strong className="text-blue-700 dark:text-blue-400">
+              Bravo&nbsp;! Tu es au bon endroit.{' '}
+            </strong>
+            <br />
+            Cette page t&apos;est entièrement dédiée : profite des tutoriels
+            vidéo, d&apos;une méthode progressive et de conseils pratiques pour
+            te lancer en toute confiance.
           </p>
         </div>
         {/* Bloc bleu à droite */}
@@ -35,8 +45,10 @@ const Page = () => {
         </div>
       </div>
 
+      {/* C'est quoi une gyroroue ? */}
       <Cestquoi />
 
+      {/* BLOCK MA FORMATION */}
       <div className="pinkBlock_Formation scroll-mt-72" id="mes_formations">
         <p className="font-semibold mt-0 mb-3 text-base md:text-lg">
           Si tu veux apprendre la roue électrique mais que tu as peur de te
@@ -61,7 +73,10 @@ const Page = () => {
         </h4>
       </div>
 
+      {/*Apprendre la gyroroue*/}
       <Apprendre />
+
+      {/*BLOCK JAUNE*/}
       <div className="blueBlock">
         <h3>
           🥰 Et si tu croises un autre passionné,{' '}

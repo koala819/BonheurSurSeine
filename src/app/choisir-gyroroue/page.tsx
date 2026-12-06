@@ -5,6 +5,7 @@ import Market from '@/src/components/atoms/Choisir_1Market'
 import Marques from '@/src/components/atoms/Choisir_2Marques'
 import Needs from '@/src/components/atoms/Choisir_3Needs0'
 import Compare from '@/src/components/atoms/Choisir_4Compare'
+import { TitrePageHeader } from '@/src/components/molecules/TitrePages'
 
 export const metadata: Metadata = {
   title: 'Gyroroue – Choisir sa monoroue électrique',
@@ -17,13 +18,20 @@ export const metadata: Metadata = {
 
 const Page = () => {
   return (
-    <div className="py-10 px-2 sm:px-4 md:px-6 lg:px-8 space-y-8">
-      <Choice />
-      <Market />
-      <Marques />
-      <Needs />
-      <Compare />
-    </div>
+    <>
+      <div className="py-10 px-2 sm:px-4 md:px-6 lg:px-8">
+        <TitrePageHeader eyebrow="Guide d’achat" title="Choisir sa gyroroue" />
+        <p className="mx-auto max-w-5xl text-left"></p>
+        <Choice />
+
+        <div className="space-y-8">
+          <Market />
+          <Marques />
+          <Needs />
+          <Compare />
+        </div>
+      </div>
+    </>
   )
 }
 

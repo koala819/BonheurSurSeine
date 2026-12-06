@@ -3,7 +3,9 @@ import { notFound } from 'next/navigation'
 
 import { BonheurScoreProps } from '@/src/types/models'
 
-import { BonheurScore } from '@/src/components/atoms/BonheurScore'
+import { BonheurScore1 } from '@/src/components/atoms/BonheurScore1'
+import { BonheurScore2 } from '@/src/components/atoms/BonheurScore2'
+import { TitrePageHeader } from '@/src/components/molecules/TitrePages'
 
 import { createClient } from '@/prismicio'
 
@@ -41,7 +43,21 @@ export default async function Page() {
       page++
     }
 
-    return <BonheurScore gyroroues={allGyroroues} />
+    return (
+      <div className="py-10 px-2 sm:px-4 md:px-6 lg:px-8">
+        <TitrePageHeader eyebrow="Tests & Reviews" title="BonheurScore" />
+        <p className="mx-auto max-w-5xl text-left">
+          Découvre les meilleures gyroroues du marché grâce à mes tests et
+          vidéos de reviews.
+        </p>
+
+        <div>
+          <BonheurScore1 gyroroues={allGyroroues} />
+
+          <BonheurScore2 gyroroues={allGyroroues} />
+        </div>
+      </div>
+    )
   } catch (error) {
     notFound()
   }

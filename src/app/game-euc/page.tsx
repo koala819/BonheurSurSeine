@@ -2,6 +2,7 @@ import Link from 'next/link'
 
 import RexEUC from '@/src/components/gameEUCBSS/gameEUC'
 import Notifeucgame from '@/src/components/gameEUCBSS/notif-eucgame1'
+import { TitrePageHeader } from '@/src/components/molecules/TitrePages'
 
 // Ajuste le chemin si nécessaire
 export const metadata = {
@@ -14,11 +15,17 @@ export const metadata = {
 export default function GamePage() {
   return (
     <div className="py-10 px-4 sm:px-6 lg:px-8 space-y-8">
+      <TitrePageHeader
+        eyebrow="Contenu bonus"
+        title="Bonheur Sur Seine vs. City Wild"
+      />
+      <p className="mx-auto max-w-5xl">
+        Un petit jeu caché pour les curieux, à découvrir comme bonus du site.
+      </p>
+      {/***********************************************************************/}
+
       <div className="bg-gray-700 rounded-lg p-6">
         <div className="mb-4">
-          <h2 className="text-white text-center mt-4">
-            Bonheur sur Seine vs. City Wild
-          </h2>
           <p
             className="mt-4 space-y-6 rounded-lg bg-yellow-500 p-4 shadow-md transition-shadow dark:bg-yellow-800 md:ml-2 md:mr-2 md:mt-0
            font-semibold ml-8 mr-8 text-center"

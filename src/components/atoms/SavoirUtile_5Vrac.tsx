@@ -21,6 +21,14 @@ const Practical_Vrac = () => {
         setOpenKeys(['1']) // Ouvre l'accordéon
         setScrollTarget('vrac')
       }
+      if (hash === 'vente_occasion') {
+        setOpenKeys(['1']) // Ouvre l'accordéon
+        setScrollTarget('vente_occasion')
+      }
+      if (hash === 'estimer_autonomie') {
+        setOpenKeys(['1']) // Ouvre l'accordéon
+        setScrollTarget('estimer_autonomie')
+      }
     } // Appel initial
 
     handleHashChange() // Écoute les changements de hash (clics internes)
@@ -151,7 +159,7 @@ const Practical_Vrac = () => {
           {/*--------------------------------------------------------*/}
           {/*                       BLOC 2                           */}
           {/*--------------------------------------------------------*/}
-          <div className="mt-8">
+          <div className="mt-8 scroll-mt-24" id="estimer_autonomie">
             <h4 className="mt-2 mb-2 flex items-center gap-2 justify-between">
               ➡️ Estimer ton autonomie
               <Link

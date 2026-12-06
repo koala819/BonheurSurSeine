@@ -183,6 +183,40 @@ const Needs = () => {
       </div>
 
       {/*----------------------------------------------*/}
+      {/*--                  VIDEOS                  --*/}
+      {/*----------------------------------------------*/}
+      <div className="grid grid-cols-1 md:grid-cols-2 mt-6 gap-y-2 mb-2">
+        {/* VIDEO CHOIX */}
+        <div className="place-content-center place-items-center px-4">
+          <div className="w-4/5 sm:w-3/4 md:w-full lg:w-full aspect-video rounded-xl shadow-md overflow-hidden">
+            <iframe
+              className="w-full h-full"
+              src="https://www.youtube.com/embed/2YmNYO3TCA0"
+              title="Comment faire le bon choix ?"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            ></iframe>
+          </div>
+          <p className="text-xs sm:text-sm italic text-gray-600 dark:text-gray-400 text-center">
+            Comment faire le bon choix&nbsp;?
+          </p>
+        </div>
+        {/* VIDEO SPECIFICATION */}
+        <div className="place-content-center place-items-center px-4">
+          <div className="w-4/5 sm:w-3/4 md:w-full lg:w-full aspect-video rounded-xl shadow-md overflow-hidden">
+            <iframe
+              className="w-full h-full"
+              src="https://www.youtube.com/embed/rQzLbHt55xQ"
+              title="Tout comprendre aux spécifications techniques !"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            ></iframe>
+          </div>
+          <p className="text-xs sm:text-sm italic text-gray-600 dark:text-gray-400 text-center whitespace-nowrap overflow-hidden text-ellipsis">
+            Tout comprendre aux spécifications techniques&nbsp;!
+          </p>
+        </div>
+      </div>
+
+      {/*----------------------------------------------*/}
       {/*--              surdimensionner             --*/}
       {/*----------------------------------------------*/}
       <div className="mt-4 mb-4">
@@ -270,10 +304,13 @@ const Needs = () => {
         </div>
       </div>
 
-      {/*-- APPEL DU COMPOSANT INTERACTIF --*/}
+      {/*----------------------------------------------*/}
+      {/*--         APPEL DU QUIZ INTERACTIF         --*/}
+      {/*----------------------------------------------*/}
       <div id="quiz_profil" className="scroll-mt-56">
         <Quiz_Ecran />
       </div>
+
       {/*----------------------------------------------*/}
       {/*--                  BLOCS                   --*/}
       {/*----------------------------------------------*/}

@@ -9,8 +9,6 @@ import HeroPhoto from '@/public/2.choisir/PhotoBSS - Choisir.jpg'
 const Choice = () => {
   return (
     <section className="">
-      {/* Titre */}
-      <h1 className="">Choisir sa roue</h1>
       {/* Image avec citation */}
 
       {/* Contenu en 2 colonnes */}

@@ -7,7 +7,7 @@ import { FiInstagram } from 'react-icons/fi'
 import Image from 'next/image'
 import Link from 'next/link'
 
-import { DoubleColumn } from '@/src/components/molecules/DoubleColumns'
+import { DoubleColumn } from '@/src/components/molecules/Footer_DoubleColumns'
 
 import logo from '@/public/quote_foot/BonheurSurSeine_logo.png'
 import Discord from '@/public/quote_foot/Discord.png'

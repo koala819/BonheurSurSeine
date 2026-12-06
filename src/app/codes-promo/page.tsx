@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import Acces_MEWfr from '@/src/components/atoms/CodePromo_1MEWfr'
 //import Boutiq_Temp from '@/src/components/atoms/CodePromo_2boutiq_temp'
 import Grille_Part from '@/src/components/atoms/CodePromo_3grille_partenaires'
+import { TitrePageHeader } from '@/src/components/molecules/TitrePages'
 
 import { createClient } from '@/prismicio'
 
@@ -25,11 +26,13 @@ export default async function Page() {
   )
 
   return (
-    <section className="py-10 px-4 sm:px-6 lg:px-8">
-      <h1 className="whitespace-break-spaces">
-        Profite d&apos;Offres Exclusives&nbsp;!
-      </h1>
-      <p className="text-left">
+    <div className="py-10 px-2 sm:px-4 md:px-6 lg:px-8">
+      <TitrePageHeader
+        eyebrow="Codes promo & offres partenaires"
+        title="Profite d’offres exclusives !"
+      />
+
+      <p className="mx-auto max-w-5xl text-left">
         Retrouve ici tous les{' '}
         <strong className="dark:text-brown-300">codes promo exclusifs</strong>{' '}
         négociés avec les partenaires de la chaîne Bonheur sur Seine.
@@ -46,36 +49,41 @@ export default async function Page() {
         &nbsp;😁
       </p>
 
-      {/* Capsule MyEwheel France */}
-      <div className="md:mx-4 my-4">
-        <Acces_MEWfr />
-      </div>
+      <section className="my-6">
+        {/* Capsule MyEwheel France */}
+        <div className="md:mx-4 my-4">
+          <Acces_MEWfr />
+        </div>
 
-      {/* Capsule Vente Temporaire */}
-      {/*
-      <div className="md:mx-4 mb-12">
-        <Boutiq_Temp endDate="2026-12-31T23:59:59" />
-      </div>
-      */}
+        {/* Capsule Vente Temporaire */}
+        {/*
+        <div className="md:mx-4 mb-12">
+          <Boutiq_Temp endDate="2026-12-31T23:59:59" />
+        </div>
+        */}
 
-      {/* Grille de promos partenaires */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-2 md:gap-3 lg:gap-5">
-        {sortedPromos.map((promo: any, id: number) => (
-          <div key={id}>
-            <Grille_Part
-              key={id}
-              name={promo.data.name}
-              logo={promo.data.logo.url}
-              logo_mode_sombre={promo.data.logo_mode_sombre.url}
-              alt={promo.data.logo.alt}
-              website={promo.data.website}
-              description={promo.data.description}
-              code={promo.data.code}
-              montant={promo.data.montant}
-            />
-          </div>
-        ))}
-      </div>
-    </section>
+        {/* Grille de promos partenaires */}
+        <div
+          className="mt-4 md:mt-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-2 md:gap-3 lg:gap-5 scroll-mt-36"
+          id="grille_partenaires"
+        >
+          {sortedPromos.map((promo: any, id: number) => (
+            <div key={id}>
+              <Grille_Part
+                key={id}
+                name={promo.data.name}
+                logo={promo.data.logo.url}
+                logo_mode_sombre={promo.data.logo_mode_sombre.url}
+                alt={promo.data.logo.alt}
+                website={promo.data.website}
+                description={promo.data.description}
+                code={promo.data.code}
+                montant={promo.data.montant}
+              />
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
   )
 }

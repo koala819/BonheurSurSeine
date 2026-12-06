@@ -67,9 +67,16 @@ export function BonheurScore({
   return (
     <>
       <section className="py-10 px-4 sm:px-6 lg:px-8">
-        <h1 className="whitespace-break-spaces">
-          BonheurScore - Tests et Reviews
-        </h1>
+        <header className="mx-auto max-w-3xl text-left mb-8">
+          <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-cyan-700 dark:text-cyan-300">
+            Tests & Reviews
+          </p>
+          <h1>BonheurScore</h1>
+          <p className="mx-auto max-w-2xl">
+            Découvre les meilleures gyroroues du marché grâce à mes tests et
+            vidéos de reviews.
+          </p>
+        </header>
         {/*----------------------------------------------*/}
         {/*-------3 CAPSULES D'INTRODUCTION--------------*/}
         <div className="grid md:grid-cols-3 gap-2 lg:gap-x-4">
@@ -405,14 +412,16 @@ export function BonheurScore({
                     {moment(gyroroue.data.date).format('DD MMMM YYYY')}
                   </span>
                 </div>
-                <Chip
-                  variant="shadow"
-                  color="primary"
-                  className="mr-0 mt-2 sm:mt-0 bg-indigo-600 text-white dark:bg-cyan-600 dark:text-white min-w-24 md:min-w-36 lg:min-w-40"
-                >
-                  {/*CATEGORIE : Urbaine - Hybride - Loisir*/}
-                  <p className="text-center">{gyroroue.data.profil}</p>
-                </Chip>
+                <Link href="/choisir-gyroroue#marche">
+                  <Chip
+                    variant="shadow"
+                    color="primary"
+                    className="mr-0 mt-2 sm:mt-0 bg-indigo-600 text-white dark:bg-cyan-600 dark:text-white min-w-24 md:min-w-36 lg:min-w-40 cursor-pointer hover:opacity-80 transition-opacity"
+                  >
+                    {/*CATEGORIE : Urbaine - Hybride - Loisir*/}
+                    <p className="text-center">{gyroroue.data.profil}</p>
+                  </Chip>
+                </Link>
               </div>
             </CardHeader>
             {/*SECONDE PARTIE : IMAGE ET COMMENTAIRE*/}
