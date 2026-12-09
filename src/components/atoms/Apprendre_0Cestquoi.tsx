@@ -174,11 +174,13 @@ const Apprendre0 = () => {
               <div className="place-content-center place-items-center mb-2">
                 <div className="w-4/5 sm:w-3/4 md:w-3/4 lg:w-full aspect-video rounded-xl shadow-md overflow-hidden">
                   <iframe
-                    className="w-full h-full"
+                    allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                    className="h-full w-full"
+                    referrerPolicy="strict-origin-when-cross-origin"
                     src="https://www.youtube.com/embed/qOapkq09Oz0?si=_AX-CJDe8BbCaXfZ"
                     title="Comment fonctionne une gyroroue (version simple)"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  ></iframe>
+                  />
                 </div>
                 <p className="text-xs sm:text-sm italic text-gray-600 dark:text-gray-400 text-center">
                   Comment ça fonctionne (<b>version longue</b>)
