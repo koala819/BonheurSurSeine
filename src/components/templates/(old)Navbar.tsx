@@ -30,6 +30,7 @@ export function Top() {
     { name: 'Choisir sa roue', path: '/choisir-gyroroue' },
     { name: "L'essentiel pour bien démarrer", path: '/debuter-gyroroue' },
     { name: 'Aller plus loin', path: '/guide-utile-gyroroue' },
+    { name: "Le p'tit Dico du Bonheur", path: '/le-petit-dico-bonheur' },
     { name: 'Boîte à idées', path: '/boite-a-idees' },
     { name: 'Vidéos YouTube', path: '/videos-youtube' },
     { name: 'Soutenir', path: '/mille-merci' },
@@ -137,7 +138,7 @@ export function Top() {
                 </li>
                 <li>
                   <Link
-                    href="/codes-promo"
+                    href="/codes-promo#grille_partenaires"
                     className="text-inherit text-sm hover:text-black dark:hover:text-white hover:bg-gray-200 dark:hover:bg-gray-700 rounded w-full"
                   >
                     🔸Offres Exclusives
@@ -189,7 +190,7 @@ export function Top() {
                     href="/debuter-gyroroue"
                     className="text-inherit text-sm hover:text-black dark:hover:text-white hover:bg-gray-200 dark:hover:bg-gray-700 rounded w-full"
                   >
-                    🔸L&apos;essentiel pour débutter
+                    🔸L&apos;essentiel pour débuter
                   </Link>
                 </li>
                 <li>
@@ -200,224 +201,12 @@ export function Top() {
                     🔸Aller plus loin
                   </Link>
                 </li>
-              </ul>
-            </div>
-          </div>
-
-          {/*--------------------------------------------
-          <div className="relative group">
-            <NavbarItem isActive={path.includes('/apprendre-gyroroue')}>
-              <Link
-                href="/apprendre-gyroroue"
-                className="text-white hover:text-text-link whitespace-nowrap"
-              >
-                Apprendre
-              </Link>
-            </NavbarItem>
-            {/* Sous-menu
-            <div className="absolute left-0 top-full pt-1 w-52 rounded-lg bg-white dark:bg-gray-800 shadow-lg z-50 opacity-0 group-hover:opacity-100 group-hover:pointer-events-auto transition-opacity duration-200 pointer-events-none delay-50 dark:border-cyan-900 border-1">
-              <ul className="italic flex flex-col p-1 text-sm text-gray-800 dark:text-gray-100">
                 <li>
                   <Link
-                    href="/apprendre-gyroroue#cestquoi"
-                    className="text-inherit text-sm hover:text-black dark:hover:text-white hover:bg-gray-200 dark:hover:bg-gray-700 rounded w-full"
-                  >
-                    🔸Comment ça fonctionne
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/apprendre-gyroroue#mes_formations"
-                    className="text-inherit text-sm hover:text-black dark:hover:text-white hover:bg-gray-200 dark:hover:bg-gray-700 rounded w-full"
-                  >
-                    🔸Mes formations
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/apprendre-gyroroue#apprendre"
-                    className="text-inherit text-sm hover:text-black dark:hover:text-white hover:bg-gray-200 dark:hover:bg-gray-700 rounded w-full"
-                  >
-                    🔸Apprendre la gyroroue
-                  </Link>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          {/*--------------------------------------------
-          <div className="relative group">
-            <NavbarItem isActive={path.includes('/choisir-gyroroue')}>
-              <Link
-                href="/choisir-gyroroue"
-                className="text-white hover:text-text-link whitespace-nowrap"
-              >
-                Choisir
-              </Link>
-            </NavbarItem>
-            {/* Sous-menu
-            <div className="absolute left-0 top-full pt-1 w-44 rounded-lg bg-white dark:bg-gray-800 shadow-lg z-50 opacity-0 group-hover:opacity-100 group-hover:pointer-events-auto transition-opacity duration-200 pointer-events-none delay-50 dark:border-cyan-900 border-1">
-              <ul className="italic flex flex-col p-1 text-sm text-gray-800 dark:text-gray-100">
-                <li>
-                  <Link
-                    href="/choisir-gyroroue#marche"
-                    className="text-inherit text-sm hover:text-black dark:hover:text-white hover:bg-gray-200 dark:hover:bg-gray-700 rounded w-full"
-                  >
-                    🔸Le marché
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/choisir-gyroroue#marques"
-                    className="text-inherit text-sm hover:text-black dark:hover:text-white hover:bg-gray-200 dark:hover:bg-gray-700 rounded w-full"
-                  >
-                    🔸Les marques
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/choisir-gyroroue#besoins"
-                    className="text-inherit text-sm hover:text-black dark:hover:text-white hover:bg-gray-200 dark:hover:bg-gray-700 rounded w-full"
-                  >
-                    🔸Identifier tes usages
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/choisir-gyroroue#comparer"
-                    className="text-inherit text-sm hover:text-black dark:hover:text-white hover:bg-gray-200 dark:hover:bg-gray-700 rounded w-full"
-                  >
-                    🔸Comparer
-                  </Link>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          {/*--------------------------------------------
-          <div className="relative group">
-            <NavbarItem isActive={path.includes('/debuter-gyroroue')}>
-              <Link
-                href="/debuter-gyroroue"
-                className="text-white hover:text-text-link whitespace-nowrap"
-              >
-                L&apos;essentiel
-              </Link>
-            </NavbarItem>
-            {/* Sous-menu
-            <div className="absolute left-0 top-full pt-1 w-52 rounded-lg bg-white dark:bg-gray-800 shadow-lg z-50 opacity-0 group-hover:opacity-100 group-hover:pointer-events-auto transition-opacity duration-200 pointer-events-none delay-50 dark:border-cyan-900 border-1">
-              <ul className="italic flex flex-col p-1 text-sm text-gray-800 dark:text-gray-100">
-                <li>
-                  <Link
-                    href="/debuter-gyroroue#deballage"
-                    className="text-inherit text-sm hover:text-black dark:hover:text-white hover:bg-gray-200 dark:hover:bg-gray-700 rounded w-full"
-                  >
-                    🔸Premier déballage
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/debuter-gyroroue#bonsens"
-                    className="text-inherit text-sm hover:text-black dark:hover:text-white hover:bg-gray-200 dark:hover:bg-gray-700 rounded w-full"
-                  >
-                    🔸Le bon sens
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/debuter-gyroroue#assurance"
-                    className="text-inherit text-sm hover:text-black dark:hover:text-white hover:bg-gray-200 dark:hover:bg-gray-700 rounded w-full"
-                  >
-                    🔸Assurance
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/debuter-gyroroue#code"
-                    className="text-inherit text-sm hover:text-black dark:hover:text-white hover:bg-gray-200 dark:hover:bg-gray-700 rounded w-full"
-                  >
-                    🔸Code de la route
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/debuter-gyroroue#entretien"
-                    className="text-inherit text-sm hover:text-black dark:hover:text-white hover:bg-gray-200 dark:hover:bg-gray-700 rounded w-full"
-                  >
-                    🔸L&apos;entretien
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/debuter-gyroroue#asso"
-                    className="text-inherit text-sm hover:text-black dark:hover:text-white hover:bg-gray-200 dark:hover:bg-gray-700 rounded w-full"
-                  >
-                    🔸Groupes & associations
-                  </Link>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          {/*--------------------------------------------
-          <div className="relative group">
-            <NavbarItem isActive={path.includes('/guide-utile-gyroroue')}>
-              <Link
-                href="/guide-utile-gyroroue"
-                className="text-white hover:text-text-link whitespace-nowrap"
-              >
-                Aller plus loin
-              </Link>
-            </NavbarItem>
-            {/* Sous-menu
-            <div className="absolute left-0 top-full pt-1 w-52 rounded-lg bg-white dark:bg-gray-800 shadow-lg z-50 opacity-0 group-hover:opacity-100 group-hover:pointer-events-auto transition-opacity duration-200 pointer-events-none delay-50 dark:border-cyan-900 border-1">
-              <ul className="italic flex flex-col p-1 text-sm text-gray-800 dark:text-gray-100">
-                <li>
-                  <Link
-                    href="/guide-utile-gyroroue#dico"
+                    href="/le-petit-dico-bonheur"
                     className="text-inherit text-sm hover:text-black dark:hover:text-white hover:bg-gray-200 dark:hover:bg-gray-700 rounded w-full"
                   >
                     🔸Le p&apos;tit Dico du Bonheur
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/guide-utile-gyroroue#batterie"
-                    className="text-inherit text-sm hover:text-black dark:hover:text-white hover:bg-gray-200 dark:hover:bg-gray-700 rounded w-full"
-                  >
-                    🔸La batterie
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/guide-utile-gyroroue#pneu"
-                    className="text-inherit text-sm hover:text-black dark:hover:text-white hover:bg-gray-200 dark:hover:bg-gray-700 rounded w-full"
-                  >
-                    🔸Le pneu
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/guide-utile-gyroroue#suspension"
-                    className="text-inherit text-sm hover:text-black dark:hover:text-white hover:bg-gray-200 dark:hover:bg-gray-700 rounded w-full"
-                  >
-                    🔸La suspension
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/guide-utile-gyroroue#navi"
-                    className="text-inherit text-sm hover:text-black dark:hover:text-white hover:bg-gray-200 dark:hover:bg-gray-700 rounded w-full"
-                  >
-                    🔸Trouver son chemin
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/guide-utile-gyroroue#vrac"
-                    className="text-inherit text-sm hover:text-black dark:hover:text-white hover:bg-gray-200 dark:hover:bg-gray-700 rounded w-full"
-                  >
-                    🔸Savoir en vrac
                   </Link>
                 </li>
               </ul>
@@ -447,7 +236,7 @@ export function Top() {
                     href="/boite-a-idees#proposition"
                     className="text-inherit text-sm hover:text-black dark:hover:text-white hover:bg-gray-200 dark:hover:bg-gray-700 rounded w-full"
                   >
-                    🔸Proposer tes idées
+                    🔸Proposer une idée
                   </Link>
                 </li>
                 <li>
@@ -455,7 +244,7 @@ export function Top() {
                     href="/boite-a-idees#parcourir"
                     className="text-inherit text-sm hover:text-black dark:hover:text-white hover:bg-gray-200 dark:hover:bg-gray-700 rounded w-full"
                   >
-                    🔸Voter
+                    🔸Voter et participer
                   </Link>
                 </li>
               </ul>
@@ -572,7 +361,7 @@ export function Top() {
               <Link
                 key={`${item.name}-${index}`}
                 href={item.path}
-                className="w-full rounded-xl hover:bg-rose-700 hover:text-white px-3 py-2 font-semibold transition-colors text-white"
+                className="w-full rounded-xl hover:bg-rose-700 hover:text-white px-3 py-1.5 font-semibold transition-colors text-white"
                 onClick={() => setIsMenuOpen(false)}
               >
                 🔵&nbsp;&nbsp;{item.name}

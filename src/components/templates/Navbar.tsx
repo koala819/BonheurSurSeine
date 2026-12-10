@@ -7,6 +7,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
+import { Button } from '@/components/ui/button'
 import { ThemeSwitcher } from '@/src/components/util/ThemeSwitcher'
 
 import logo from '@/public/BonheurSurSeine_logo.png'
@@ -16,12 +17,14 @@ type NavigationItem = {
   href: string
 }
 
-const navigationGroups: {
+type NavigationGroup = {
   id: string
   label: string
   href: string
   items: NavigationItem[]
-}[] = [
+}
+
+const navigationGroups: NavigationGroup[] = [
   {
     id: 'bonheurscore',
     label: 'BonheurScore',
@@ -82,6 +85,13 @@ function isActivePath(pathname: string, href: string) {
   const basePath = href.split('#')[0]
   if (!basePath) return false
   return pathname === basePath || pathname.startsWith(`${basePath}/`)
+}
+
+function isGroupActive(pathname: string, group: NavigationGroup) {
+  return (
+    isActivePath(pathname, group.href) ||
+    group.items.some((item) => isActivePath(pathname, item.href))
+  )
 }
 
 function splitHref(href: string) {
@@ -244,13 +254,17 @@ export function Top() {
           />
         </Link>
 
+        {/**********************************************************/}
         {/* Navigation desktop */}
         <nav
           aria-label="Navigation principale"
           className="hidden h-full items-center md:flex md:gap-0.5 lg:gap-1"
         >
           {navigationGroups.map((group) => {
-            const active = isActivePath(path, group.href)
+            const active = isGroupActive(path, group)
+            const desktopItems = group.items.filter(
+              (item) => item.label !== 'Accueil',
+            )
             const menuId = `desktop-${group.id}-menu`
 
             return (
@@ -261,7 +275,7 @@ export function Top() {
                 <Link
                   href={group.href}
                   aria-current={active ? 'page' : undefined}
-                  className="inline-flex items-center gap-1 rounded-xl px-2.5 py-2 text-xs font-semibold whitespace-nowrap text-white transition-colors duration-150 ease-out hover:bg-white/10 lg:px-3 lg:text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-text-link  dark:focus-visible:outline-orange-600 motion-reduce:transition-none"
+                  className="inline-flex items-center gap-1 rounded-xl px-2 py-1.5 text-xs font-semibold whitespace-nowrap text-white transition-colors duration-150 ease-out hover:bg-text-link/10 dark:hover:bg-orange-600/20 lg:px-3 lg:text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-text-link dark:focus-visible:outline-orange-600 motion-reduce:transition-none"
                 >
                   <span className="relative inline-flex flex-col items-center">
                     <span>{group.label}</span>
@@ -286,7 +300,7 @@ export function Top() {
                   className="pointer-events-none absolute left-0 top-[75%] z-50 -translate-y-1 opacity-0 transition-[opacity,transform] duration-150 ease-out group-focus-within:pointer-events-auto group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100 motion-reduce:transform-none motion-reduce:transition-none shadow-lg"
                 >
                   <ul className="w-max min-w-44 rounded-lg border border-slate-200/90 bg-white/95 py-1 leading-tight shadow-xl shadow-slate-950/15 backdrop-blur-md dark:border-white/10 dark:bg-nav-dark/95 dark:shadow-black/40">
-                    {group.items.map((item) => {
+                    {desktopItems.map((item) => {
                       const itemActive = isSubItemActive(item.href)
                       const { hash } = splitHref(item.href)
 
@@ -298,10 +312,10 @@ export function Top() {
                             onClick={() => {
                               if (hash) setCurrentHash(hash)
                             }}
-                            className={`block whitespace-nowrap border-l-2 pl-1 pr-2.5 py-0.5 transition-all duration-150 ease-out hover:translate-x-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-text-link dark:focus-visible:outline-orange-600 motion-reduce:transform-none motion-reduce:transition-none ${
+                            className={`block whitespace-nowrap pl-1 pr-2.5 py-0.5 transition-all duration-150 ease-out hover:translate-x-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-text-link dark:focus-visible:outline-orange-600 motion-reduce:transform-none motion-reduce:transition-none ${
                               itemActive
-                                ? 'border-text-link hover:bg-text-link/15 font-semibold text-slate-950 dark:border-orange-600 dark:text-orange-400'
-                                : 'border-l-0 border-transparent text-slate-700 hover:border-text-link hover:bg-text-link/15 hover:text-slate-950 dark:text-slate-200 dark:hover:border-orange-600 dark:hover:bg-orange-600/20 dark:hover:text-white'
+                                ? 'border-l-2 border-text-link hover:bg-text-link/10 font-semibold text-slate-950 dark:border-orange-600 dark:text-orange-400'
+                                : 'text-slate-700 hover:border-text-link hover:bg-text-link/10 hover:text-slate-950 dark:text-slate-200 dark:hover:border-orange-600 dark:hover:bg-orange-600/20 dark:hover:text-white'
                             }`}
                           >
                             <span className="text-[14px]">🔸{item.label}</span>
@@ -317,14 +331,16 @@ export function Top() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-1.5">
-          <Link
-            href="/plan-du-site"
-            aria-label="Recherche"
-            title="Recherche"
-            className="hidden h-9 w-9 items-center justify-center rounded-xl p-2 text-white transition-colors duration-150 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-text-link dark:focus-visible:outline-orange-600 md:inline-flex motion-reduce:transition-none"
+          <Button
+            asChild
+            variant="outline"
+            size="icon"
+            className="hidden border-white/70 bg-white/90 text-sky-900 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-text-link hover:bg-text-link/10 hover:shadow-md focus-visible:ring-text-link dark:border-sky-700 dark:bg-slate-800 dark:text-white dark:hover:border-orange-600 dark:hover:bg-slate-700 md:inline-flex motion-reduce:transform-none motion-reduce:transition-none"
           >
-            <Search aria-hidden="true" className="h-5 w-5" />
-          </Link>
+            <Link href="/plan-du-site" aria-label="Recherche" title="Recherche">
+              <Search aria-hidden="true" className="h-5 w-5" />
+            </Link>
+          </Button>
           <ThemeSwitcher />
           <button
             type="button"
@@ -371,7 +387,7 @@ export function Top() {
       >
         {navigationGroups.map((group) => {
           const expanded = openMobileGroup === group.id
-          const active = isActivePath(path, group.href)
+          const active = isGroupActive(path, group)
           const menuId = `mobile-${group.id}-menu`
 
           return (
@@ -388,7 +404,7 @@ export function Top() {
                     curr === group.id ? null : group.id,
                   )
                 }
-                className={`flex min-h-11 w-full items-center justify-between rounded-xl px-3 text-left font-semibold transition-colors duration-150 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-text-link dark:focus-visible:outline-orange-600 motion-reduce:transition-none ${
+                className={`flex min-h-11 w-full hover:translate-x-0.5 items-center justify-between rounded-xl px-3 text-left font-semibold transition-colors duration-150 hover:bg-text-link/10 focus-visible:outline focus-visible:outline-2 dark:hover:bg-orange-600/20 focus-visible:outline-text-link dark:focus-visible:outline-orange-600 motion-reduce:transition-none ${
                   active
                     ? 'border-l-2 border-text-link text-white dark:border-orange-600'
                     : 'text-white'
@@ -426,10 +442,10 @@ export function Top() {
                               if (hash) setCurrentHash(hash)
                               setIsMenuOpen(false)
                             }}
-                            className={`block border-l-2 px-3 py-1 text-white transition-all duration-150 ease-out hover:translate-x-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-text-link text-base dark:focus-visible:outline-orange-600 motion-reduce:transform-none motion-reduce:transition-none ${
+                            className={`block px-3 py-1 text-white transition-all duration-150 ease-out hover:translate-x-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-text-link text-base dark:focus-visible:outline-orange-600 motion-reduce:transform-none motion-reduce:transition-none ${
                               itemActive
-                                ? 'border-text-link hover:bg-text-link/15 font-semibold text-white dark:border-orange-600'
-                                : 'border-l-0 border-transparent hover:border-text-link hover:bg-text-link/15 dark:hover:border-orange-600 dark:hover:bg-orange-600/20'
+                                ? 'border-l-2 border-text-link hover:bg-text-link/10 font-semibold text-white dark:border-orange-600 dark:hover:bg-orange-600/20'
+                                : 'border-transparent hover:border-text-link hover:bg-text-link/10 dark:hover:border-orange-600 dark:hover:bg-orange-600/20'
                             }`}
                           >
                             ▫️{item.label}
@@ -443,11 +459,10 @@ export function Top() {
             </div>
           )
         })}
-
         <Link
           href="/plan-du-site"
           onClick={() => setIsMenuOpen(false)}
-          className="mt-2 flex min-h-10 items-center gap-2 rounded-xl px-3 text-base font-semibold text-white transition-colors duration-150 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-text-link dark:focus-visible:outline-orange-600 motion-reduce:transition-none"
+          className="mt-2 flex min-h-10 items-center gap-2 rounded-xl px-3 text-base font-semibold text-white transition-colors duration-150 hover:bg-text-link/10 dark:hover:bg-orange-600/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-text-link dark:focus-visible:outline-orange-600 motion-reduce:transition-none"
         >
           <Search aria-hidden="true" className="h-5 w-5" />
           Recherche
