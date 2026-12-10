@@ -256,7 +256,7 @@ const Needs = () => {
           <strong className="underline font-bold text-lg">
             8 questions essentielles
           </strong>{' '}
-          à se poser avant de choisir et acheter ta gyroroue&nbsp;:
+          à se poser avant de choisir et d&apos;acheter ta gyroroue&nbsp;:
         </p>
         <div className="space-y-0.5">
           <QuestionItem>

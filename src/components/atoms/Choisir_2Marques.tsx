@@ -31,7 +31,7 @@ const brands = [
         items: [{ href: 'http://www.begode.com', text: 'www.begode.com' }],
       },
       {
-        label: 'Youtube',
+        label: 'YouTube',
         items: [
           {
             href: 'https://www.youtube.com/@begode_levi',
@@ -86,7 +86,7 @@ const brands = [
         ],
       },
       {
-        label: 'Youtube',
+        label: 'YouTube',
         items: [
           {
             href: 'https://www.youtube.com/@INMOTIONSCV',
@@ -119,7 +119,7 @@ const brands = [
         items: [{ href: 'https://kingsong.com', text: 'www.kingsong.com' }],
       },
       {
-        label: 'Youtube',
+        label: 'YouTube',
         items: [
           {
             href: 'https://www.youtube.com/@KingsongIntellCoLtd',
@@ -174,7 +174,7 @@ const brands = [
         ],
       },
       {
-        label: 'Youtube',
+        label: 'YouTube',
         items: [
           {
             href: 'https://youtube.com/@veteranlinnea9952',
@@ -221,7 +221,7 @@ const brands = [
         items: [{ href: 'https://www.nosfet.com', text: 'www.nosfet.com' }],
       },
       {
-        label: 'Youtube',
+        label: 'YouTube',
         items: [
           {
             href: 'https://www.youtube.com/@nosfet_tech',
@@ -346,7 +346,7 @@ const Marques = () => {
             <p className="mt-0 mb-2">
               Les premières gyroroues grand public sont{' '}
               <strong className="text-sky-800 dark:text-sky-400">
-                apparues au mileu des années 2010
+                apparues au milieu des années 2010
               </strong>
               , dans la continuité des technologies d&apos;auto-équilibrage
               popularisées par le Segway. Le marché s&apos;est peu à peu

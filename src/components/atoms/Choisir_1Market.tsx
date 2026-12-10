@@ -119,7 +119,7 @@ const Market = () => {
                 <strong className="text-brown-900 dark:text-brown-300">
                   pistes cyclables
                 </strong>{' '}
-                sont leur terrain de jeu favoris. Elles sont parfaites pour{' '}
+                sont leurs terrains de jeu favoris. Elles sont parfaites pour{' '}
                 <strong className="text-brown-900 dark:text-brown-300">
                   rester discret{' '}
                 </strong>
@@ -197,9 +197,9 @@ const Market = () => {
                 <strong className="text-brown-900 dark:text-brown-300">
                   en agglomération
                 </strong>
-                , et un peu plus sereinement sur la chaussée au côté des autres
-                véhicules. Avec ces roues, on peut aller au travail la semaine,
-                et aller aussi se promener le week-end !
+                , et un peu plus sereinement sur la chaussée aux côtés des
+                autres véhicules. Avec ces roues, on peut aller au travail la
+                semaine, et aller aussi se promener le week-end !
               </li>
             </ul>
           </AccordionItem>
@@ -280,7 +280,7 @@ const Market = () => {
                 </strong>
                 de la micromobilité (40kg est souvent un minimum). Avec
                 seulement quelques modèles au début, l&apos;offre s&apos;est
-                étoffée au fur et a mesure des améliorations techniques
+                étoffée au fur et à mesure des améliorations techniques
                 (suspension, tension).
               </li>
             </ul>

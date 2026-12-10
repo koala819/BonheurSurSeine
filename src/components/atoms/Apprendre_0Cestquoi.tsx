@@ -259,8 +259,8 @@ const Apprendre0 = () => {
                   🎥 (<i>comme une toupie</i>) et assure l&apos;équilibre.
                 </li>
                 <li>
-                  Le pilote, lui, contrôle la direction (gauche/droite) comme en
-                  vélo ou en ski.
+                  Le pilote, lui, contrôle la direction (gauche/droite) comme à
+                  vélo ou à ski.
                 </li>
               </ul>
             </div>

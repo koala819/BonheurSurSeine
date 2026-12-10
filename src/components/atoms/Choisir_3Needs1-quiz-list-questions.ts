@@ -105,7 +105,7 @@ export const QUESTIONS: Question[] = [
         value: 'Q6_terrain1_lisse',
       },
       {
-        text: 'Varié : routes d’agglomération, chaussée dégradés et pavés',
+        text: 'Varié : routes d’agglomération, chaussées dégradées et pavés',
         value: 'Q6_terrain2_chaussee',
       },
       {

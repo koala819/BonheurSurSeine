@@ -252,7 +252,7 @@ const Practical_Battery = () => {
           </div>
           <p className="text-left mt-4 mb-2">
             Je t&apos;explique dans cette vidéo l&apos;architecture d&apos;un
-            pack batterie composées de cellules lithium-ion, la différence entre
+            pack batterie composé de cellules lithium-ion, la différence entre
             pourcentage et tension, et comment nos roues gèrent leur énergie
             pour assurer notre sécurité.
           </p>
@@ -420,7 +420,7 @@ const Practical_Battery = () => {
                 >
                   les températures extrêmes
                 </Link>
-                , etc. )
+                , etc.)
               </p>
             </aside>
             {/* LOGO */}

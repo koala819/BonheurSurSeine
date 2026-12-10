@@ -121,7 +121,7 @@ const Apprendre1 = () => {
               {
                 title: 'Protège ta roue',
                 icon: '🛡️',
-                text: 'Utilise de la mousse ou du papier bulle : elle va tomber, autant éviter les rayures.',
+                text: 'Utilise de la mousse ou du papier à bulles : elle va tomber, autant éviter les rayures.',
               },
               {
                 title: 'Trouve un bon spot',
@@ -233,7 +233,7 @@ const Apprendre1 = () => {
             {' '}
             Alors regarde
           </Link>
-          &nbsp;! C&apos;était mes débuts, et moi aussi j&apos;ai galéré...
+          &nbsp;! C&apos;étaient mes débuts, et moi aussi j&apos;ai galéré...
         </p>
         <p className="">
           Comme pour le vélo de notre enfance, cela demande juste un peu d&apos;

@@ -272,7 +272,7 @@ const Pneu = () => {
           <p className="mt-4">Il existe 3 grandes catégories&nbsp;:</p>
           <ul className="compactlist2 mb-0">
             <li>
-              <b>Route / Street </b>(slick)&nbsp;: structure et surface lisse.
+              <b>Route / Street </b>(slick)&nbsp;: structure et surface lisses.
               <br />
               Avantages&nbsp;: stabilité, silence, gain d&apos;autonomie si
               correctement gonflé.
@@ -290,7 +290,7 @@ const Pneu = () => {
               Inconvénients&nbsp;: bruit, vibrations, moins d&apos;autonomie.
             </li>
             <li>
-              <b>Hybrides / Mixte </b>(semi-cramponné)&nbsp;: <br />
+              <b>Hybride / Mixte </b>(semi-cramponné)&nbsp;: <br />
               Avantages&nbsp;: très bon compromis pour la ville et les chemins.
               <br />
               Inconvénients&nbsp;: mauvais nulle part, mais aussi excellent
@@ -340,7 +340,7 @@ const Pneu = () => {
           </div>
           <div className="pinkBlock_pneu mb-2">
             <b className="mb-0 mt-0">
-              ⚠️ Sous gonfler son pneu (&lt;2 bars), c&apos;est prendre le
+              ⚠️ Sous-gonfler son pneu (&lt;2 bars), c&apos;est prendre le
               risque d&apos;abîmer la jante…
               <br />
             </b>

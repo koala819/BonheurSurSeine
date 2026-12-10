@@ -44,7 +44,7 @@ export function BonheurScore1({
               Ton avis compte
             </h2>
           </div>
-          <p className="mb-0 mt-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+          <p className="mb-0 mt-3 text-sm leading-relaxed text-slate-700 dark:text-slate-100">
             L&apos;objectif de mes tests est de t&apos;aider à trouver{' '}
             <strong className="font-semibold text-fuchsia-800 dark:text-fuchsia-300">
               la roue qui te conviendra le mieux
@@ -62,8 +62,8 @@ export function BonheurScore1({
               transition-colors items-center
               focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2
               focus-visible:outline-fuchsia-700
-                bg-fuchsia-700 hover:bg-fuchsia-800
-                dark:bg-fuchsia-600 dark:hover:bg-fuchsia-500"
+                bg-fuchsia-600/90 hover:bg-fuchsia-700/90
+                dark:bg-fuchsia-800 dark:hover:bg-fuchsia-700"
             >
               ✍️ Donne ton avis <span aria-hidden="true">↗</span>
             </button>
@@ -81,7 +81,7 @@ export function BonheurScore1({
               </h2>
             </div>
             <dl className="m-0 flex items-center gap-x-3 text-right">
-              <div className="px-1 rounded-md text-right border border-fuchsia-200 bg-fuchsia-50 dark:bg-fuchsia-950/40 dark:border-slate-700">
+              <div className="px-1 rounded-md text-right border border-fuchsia-200 bg-fuchsia-50 dark:bg-fuchsia-900/40 dark:border-slate-700">
                 <dt className="text-[10px] font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
                   Modèles testés
                 </dt>
@@ -90,7 +90,7 @@ export function BonheurScore1({
                 </dd>
               </div>
               {latestDate && (
-                <div className="px-1 rounded-md text-right border border-fuchsia-200 bg-fuchsia-50 dark:bg-fuchsia-950/40 dark:border-slate-700">
+                <div className="px-1 rounded-md text-right border border-fuchsia-200 bg-fuchsia-50 dark:bg-fuchsia-900/40 dark:border-slate-700">
                   <dt className="text-[10px] font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
                     Dernier ajout
                   </dt>
@@ -101,7 +101,7 @@ export function BonheurScore1({
               )}
             </dl>
           </div>
-          <ul className="mb-0 ml-4 mt-2 list-disc space-y-0.5 text-sm text-slate-700 dark:text-slate-300">
+          <ul className="mb-0 ml-4 mt-2 list-disc space-y-0.5 text-sm text-slate-700 dark:text-slate-100">
             {latestAdditions.map((gyroroue) => (
               <li
                 key={`${gyroroue.data.constructeur}-${gyroroue.data.modele}-${gyroroue.data.date}`}
@@ -115,7 +115,7 @@ export function BonheurScore1({
               </li>
             ))}
           </ul>
-          <p className="mb-0 mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+          <p className="mb-0 mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-100">
             🆙 Ce comparatif s&apos;enrichie au fil de mes essais. Pour
             découvrir toutes les roues que je teste,{' '}
             <Link
@@ -178,7 +178,7 @@ export function BonheurScore1({
           }
         >
           <div className="grid gap-4 md:grid-cols-[minmax(0,1.2fr)_minmax(280px,0.8fr)]">
-            <div className="text-sm leading-relaxed text-slate-800 dark:text-slate-200">
+            <div className="text-sm leading-relaxed text-slate-800 dark:text-slate-100">
               <p className="mb-3 mt-0">
                 Les notes du BonheurScore reflètent uniquement{' '}
                 <strong className="font-semibold text-fuchsia-800 dark:text-fuchsia-300">

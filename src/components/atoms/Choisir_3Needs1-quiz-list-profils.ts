@@ -40,7 +40,7 @@ export const PROFILES: Record<string, ProfileData> = {
     title: "⚙️ L'Agile",
     subtitle: 'Compromis compacité et autonomie (max 25kg)',
     description:
-      "Tu fais tes trajets avec ta roue, mais tu souhaites conserver une roue compacte et discrète. Il te faut une roue très agile. Même si tu dois régulièrement soulever ta roue, tu acceptes un poids allant jusqu'à 25kg en échange d'une autonomie accrued.",
+      "Tu fais tes trajets avec ta roue, mais tu souhaites conserver une roue compacte et discrète. Il te faut une roue très agile. Même si tu dois régulièrement soulever ta roue, tu acceptes un poids allant jusqu'à 25kg en échange d'une autonomie accrue.",
     wheels: ['Kingsong 16S Pro', 'Inmotion V10F', 'Kingsong 18XL'],
   },
   P2_3_citadin_exigeant: {
@@ -135,7 +135,7 @@ export const PROFILES: Record<string, ProfileData> = {
     title: '🗺️ Le Grand Voyageur',
     subtitle: 'Roadtrips et autonomie sans compromis',
     description:
-      "Tu veux parcourir des distances exceptionnelles sans te soucier de la recharge. La capacité batterie et la stabilité routière passent avant toute considération de poids ou d'encombrement.",
+      "Tu veux parcourir des distances exceptionnelles sans te soucier de la recharge. La capacité de la batterie et la stabilité routière passent avant toute considération de poids ou d'encombrement.",
     wheels: ['Leaperkim Sherman-P', 'Kingsong F22', 'Leaperkim Oryx'],
   },
 }

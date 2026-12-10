@@ -119,7 +119,7 @@ const Suspension = () => {
           <p className="mt-2">
             Pourquoi ce succès ? Parce qu&apos;elle améliore le confort et la
             stabilité en absorbant une grande partie des chocs et des
-            vibrations&nbsp;: pavés, trous, racines, nids de poules, bosses…{' '}
+            vibrations&nbsp;: pavés, trous, racines, nids-de-poules, bosses…{' '}
             <strong className="text-olive-600 dark:text-olive-300">
               Tout devient beaucoup moins fatigant&nbsp;!
             </strong>
@@ -214,14 +214,14 @@ const Suspension = () => {
                   <td className="p-1">🌲 Offroad / chemins dégradés</td>
                   <td className="p-1 text-left">✅ Très intéressant</td>
                   <td className="p-1 text-right">
-                    Meilleure contrôle (bon entretien nécessaire)
+                    Meilleur contrôle (bon entretien nécessaire)
                   </td>
                 </tr>
                 <tr className="border-b border-gray-200 dark:border-gray-800 hover:bg-taupe-100 dark:hover:bg-taupe-700 transition">
                   <td className="p-1">⚡ Conduite sportive</td>
                   <td className="p-1 text-left">✅ Selon usage</td>
                   <td className="p-1 text-right">
-                    Accroit le confort et le centre de gravité
+                    Accroît le confort et le centre de gravité
                   </td>
                 </tr>
               </tbody>
@@ -910,11 +910,11 @@ const Suspension = () => {
                 Mal réglée, la suspension sera inefficace et désagréable !
               </li>
               <li>
-                Débutant ou budget serré&nbsp;? une roue non suspendue reste un
+                Débutant ou budget serré&nbsp;? Une roue non suspendue reste un
                 excellent choix (plus léger et plus simple).
               </li>
               <li>
-                Gros rouleur ou adepte du confort&nbsp;? la suspension changera
+                Gros rouleur ou adepte du confort&nbsp;? La suspension changera
                 votre vie, à condition de prendre 5 minutes pour effectuer les
                 réglages et les vérifier régulièrement.
               </li>
