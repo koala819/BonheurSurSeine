@@ -284,7 +284,7 @@ const Marques = () => {
      shadow-gray-400 hover:shadow-gray-400
      dark:shadow-neutral-900 dark:hover:shadow-neutral-950
      hover:border-sky-700    dark:hover:border-sky-600
-       hover:-translate-y-[1px]"
+       hover:-translate-y-[1px] motion-reduce:transform-none motion-reduce:transition-none"
     >
       <Accordion
         selectedKeys={openKeys}
@@ -420,16 +420,7 @@ const Marques = () => {
               variant="splitted"
               isCompact
               itemClasses={{
-                base: `group
-                  rounded-xl px-2
-                  border border-gray-200 dark:border-gray-600
-                  bg-gray-100/60 dark:bg-gray-800/40
-                  transition-all duration-300
-                  hover:shadow-lg
-                  hover:border-sky-700
-                  dark:hover:border-sky-600
-                  hover:-translate-y-[1px]
-                `,
+                base: 'group choisir-gyroroue__brand-accordion-item',
               }}
             >
               {brands.map((brand) => (
@@ -438,7 +429,9 @@ const Marques = () => {
                   aria-label={brand.name}
                   title={
                     <div className="flex flex-col">
-                      <span className="brandGyroroue">{brand.name}</span>
+                      <span className="choisir-gyroroue__brand-name">
+                        {brand.name}
+                      </span>
                       <span className="text-xs font-light text-gray-500 dark:text-gray-400">
                         Cliquer pour découvrir la marque
                       </span>
@@ -480,21 +473,15 @@ const Marques = () => {
                   <div className="flex flex-col md:flex-row items-center gap-x-3 gap-y-1">
                     {/* LOGO */}
                     <aside className="flex-shrink-0">
-                      <div
-                        className="rounded-2xl
-                          bg-white dark:bg-gray-700
-                          p-3 shadow-sm"
-                      >
-                        <Image
-                          src={brand.logo}
-                          alt={brand.alt}
-                          width={brand.width}
-                          height={brand.height}
-                          className="w-auto object-contain
+                      <Image
+                        src={brand.logo}
+                        alt={brand.alt}
+                        width={brand.width}
+                        height={brand.height}
+                        className="w-auto object-contain rounded-2xl shadow-md dark:shadow-gray-800
                             min-w-[90px]
                             max-w-[180px]"
-                        />
-                      </div>
+                      />
                     </aside>
 
                     {/* TEXTE */}

@@ -101,10 +101,7 @@ export const Quiz_Ecran = () => {
   return (
     <>
       {/* --- ÉCRAN D'ACCUEIL (Fixe sur la page) --- */}
-      <div
-        className="scroll-mt-56 mb-6 py-3 px-6 border border-emerald-500/30 rounded-xl bg-emerald-100 shadow-inner max-w-lg mx-auto
-         dark:bg-emerald-800 dark:border-emerald-600"
-      >
+      <div className="choisir-gyroroue__needs-quiz-launch">
         <div className="text-center py-2">
           <h3 className="text-xl font-bold ">
             <span className="text-4xl">🎯</span> Découvre ton profil&nbsp;!

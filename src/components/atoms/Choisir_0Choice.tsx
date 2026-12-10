@@ -33,7 +33,7 @@ const Choice = () => {
             d&apos;autres <strong>critères personnels</strong>.
           </p>
           <div>
-            <div className="blueBlock p-6 rounded-2xl shadow text-center space-y-1">
+            <div className="choisir-gyroroue__intro-callout">
               <p>
                 ➡️ J&apos;invite chacun, quand il le peut, à{' '}
                 <strong className="text-blue-800 dark:text-blue-300">

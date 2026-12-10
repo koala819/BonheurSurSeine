@@ -15,7 +15,7 @@ const Compare = () => {
     >
       <h2>Comparer</h2>
 
-      <div className="FuchiaBlockCompare">
+      <div className="choisir-gyroroue__comparison-callout">
         <h3 className="mb-2">
           📢 &laquo;&nbsp;Choisir, c&apos;est aussi renoncer…&nbsp;&raquo;
         </h3>
@@ -119,7 +119,7 @@ const Compare = () => {
           {/* LOGO */}
           <div className="flex-shrink-0">
             <Link href="https://www.eucfinder.com/fr" target="_blank">
-              <div className="rounded-2xl bg-fuchsia-200/50 dark:bg-fuchsia-800/50 p-2 shadow-sm hover:shadow-md transition">
+              <div className="choisir-gyroroue__comparison-tool-card">
                 {/* Version Claire : visible par défaut, cachée en mode dark */}
                 <Image
                   src={whitelogo}

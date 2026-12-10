@@ -75,7 +75,7 @@ const Needs = () => {
       <div className="mt-0 mb-4 grid grid-cols-1 sm:grid-cols-5 gap-2 items-center">
         {/* Bloc texte sur 4 des 5 colonnes */}
         <aside className="sm:col-span-3 space-y-0">
-          <div className="greenBlockChoisir mb-0 mt-0">
+          <div className="choisir-gyroroue__needs-callout mb-0 mt-0">
             <h3 className="mt-0 mb-0">
               ⚠️ &laquo;&nbsp;La roue parfaite n&apos;existe
               pas&nbsp;!&nbsp;&raquo;
@@ -171,7 +171,7 @@ const Needs = () => {
       {/*----------------------------------------------*/}
       {/*--                  BLOCS                   --*/}
       {/*----------------------------------------------*/}
-      <div className="greenBlockChoisir mb-0 mt-0">
+      <div className="choisir-gyroroue__needs-callout mb-0 mt-0">
         <h3 className="mb-0 mt-0 text-left">
           💡 Pas besoin d&apos;avoir la dernière grosse roue pour découvrir le
           bonheur de rouler&nbsp;!
@@ -314,7 +314,7 @@ const Needs = () => {
       {/*----------------------------------------------*/}
       {/*--                  BLOCS                   --*/}
       {/*----------------------------------------------*/}
-      <div className="greenBlockChoisir mb-0 mt-0">
+      <div className="choisir-gyroroue__needs-callout mb-0 mt-0">
         <h3 className="mb-0 mt-0 text-left">
           🔎 Cela va de soi, mais on ne peut pas tout avoir&nbsp;!
         </h3>

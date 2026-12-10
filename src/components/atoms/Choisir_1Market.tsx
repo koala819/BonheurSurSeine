@@ -14,7 +14,7 @@ const Market = () => {
       <p className="mt-0 mb-0 ml-2 md:ml-0">
         Sur la base de mes tests, il est possible de distinguer{' '}
         <strong>
-          <span className="text-brown-800 dark:text-brown-700">
+          <span className="text-indigo-800 dark:text-indigo-200">
             3 grandes catégories
           </span>
         </strong>{' '}
@@ -29,29 +29,20 @@ const Market = () => {
           defaultExpandedKeys={['1', '2', '3']}
           variant="splitted"
           itemClasses={{
-            base: `group
-                  rounded-xl px-2
-                  border border-brown-200 dark:border-brown-500/50
-                  bg-brown-100/20 dark:bg-brown-900/10
-                  transition-all duration-300
-                  hover:shadow-lg
-                  hover:border-orange-700
-                  dark:hover:border-brown-600
-                  hover:-translate-y-[1px]
-                `,
+            base: 'group choisir-gyroroue__market-category',
           }}
         >
           <AccordionItem
             key="1"
             aria-label="Centre-Ville"
             title={
-              <span className="text-xl font-semibold text-brown-800 dark:text-brown-700">
+              <span className="text-xl font-semibold text-indigo-800 dark:text-indigo-200">
                 Centre-Ville
               </span>
             }
             subtitle={
               <span
-                className="block ml-2 text-sm text-brown-900 dark:text-brown-300"
+                className="block ml-2 text-sm text-indigo-900 dark:text-indigo-300"
                 title="Cliquer pour déplier"
               >
                 Idéale pour les petits trajets urbains
@@ -62,14 +53,14 @@ const Market = () => {
                 className="flex items-center justify-center
                         w-8 h-8
                         rounded-full
-                        bg-brown-800 dark:bg-brown-800/70
+                        bg-indigo-800 dark:bg-indigo-900/70
                         border
-                        border-brown-300 dark:border-brown-600
+                        border-indigo-300 dark:border-indigo-600
                         shadow-sm
                         transition-all duration-300
                         group-hover:scale-110
-                        group-hover:border-brown-300
-                        dark:group-hover:border-brown-500"
+                        group-hover:border-indigo-300
+                        dark:group-hover:border-indigo-500"
               >
                 <strong className="transition-transform">
                   <svg
@@ -93,17 +84,17 @@ const Market = () => {
             <ul className="list-disc pl-4 space-y-1 mb-4 ml-4">
               <li className="">
                 De par leur{' '}
-                <strong className="text-brown-900 dark:text-brown-300">
+                <strong className="text-indigo-900 dark:text-indigo-300">
                   petite taille
                 </strong>
                 , ces roues sont souvent proposées en entrée de gamme. Mais ce
                 sont elles{' '}
-                <strong className="text-brown-900 dark:text-brown-300">
+                <strong className="text-indigo-900 dark:text-indigo-300">
                   les vraies reines{' '}
                 </strong>
                 de la micro-mobilité. Car elles sont absolument parfaites pour
                 découvrir le pouvoir de la roue électrique&nbsp;:{' '}
-                <strong className="text-brown-900 dark:text-brown-300">
+                <strong className="text-indigo-900 dark:text-indigo-300">
                   la liberté et la praticité
                 </strong>
                 &nbsp;!
@@ -112,15 +103,15 @@ const Market = () => {
                 Compactes, faciles à transporter avec leur trolley, ultra
                 maniables et assez légères (max 25kg), elles offrent ce que la
                 roue a de meilleur. Les{' '}
-                <strong className="text-brown-900 dark:text-brown-300">
+                <strong className="text-indigo-900 dark:text-indigo-300">
                   centres-villes
                 </strong>{' '}
                 et les{' '}
-                <strong className="text-brown-900 dark:text-brown-300">
+                <strong className="text-indigo-900 dark:text-indigo-300">
                   pistes cyclables
                 </strong>{' '}
                 sont leurs terrains de jeu favoris. Elles sont parfaites pour{' '}
-                <strong className="text-brown-900 dark:text-brown-300">
+                <strong className="text-indigo-900 dark:text-indigo-300">
                   rester discret{' '}
                 </strong>
                 (sous un siège, dans un magasin), pour l&apos;intermodalité, et
@@ -132,13 +123,13 @@ const Market = () => {
             key="2"
             aria-label="Agglomération"
             title={
-              <span className="text-xl font-semibold text-brown-800 dark:text-brown-700">
+              <span className="text-xl font-semibold text-indigo-800 dark:text-indigo-200">
                 Agglomération
               </span>
             }
             subtitle={
               <span
-                className="block ml-2 text-sm text-brown-900 dark:text-brown-300"
+                className="block ml-2 text-sm text-indigo-900 dark:text-indigo-300"
                 title="Cliquer pour déplier"
               >
                 Confortable pour les trajets quotidiens
@@ -149,14 +140,14 @@ const Market = () => {
                 className="flex items-center justify-center
                         w-8 h-8
                         rounded-full
-                        bg-brown-800 dark:bg-brown-800/70
+                        bg-indigo-800 dark:bg-indigo-900/70
                         border
-                        border-brown-300 dark:border-brown-600
+                        border-indigo-300 dark:border-indigo-600
                         shadow-sm
                         transition-all duration-300
                         group-hover:scale-110
-                        group-hover:border-brown-300
-                        dark:group-hover:border-brown-500"
+                        group-hover:border-indigo-300
+                        dark:group-hover:border-indigo-500"
               >
                 <strong className="transition-transform">
                   <svg
@@ -181,11 +172,11 @@ const Market = () => {
               <li className="">
                 Un peu plus grosses et généralement équipées d&apos;une
                 suspension, ces roues offrent{' '}
-                <strong className="text-brown-900 dark:text-brown-300">
+                <strong className="text-indigo-900 dark:text-indigo-300">
                   plus de confort
                 </strong>{' '}
                 et{' '}
-                <strong className="text-brown-900 dark:text-brown-300">
+                <strong className="text-indigo-900 dark:text-indigo-300">
                   plus d&apos;autonomie
                 </strong>
                 . Cependant, avec un poids atteignant et dépassant parfois les
@@ -194,7 +185,7 @@ const Market = () => {
               </li>
               <li className="">
                 Leur taille leur permet de circuler{' '}
-                <strong className="text-brown-900 dark:text-brown-300">
+                <strong className="text-indigo-900 dark:text-indigo-300">
                   en agglomération
                 </strong>
                 , et un peu plus sereinement sur la chaussée aux côtés des
@@ -207,13 +198,13 @@ const Market = () => {
             key="3"
             aria-label="Loisir"
             title={
-              <span className="text-xl font-semibold text-brown-800 dark:text-brown-700">
+              <span className="text-xl font-semibold text-indigo-800 dark:text-indigo-200">
                 Loisir
               </span>
             }
             subtitle={
               <span
-                className="block ml-2 text-sm text-brown-900 dark:text-brown-300"
+                className="block ml-2 text-sm text-indigo-900 dark:text-indigo-300"
                 title="Cliquer pour déplier"
               >
                 Optimisée pour l&apos;aventure et l&apos;endurance
@@ -224,14 +215,14 @@ const Market = () => {
                 className="flex items-center justify-center
                         w-8 h-8
                         rounded-full
-                        bg-brown-800 dark:bg-brown-800/70
+                        bg-indigo-800 dark:bg-indigo-900/70
                         border
-                        border-brown-300 dark:border-brown-600
+                        border-indigo-300 dark:border-indigo-600
                         shadow-sm
                         transition-all duration-300
                         group-hover:scale-110
-                        group-hover:border-brown-300
-                        dark:group-hover:border-brown-500"
+                        group-hover:border-indigo-300
+                        dark:group-hover:border-indigo-500"
               >
                 <strong className="transition-transform">
                   <svg
@@ -255,11 +246,11 @@ const Market = () => {
             <ul className="list-disc pl-4 space-y-1 mb-4 ml-4">
               <li className="">
                 Ici,{' '}
-                <strong className="text-brown-900 dark:text-brown-300">
+                <strong className="text-indigo-900 dark:text-indigo-300">
                   aucune limite{' '}
                 </strong>
                 de taille, ni de poids ! Ces roues affichent des{' '}
-                <strong className="text-brown-900 dark:text-brown-300">
+                <strong className="text-indigo-900 dark:text-indigo-300">
                   spécifications techniques de haute volée
                 </strong>{' '}
                 (voltage, autonomie, puissance, suspension, vitesses max) que
@@ -268,14 +259,14 @@ const Market = () => {
                 D&apos;ailleurs, la praticité n&apos;est plus un argument
                 essentiel car ces modèles sont plutôt dédiés à la pratique
                 sportive :{' '}
-                <strong className="text-brown-900 dark:text-brown-300">
+                <strong className="text-indigo-900 dark:text-indigo-300">
                   grande randonnée, performance sur piste ou off-road
                 </strong>
                 .
               </li>
               <li className="">
                 On est sur les{' '}
-                <strong className="text-brown-900 dark:text-brown-300">
+                <strong className="text-indigo-900 dark:text-indigo-300">
                   poids lourds{' '}
                 </strong>
                 de la micromobilité (40kg est souvent un minimum). Avec
