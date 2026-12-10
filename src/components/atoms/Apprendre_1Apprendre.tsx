@@ -106,7 +106,7 @@ const Apprendre1 = () => {
       {/*              BLOC CONSEIL                  */}
       {/*--------------------------------------------*/}
       <div className="my-4" id="conseils">
-        <div className="blueBlock my-0 p-4">
+        <div className="apprendre-gyroroue__conseils-block my-0 p-4">
           <h4 className="mt-0 mb-2 text-xl font-bold">
             💡 7 conseils à retenir&nbsp;:
           </h4>
@@ -146,7 +146,7 @@ const Apprendre1 = () => {
             ].map(({ title, icon, text }, i) => (
               <div
                 key={i}
-                className="bg-blue-50 dark:bg-cyan-950 rounded-xl p-4 shadow text-justify h-full flex flex-col hover:shadow-lg transition-shadow"
+                className="apprendre-gyroroue__conseil-card"
               >
                 <h5 className="text-lg font-semibold mb-2">
                   {icon} {title}
@@ -157,7 +157,7 @@ const Apprendre1 = () => {
               </div>
             ))}
             {/* -- Tuto : placé DANS la même grid et qui occupe toute la largeur -- */}
-            <div className="bg-blue-50 dark:bg-cyan-950 rounded-xl p-4 shadow col-span-1 sm:col-span-2 lg:col-span-3 h-full flex flex-col hover:shadow-lg transition-shadow">
+            <div className="apprendre-gyroroue__conseil-card col-span-1 sm:col-span-2 lg:col-span-3">
               <h5 className="text-lg font-semibold mb-2">
                 🎥 Les « Tutos de la semaine »
               </h5>
@@ -182,7 +182,7 @@ const Apprendre1 = () => {
       {/*--------------------------------------------*/}
       {/*              BLOC PIEGES                   */}
       {/*--------------------------------------------*/}
-      <div className="yellowBlockpiege mb-4" id="pièges">
+      <div className="apprendre-gyroroue__pieges-block mb-4" id="pièges">
         <h4 className="mt-0 mb-0 text-xl font-bold">
           😱 7 pièges à éviter&nbsp;:
         </h4>

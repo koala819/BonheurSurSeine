@@ -62,21 +62,12 @@ const Apprendre0 = () => {
       {/*---------------------------------------------------------*/}
       {/* ----------------- Comment ça fonctionne --------------- */}
       {/*---------------------------------------------------------*/}
-      <div className="my-1 mx-2 bg-indigo-100 dark:bg-sky-800 rounded-xl shadow-md hover:shadow-lg transition-shadow dark:shadow-sky-950">
+      <div className="apprendre-gyroroue__accordion-wrapper">
         <Accordion
           variant="light"
           className="px-0"
           itemClasses={{
-            base: `group
-                  rounded-xl
-                  border border-gray-200 dark:border-gray-600
-                  bg-indigo-100 dark:bg-sky-800
-                  transition-all duration-300
-                  hover:shadow-lg
-                  hover:border-sky-700
-                  dark:hover:border-sky-600
-                  hover:-translate-y-[1px]
-                `,
+            base: 'group apprendre-gyroroue__accordion-item',
           }}
         >
           <AccordionItem
@@ -193,21 +184,12 @@ const Apprendre0 = () => {
       {/*---------------------------------------------------------*/}
       {/* ---------------  Pourquoi ça tient debout ------------- */}
       {/*---------------------------------------------------------*/}
-      <div className="my-1 mx-2 bg-indigo-100 dark:bg-sky-800 rounded-xl shadow-md hover:shadow-lg transition-shadow dark:shadow-sky-950">
+      <div className="apprendre-gyroroue__accordion-wrapper">
         <Accordion
           variant="light"
           className="px-0"
           itemClasses={{
-            base: `group
-                  rounded-xl
-                  border border-gray-200 dark:border-gray-600
-                  bg-indigo-100 dark:bg-sky-800
-                  transition-all duration-300
-                  hover:shadow-lg
-                  hover:border-sky-700
-                  dark:hover:border-sky-600
-                  hover:-translate-y-[1px]
-                `,
+            base: 'group apprendre-gyroroue__accordion-item',
           }}
         >
           <AccordionItem
@@ -271,21 +253,12 @@ const Apprendre0 = () => {
       {/*---------------------------------------------------------*/}
       {/* -----------------  Et c'est compliqué   --------------- */}
       {/*---------------------------------------------------------*/}
-      <div className="my-1 mx-2 bg-indigo-100 dark:bg-sky-800 rounded-xl shadow-md hover:shadow-lg transition-shadow dark:shadow-sky-950">
+      <div className="apprendre-gyroroue__accordion-wrapper">
         <Accordion
           variant="light"
           className="px-0"
           itemClasses={{
-            base: `group
-                  rounded-xl
-                  border border-gray-200 dark:border-gray-600
-                  bg-indigo-100 dark:bg-sky-800
-                  transition-all duration-300
-                  hover:shadow-lg
-                  hover:border-sky-700
-                  dark:hover:border-sky-600
-                  hover:-translate-y-[1px]
-                `,
+            base: 'group apprendre-gyroroue__accordion-item',
           }}
         >
           <AccordionItem
@@ -322,7 +295,7 @@ const Apprendre0 = () => {
             </p>
             <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-2 px-4 mb-2">
               {/* ------------------ Idées reçues ------------------ */}
-              <div className="p-2 bg-indigo-50 dark:bg-sky-950 rounded-lg hover:shadow-lg transition-shadow">
+              <div className="apprendre-gyroroue__mythe-card">
                 <p className="text-sm">
                   ❌ «&nbsp;Il faut avoir de l&apos;équilibre.&nbsp;»
                 </p>
@@ -331,7 +304,7 @@ const Apprendre0 = () => {
                   minutes suffisent pour trouver l&apos;équilibre.
                 </p>
               </div>
-              <div className="p-2 bg-indigo-50 dark:bg-sky-950 rounded-lg hover:shadow-lg transition-shadow">
+              <div className="apprendre-gyroroue__mythe-card">
                 <p className="text-sm">
                   ❌ «&nbsp;Mais c&apos;est dangereux...&nbsp;»
                 </p>
@@ -341,7 +314,7 @@ const Apprendre0 = () => {
                   maîtrisable qu&apos;un vélo ou une trottinette.
                 </p>
               </div>
-              <div className="p-2 bg-indigo-50 dark:bg-sky-950 rounded-lg hover:shadow-lg transition-shadow">
+              <div className="apprendre-gyroroue__mythe-card">
                 <p className="text-sm">
                   ❌ «&nbsp;C&apos;est pour les jeunes, ça&nbsp;!&nbsp;»
                 </p>
@@ -351,7 +324,7 @@ const Apprendre0 = () => {
                   plaisir.
                 </p>
               </div>
-              <div className="p-2 bg-indigo-50 dark:bg-sky-950 rounded-lg hover:shadow-lg transition-shadow">
+              <div className="apprendre-gyroroue__mythe-card">
                 <p className="text-sm">
                   ❌ «&nbsp;Et &ccedil;a va pas glisser&nbsp;?&nbsp;»
                 </p>
@@ -360,7 +333,7 @@ const Apprendre0 = () => {
                   évoluer sur toutes les surfaces, même la neige&nbsp;!
                 </p>
               </div>
-              <div className="p-2 bg-indigo-50 dark:bg-sky-950 rounded-lg hover:shadow-lg transition-shadow">
+              <div className="apprendre-gyroroue__mythe-card">
                 <p className="text-sm">
                   ❌ «&nbsp;Il faut un équipement.&nbsp;»
                 </p>
@@ -369,7 +342,7 @@ const Apprendre0 = () => {
                   suffisent pour rouler sereinement, comme pour le vélo.
                 </p>
               </div>
-              <div className="p-2 bg-indigo-50 dark:bg-sky-950 rounded-lg hover:shadow-lg transition-shadow">
+              <div className="apprendre-gyroroue__mythe-card">
                 <p className="text-sm">
                   ❌ «&nbsp;&Ccedil;a coûte cher, non&nbsp;?&nbsp;»
                 </p>
@@ -385,7 +358,7 @@ const Apprendre0 = () => {
       </div>
 
       {/*------------------------------------*/}
-      <div className="mb-6 mx-2 bg-indigo-100 dark:bg-sky-800 p-4 rounded-xl shadow-md">
+      <div className="apprendre-gyroroue__reassurance-block">
         <h4 className="font-bold mt-1 mb-1">
           ✳️ Oui, la gyroroue n&apos;est pas un véhicule comme les autres&nbsp;!{' '}
         </h4>

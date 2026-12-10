@@ -38,7 +38,7 @@ const Page = () => {
           </p>
         </div>
         {/* Bloc bleu à droite */}
-        <div className="blueBlock mt-0 mb-0">
+        <div className="apprendre-gyroroue__intro-block mt-0 mb-0">
           <h4 className="text-center mt-0 mb-0">
             ❤️ &laquo;&nbsp;Et c&apos;est parti&nbsp;!&nbsp;&raquo;
           </h4>
@@ -49,7 +49,10 @@ const Page = () => {
       <Cestquoi />
 
       {/* BLOCK MA FORMATION */}
-      <div className="pinkBlock_Formation scroll-mt-72" id="mes_formations">
+      <div
+        className="apprendre-gyroroue__formation-block scroll-mt-72"
+        id="mes_formations"
+      >
         <p className="font-semibold mt-0 mb-3 text-base md:text-lg">
           Si tu veux apprendre la roue électrique mais que tu as peur de te
           lancer, je propose des{' '}
@@ -76,8 +79,8 @@ const Page = () => {
       {/*Apprendre la gyroroue*/}
       <Apprendre />
 
-      {/*BLOCK JAUNE*/}
-      <div className="blueBlock">
+      {/* Bloc de conclusion */}
+      <div className="apprendre-gyroroue__conclusion-block">
         <h3>
           🥰 Et si tu croises un autre passionné,{' '}
           <strong>n&apos;oublie pas de le saluer&nbsp;!</strong>

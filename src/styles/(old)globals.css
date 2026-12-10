@@ -1,0 +1,334 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+h1 {
+  @apply mb-4 text-3xl font-bold sm:text-4xl md:mb-8 md:text-5xl;
+}
+h2 {
+  @apply mb-4 text-2xl font-semibold sm:text-3xl md:text-4xl;
+}
+h3 {
+  @apply mb-4 text-xl font-semibold sm:text-xl md:text-2xl;
+}
+h4 {
+  @apply mb-4 font-semibold text-large sm:text-large md:text-xl;
+}
+
+.rich-text p {
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+li,
+p,
+span,
+text {
+  @apply text-left text-sm md:text-base;
+}
+
+.list {
+  @apply list-inside list-disc space-y-2 pl-4;
+}
+.compactlist {
+  @apply list-inside list-disc space-y-0 pl-4;
+}
+.compactlist2 {
+  @apply list-outside list-disc space-y-0 pl-6;
+}
+
+.link-style {
+  @apply underline hover:text-blue-700 dark:hover:text-blue-400;
+}
+.link-style-no-underline {
+  @apply hover:text-blue-700 dark:hover:text-blue-400;
+}
+
+.blueBlock {
+  @apply mt-4 rounded-lg bg-blue-100 p-4 shadow-md transition-shadow dark:bg-cyan-800 md:ml-2 md:mr-2 md:mt-0;
+}
+.yellowBlock {
+  @apply mt-4 space-y-6 rounded-lg bg-yellow-200 p-4 shadow-md transition-shadow dark:bg-yellow-800 md:ml-2 md:mr-2 md:mt-0;
+}
+/*PAGE DICO*/
+.blueBlockDico {
+  @apply mt-4 rounded-lg bg-cyan-200/50 p-4 shadow-md transition-shadow dark:bg-cyan-800 md:ml-2 md:mr-2 md:mt-0;
+}
+
+/* PAGE BONHEURSCORE */
+.blueBlocknoteBSS {
+  @apply mt-4 rounded-xl bg-blue-100 p-4 dark:bg-cyan-800 md:ml-2 md:mr-2 md:mt-0;
+}
+
+/* PAGE APPRENDRE */
+.pinkBlock_Formation {
+  @apply mt-0 space-y-0 rounded-lg border-l-4 border-rose-400 bg-pink-100 p-4 shadow-md transition-shadow dark:bg-rose-800 md:ml-2 md:mr-2 md:mt-0;
+}
+.yellowBlockpiege {
+  @apply mt-4 space-y-1 rounded-lg bg-yellow-200 p-4 shadow-md transition-shadow dark:bg-yellow-800 md:ml-2 md:mr-2 md:mt-0;
+}
+
+/* PAGE CHOISIR */
+.brandGyroroue {
+  @apply font-semibold text-sky-800 text-large dark:text-sky-400;
+}
+.greenBlockChoisir {
+  @apply rounded-lg border-l-4 border-emerald-500 bg-emerald-100 p-4 shadow-md transition-shadow dark:bg-emerald-800 md:ml-2 md:mr-2 md:mt-0;
+}
+.FuchiaBlockCompare {
+  @apply mt-4 rounded-lg border-l-4 border-fuchsia-500 bg-fuchsia-100 p-4 shadow-md transition-shadow dark:bg-fuchsia-900 md:ml-2 md:mr-2 md:mt-0;
+}
+
+/* PAGE BIEN DEMARRER */
+.blueBlockdeballage {
+  @apply mt-4 space-y-1 bg-blue-100 p-4 shadow-md transition-shadow dark:bg-cyan-800 md:ml-2 md:mr-2 md:mt-0;
+}
+.TealBlockbonsens {
+  @apply space-y-1 rounded-lg border-l-4 border-teal-500 bg-teal-400 p-4 shadow-md transition-shadow dark:bg-teal-800 md:ml-2 md:mr-2 md:mt-0;
+}
+.pinkBlockassurance1 {
+  @apply mt-4 space-y-6 rounded-lg border-l-4 border-rose-400 bg-pink-100 p-4 shadow-md transition-shadow dark:bg-rose-800 md:ml-2 md:mr-2 md:mt-0;
+}
+.pinkBlockassurance2 {
+  @apply space-y-6 rounded-lg border-l-4 border-rose-400 bg-pink-100 p-4 shadow-md transition-shadow dark:bg-rose-800 md:ml-2 md:mr-2;
+}
+.slateBlockcoderoute {
+  @apply mt-4 space-y-6 rounded-lg border-l-4 border-slate-500 bg-slate-200 p-4 shadow-md transition-shadow dark:bg-slate-800 md:ml-2 md:mr-2 md:mt-0;
+}
+.yellowBlockcasque {
+  @apply rounded-lg border-l-4 border-yellow-500 bg-yellow-200 p-2 shadow-md transition-shadow dark:bg-yellow-800 md:ml-2 md:mr-2 md:mt-0;
+}
+.yellowBlockSecuriteRoutiere {
+  @apply mt-4 rounded-lg border-l-4 border-yellow-500 bg-yellow-200 p-4 shadow-md transition-shadow dark:bg-yellow-800 md:ml-2 md:mr-2 md:mt-0;
+}
+.brownBlockentretien {
+  @apply mt-4 space-y-1 rounded-lg border-l-4 border-amber-700 bg-brown-300 p-4 shadow-md transition-shadow dark:bg-amber-950 md:ml-2 md:mr-2 md:mt-0;
+}
+
+/* PAGE GUIDE PRATIQUE */
+.pinkBlock_batterie {
+  @apply mt-0 space-y-0 rounded-lg border-l-4 border-rose-400 bg-pink-100 p-4 shadow-md transition-shadow dark:bg-rose-800 md:ml-2 md:mr-2 md:mt-0;
+}
+.blueBlock_batterie {
+  @apply mt-4 rounded-lg  border-l-4 border-blue-500 bg-blue-100 p-4 shadow-md transition-shadow dark:border-cyan-500 dark:bg-cyan-800 md:ml-2 md:mr-2 md:mt-0;
+}
+.blueBlock_pneu {
+  @apply mt-4 rounded-lg  border-l-4 border-blue-500 bg-blue-100 p-4 shadow-md transition-shadow dark:border-cyan-500 dark:bg-cyan-800 md:ml-2 md:mr-2 md:mt-0;
+}
+.pinkBlock_pneu {
+  @apply mt-0 space-y-0 rounded-lg border-l-4 border-rose-400 bg-pink-100 p-4 shadow-md transition-shadow dark:bg-rose-800 md:ml-2 md:mr-2 md:mt-0;
+}
+.BlockSuspension {
+  @apply my-2 space-y-1 rounded-lg border-l-4 border-olive-500 bg-olive-300 p-4 shadow-md transition-shadow dark:bg-olive-700 md:ml-2 md:mr-2;
+}
+
+/*---------------------------------------*/
+.chevronAccordionItem {
+  @apply text-4xl font-extrabold text-black dark:text-white;
+}
+.chevronAccordionItemsmall1 {
+  @apply text-xl font-extrabold text-brown-700 dark:text-white;
+}
+.chevronAccordionItemsmall2 {
+  @apply text-xl font-extrabold text-sky-900 dark:text-white;
+}
+
+.small-caps {
+  font-variant: small-caps;
+  font-size: 0.9em; /* optionnel, pour ajuster la taille */
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 48%;
+  }
+}
+
+/* Espace entre les slides */
+.slick-slide > div {
+  margin: 0 4px;
+}
+
+/* Mise en higlight du lien vers le jeux */
+.animated-gradient-text {
+  background: linear-gradient(270deg, #e259f7, #7c3aed, #d946ef, #7c3aed);
+  background-size: 600% 600%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientAnimation 3s ease forwards;
+}
+
+@keyframes gradientAnimation {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/*---------------------------------------*/
+/*           AJOUT GAME                  */
+/*---------------------------------------*/
+/*Animation +1VIE -1MORT*/
+@keyframes pingVIEMORT {
+  75%,
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+.animate-pingVIEMORT {
+  animation: pingVIEMORT 5s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/*Animation SOL*/
+@keyframes scrollGround {
+  0% {
+    background-position-x: 0;
+  }
+  100% {
+    background-position-x: -100px; /* ajustable selon la taille du sprite */
+  }
+}
+.ground-animate {
+  animation: scrollGround 2s linear infinite;
+}
+
+/*Animation SPRITE WHEELER*/
+@keyframes dinoRun {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: -144px 0;
+  } /* adapte selon ton sprite */
+}
+.animate-dino {
+  animation: dinoRun 0.5s steps(3) infinite;
+  background-size: 300% 100%; /* 3 frames horizontales */
+}
+
+/*Animation VOITURE-CACTUS*/
+@keyframes cactusMove {
+  0% {
+    transform: translateX(100vw);
+  }
+  100% {
+    transform: translateX(-300px);
+  }
+}
+.animate-cactus {
+  animation: cactusMove linear forwards;
+  position: absolute;
+}
+
+/*Animation BONUS*/
+@keyframes BONUSmove {
+  0% {
+    left: 100%;
+  }
+  100% {
+    left: -100px;
+  }
+}
+@keyframes BONUSfloatY {
+  0%,
+  20%,
+  40%,
+  60%,
+  80%,
+  100% {
+    transform: translateY(+16px);
+  }
+  10%,
+  30%,
+  50%,
+  70%,
+  90% {
+    transform: translateY(-6px);
+  }
+}
+.animate-bonus {
+  position: absolute;
+  animation:
+    BONUSmove 6s linear forwards,
+    BONUSfloatY 4.5s ease-in-out infinite;
+  animation-delay: 0.1s;
+}
+
+/*Effet collecté*/
+.collected {
+  pointer-events: none;
+  opacity: 0.02;
+}
+
+/*Animation COLLECTE BONUS*/
+@keyframes collected-animation {
+  0% {
+    transform: scale(1) rotateY(0deg); /* Taille normale et aucune rotation */
+    opacity: 1;
+  }
+  30% {
+    transform: scale(2) rotateY(360deg); /* Légère rotation et agrandissement */
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1) rotateY(1080deg); /* Retour à l'état initial */
+    opacity: 0.7;
+  }
+}
+.collected-animation {
+  left: 14%;
+  top: 60px; /* Ajuste cette valeur pour définir la position verticale */
+  animation: collected-animation 2s ease-in-out;
+}
