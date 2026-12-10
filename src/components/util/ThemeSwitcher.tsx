@@ -29,7 +29,7 @@ export function ThemeSwitcher() {
       onClick={toggleTheme}
       aria-label={actionLabel}
       title={actionLabel}
-      className="border-white/70 bg-white/90 text-sky-900 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-text-link hover:bg-text-link/10 hover:shadow-md focus-visible:ring-text-link dark:border-sky-700 dark:bg-slate-800 dark:text-white dark:hover:border-orange-600 dark:hover:bg-slate-700 motion-reduce:transform-none motion-reduce:transition-none"
+      className="border-white/70 bg-white/90 text-sky-900 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-text-link hover:bg-text-link/10 hover:shadow-md focus-visible:ring-text-link dark:border-sky-700 dark:bg-slate-800 dark:text-white dark:hover:border-orange-800 dark:hover:bg-slate-700 motion-reduce:transform-none motion-reduce:transition-none"
     >
       <span aria-hidden="true" className="relative block h-5 w-5">
         <Sun

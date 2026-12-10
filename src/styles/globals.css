@@ -55,11 +55,6 @@ text {
   @apply mt-4 rounded-lg bg-cyan-200/50 p-4 shadow-md transition-shadow dark:bg-cyan-800 md:ml-2 md:mr-2 md:mt-0;
 }
 
-/* PAGE BONHEURSCORE */
-.blueBlocknoteBSS {
-  @apply mt-4 rounded-xl bg-blue-100 p-4 dark:bg-cyan-800 md:ml-2 md:mr-2 md:mt-0;
-}
-
 /* PAGE APPRENDRE */
 .apprendre-gyroroue__accordion-wrapper {
   @apply mx-2 my-1 rounded-xl bg-gradient-to-br from-indigo-50 via-blue-100 to-sky-100 shadow-md transition-shadow duration-200 ease-out hover:shadow-lg dark:from-slate-900 dark:via-sky-950 dark:to-indigo-950 dark:shadow-sky-950;
@@ -77,10 +72,10 @@ text {
   @apply rounded-lg bg-gradient-to-br from-sky-50 via-blue-100 to-cyan-100 p-4 shadow-md transition-[box-shadow,transform] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg motion-reduce:transform-none motion-reduce:transition-none dark:from-slate-800 dark:via-sky-900 dark:to-cyan-900 md:ml-2 md:mr-2;
 }
 .apprendre-gyroroue__formation-block {
-  @apply mt-0 space-y-0 rounded-lg border-l-4 border-rose-400 bg-gradient-to-br from-rose-50 via-pink-100 to-rose-100 p-4 shadow-md transition-[box-shadow,transform] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg motion-reduce:transform-none motion-reduce:transition-none dark:border-rose-500 dark:from-slate-900 dark:via-rose-950 dark:to-pink-900 md:ml-2 md:mr-2 md:mt-0;
+  @apply mt-0 space-y-0 rounded-lg border-l-4 border-rose-400 bg-gradient-to-br from-rose-100/60 via-pink-100 to-rose-100 p-4 shadow-md transition-[box-shadow,transform] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg motion-reduce:transform-none motion-reduce:transition-none dark:border-rose-500 dark:from-slate-900 dark:via-rose-950 dark:to-pink-900 md:ml-2 md:mr-2 md:mt-0;
 }
 .apprendre-gyroroue__conseils-block {
-  @apply rounded-lg bg-gradient-to-br from-sky-50 via-blue-100 to-cyan-100 p-4 shadow-md transition-[box-shadow,transform] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg motion-reduce:transform-none motion-reduce:transition-none dark:from-slate-900 dark:via-sky-950 dark:to-cyan-900 md:ml-2 md:mr-2;
+  @apply rounded-lg bg-gradient-to-br from-sky-50 via-blue-100 to-cyan-100 p-4 shadow-md transition-[box-shadow,transform] duration-200 ease-out hover:shadow-lg motion-reduce:transform-none motion-reduce:transition-none dark:from-slate-900 dark:via-sky-950 dark:to-cyan-900 md:ml-2 md:mr-2;
 }
 .apprendre-gyroroue__conseil-card {
   @apply flex h-full flex-col rounded-xl bg-gradient-to-br from-white via-blue-50 to-cyan-100 p-4 text-justify shadow transition-[box-shadow,transform] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg motion-reduce:transform-none motion-reduce:transition-none dark:from-slate-800 dark:via-cyan-950 dark:to-sky-950;
@@ -140,18 +135,21 @@ text {
 }
 
 /* PAGE BIEN DEMARRER */
-.blueBlockdeballage {
-  @apply mt-4 space-y-1 bg-blue-100 p-4 shadow-md transition-shadow dark:bg-cyan-800 md:ml-2 md:mr-2 md:mt-0;
+.debuter-gyroroue__deballage-transport {
+  @apply space-y-0 rounded-xl border border-blue-100 bg-gradient-to-br from-sky-50 via-blue-50 to-cyan-100 p-4 shadow-sm transition-shadow duration-200 hover:shadow-md dark:border-slate-700 dark:from-slate-900 dark:via-blue-950 dark:to-cyan-950;
 }
-.TealBlockbonsens {
-  @apply space-y-1 rounded-lg border-l-4 border-teal-500 bg-teal-400 p-4 shadow-md transition-shadow dark:bg-teal-800 md:ml-2 md:mr-2 md:mt-0;
+/* PAGE BIEN DEMARRER - PARTIE BON SENS */
+.debuter-gyroroue_bon-sens {
+  @apply mt-4 rounded-lg border-l-4 border-teal-500 bg-gradient-to-br from-teal-50 via-cyan-100 to-teal-100 p-4 shadow-md transition-[box-shadow,transform] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg motion-reduce:transform-none motion-reduce:transition-none dark:border-teal-700  dark:from-slate-900 dark:via-teal-950 dark:to-cyan-950 md:ml-2 md:mr-2 md:mt-0;
 }
+/* PAGE BIEN DEMARRER - PARTIE ASSURANCE */
 .pinkBlockassurance1 {
-  @apply mt-4 space-y-6 rounded-lg border-l-4 border-rose-400 bg-pink-100 p-4 shadow-md transition-shadow dark:bg-rose-800 md:ml-2 md:mr-2 md:mt-0;
+  @apply mt-4 rounded-lg border-l-4 border-rose-500 bg-gradient-to-br from-pink-200 via-rose-100 to-pink-100 p-4 shadow-md transition-[box-shadow,transform] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg motion-reduce:transform-none motion-reduce:transition-none dark:border-rose-400 dark:from-pink-950 dark:via-rose-900 dark:to-pink-900 md:ml-2 md:mr-2 md:mt-0;
 }
 .pinkBlockassurance2 {
-  @apply space-y-6 rounded-lg border-l-4 border-rose-400 bg-pink-100 p-4 shadow-md transition-shadow dark:bg-rose-800 md:ml-2 md:mr-2;
+  @apply space-y-6 rounded-lg border-l-4 border-rose-400 bg-gradient-to-br from-pink-200 via-rose-100 to-pink-100 p-4 shadow-md transition-shadow duration-200 hover:-translate-y-0.5 dark:from-pink-950 dark:via-rose-900 dark:to-pink-900 md:ml-2 md:mr-2;
 }
+/* PAGE BIEN DEMARRER - PARTIE CODE DE LA ROUTE */
 .slateBlockcoderoute {
   @apply mt-4 space-y-6 rounded-lg border-l-4 border-slate-500 bg-slate-200 p-4 shadow-md transition-shadow dark:bg-slate-800 md:ml-2 md:mr-2 md:mt-0;
 }
@@ -161,6 +159,7 @@ text {
 .yellowBlockSecuriteRoutiere {
   @apply mt-4 rounded-lg border-l-4 border-yellow-500 bg-yellow-200 p-4 shadow-md transition-shadow dark:bg-yellow-800 md:ml-2 md:mr-2 md:mt-0;
 }
+/* PAGE BIEN DEMARRER - PARTIE ENTRETIEN */
 .brownBlockentretien {
   @apply mt-4 space-y-1 rounded-lg border-l-4 border-amber-700 bg-brown-300 p-4 shadow-md transition-shadow dark:bg-amber-950 md:ml-2 md:mr-2 md:mt-0;
 }

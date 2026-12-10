@@ -83,10 +83,10 @@ const CommonSense = () => {
             indicator: 'data-[open=true]:rotate-180 transition-transform',
           }}
         >
-          <div className="mb-3 grid grid-cols-1 md:grid-cols-5 gap-1 items-stretch">
+          <div className="mb-3 grid grid-cols-1 md:grid-cols-5 gap-1 gap-y-3 items-stretch">
             {/* Bloc texte sur 3 colonnes */}
             <aside className="md:col-span-3">
-              <div className="TealBlockbonsens my-0 grid grid-cols-1 gap-1 h-full">
+              <div className="rounded-2xl border-l-4 border-teal-500  bg-gradient-to-br from-cyan-100 via-teal-100 to-cyan-200 p-3 shadow-md transition-[box-shadow,transform,border-color] duration-300 ease-out hover:shadow-lg motion-reduce:transform-none motion-reduce:transition-none dark:border-teal-700 dark:from-teal-900 dark:via-cyan-950 dark:to-teal-900 md:ml-2 md:mr-2 md:mt-0 my-0 grid grid-cols-1 gap-2 h-full">
                 {[
                   {
                     icon: '☠️',
@@ -107,7 +107,7 @@ const CommonSense = () => {
                 ].map(({ icon, text }, i) => (
                   <div
                     key={i}
-                    className="bg-teal-50 dark:bg-teal-900 rounded-xl px-2 py-2 my-0 shadow text-left"
+                    className="border border-cyan-200 bg-white/90 shadow-sm transition-[box-shadow,transform,border-color] duration-300 ease-out hover:-translate-y-0.5 hover:border-cyan-400 hover:shadow-md motion-reduce:transform-none motion-reduce:transition-none dark:border-teal-700 dark:bg-teal-950/70 dark:hover:border-teal-600  my-0 rounded-xl px-3 py-2 text-left"
                   >
                     <h4 className="text-lg font-semibold my-0">
                       {icon} {text}
@@ -117,7 +117,7 @@ const CommonSense = () => {
               </div>
             </aside>
             {/* Image sur 2 colonnes */}
-            <aside className="md:col-span-2 h-full flex justify-center md:justify-end bg-teal-50 dark:bg-teal-100/60 rounded-lg">
+            <aside className="overflow-hidden rounded-2xl bg-gradient-to-br from-cyan-100 via-slate-100 to-teal-100 p-0 shadow-md transition-[box-shadow,transform,border-color] duration-300 ease-out hover:-translate-y-0.5 hover:border-teal-500 hover:shadow-lg motion-reduce:transform-none motion-reduce:transition-none dark:border-teal-600 dark:from-cyan-100 dark:via-white dark:to-teal-100 dark:hover:border-cyan-400 md:col-span-2 h-full flex justify-center md:justify-end">
               <Image
                 src={Image_bon_sens}
                 alt="Bon sens en gyroroue"
@@ -135,7 +135,7 @@ const CommonSense = () => {
               Respecte{' '}
               <Link
                 href="/debuter-gyroroue#code"
-                className="link-style font-bold text-teal-800 dark:text-teal-200"
+                className="link-style font-bold text-teal-800 dark:text-teal-400"
               >
                 <i>le code de la route</i>
               </Link>{' '}
@@ -143,42 +143,42 @@ const CommonSense = () => {
             </li>
             <li className="">
               Respecte les autres usagers (piétons, cyclistes, etc.). <br />
-              <strong className="text-teal-800 dark:text-teal-200">
+              <strong className="text-teal-800 dark:text-teal-400">
                 Mets-toi à leur place
               </strong>
               &nbsp;: pense à ce qu&apos;ils peuvent ressentir en te voyant
               arriver.
             </li>
             <li className="">
-              <strong className="text-teal-800 dark:text-teal-200">
+              <strong className="text-teal-800 dark:text-teal-400">
                 Anticipe&nbsp;:{' '}
               </strong>
               trajectoires, obstacles, comportements des autres usagers.{' '}
             </li>
             <li className="">
               Respecte les{' '}
-              <strong className="text-teal-800 dark:text-teal-200">
+              <strong className="text-teal-800 dark:text-teal-400">
                 distances de sécurité
               </strong>
               .
             </li>
             <li className="">
               Sois{' '}
-              <strong className="text-teal-800 dark:text-teal-200">
+              <strong className="text-teal-800 dark:text-teal-400">
                 visible
               </strong>{' '}
               mais n&apos;aveugle pas les autres.
             </li>
             <li className="">
               Maîtrise toujours ta{' '}
-              <strong className="text-teal-800 dark:text-teal-200">
+              <strong className="text-teal-800 dark:text-teal-400">
                 vitesse
               </strong>{' '}
               ! Ne roule jamais plus vite que ce que tu peux freiner.
             </li>
           </ul>
           {/*-----------------------------------------*/}
-          <div className="TealBlockbonsens mb-6">
+          <div className="debuter-gyroroue_bon-sens mb-6">
             <h4 className="my-0">
               🔥 Les protections n&apos;évitent ni le danger ni la chute, la
               vigilance, oui&nbsp;!
@@ -220,46 +220,46 @@ const CommonSense = () => {
             <div className="col-span-1 sm:col-span-2 md:col-span-3">
               <ul className="list-disc pl-8 space-y-1 mb-1">
                 <li className="">
-                  <strong className="text-teal-800 dark:text-teal-200">
+                  <strong className="text-teal-800 dark:text-teal-400">
                     Le casque
                   </strong>{' '}
                   (jet ou intégral)&nbsp;: son port est{' '}
-                  <strong className="text-teal-800 dark:text-teal-200">
+                  <strong className="text-teal-800 dark:text-teal-400">
                     vivement recommandé{' '}
                   </strong>
                   (sans pourtant être obligatoire).
                 </li>
                 <li className="">
-                  <strong className="text-teal-800 dark:text-teal-200">
+                  <strong className="text-teal-800 dark:text-teal-400">
                     Les gants
                   </strong>
                   &nbsp;: beaucoup de wheelers en choisissent avec{' '}
-                  <strong className="text-teal-800 dark:text-teal-200">
+                  <strong className="text-teal-800 dark:text-teal-400">
                     protège-poignets
                   </strong>
                   . Certains complètent parfois leur tenue par des genouillères
                   ou des coudières.
                 </li>
                 <li>
-                  <strong className="text-teal-800 dark:text-teal-200">
+                  <strong className="text-teal-800 dark:text-teal-400">
                     Des lunettes
                   </strong>
                   &nbsp;: elles protègeront tes yeux (vent, insectes, froid) et
                   t&apos;éviteront toute gêne.
                 </li>
                 <li className="">
-                  <strong className="text-teal-800 dark:text-teal-200">
+                  <strong className="text-teal-800 dark:text-teal-400">
                     La sonnette
                   </strong>{' '}
                   (cf.{' '}
                   <Link
                     href="/debuter-gyroroue#code"
-                    className="link-style font-semibold text-teal-800 dark:text-teal-200"
+                    className="link-style font-semibold text-teal-800 dark:text-teal-400"
                   >
                     le code de la route
                   </Link>
                   )&nbsp;: utile pour signaler{' '}
-                  <strong className="text-teal-800 dark:text-teal-200">
+                  <strong className="text-teal-800 dark:text-teal-400">
                     amicalement
                   </strong>{' '}
                   ton approche et tes dépassements (astuce&nbsp;: fixe-la sur un
@@ -267,13 +267,13 @@ const CommonSense = () => {
                 </li>
                 <li>
                   Souvent oublié&nbsp;: un vêtement ou équipement{' '}
-                  <strong className="text-teal-800 dark:text-teal-200">
+                  <strong className="text-teal-800 dark:text-teal-400">
                     rétroréﬂéchissant
                   </strong>{' '}
                   lorsque la visibilité est insuffisante (cf.{' '}
                   <Link
                     href="/debuter-gyroroue#code"
-                    className="link-style font-semibold text-teal-800 dark:text-teal-200"
+                    className="link-style font-semibold text-teal-800 dark:text-teal-400"
                   >
                     le code de la route
                   </Link>
@@ -283,7 +283,7 @@ const CommonSense = () => {
             </div>
           </div>
           <p className="pl-2 mt-1 mb-3">
-            <strong className="text-teal-800 dark:text-teal-200">
+            <strong className="text-teal-800 dark:text-teal-400">
               Protège-toi&nbsp;!
             </strong>{' '}
             <br />
@@ -293,7 +293,7 @@ const CommonSense = () => {
             leurs yeux.
           </p>
           {/*-----------------------------------------*/}
-          <div className="TealBlockbonsens mb-6">
+          <div className="debuter-gyroroue_bon-sens mb-6">
             <h4 className="mb-0">
               🪖+🧤+…&nbsp; Abondance de biens ne nuit pas&nbsp;!
             </h4>
@@ -311,24 +311,24 @@ const CommonSense = () => {
           <ul className="list-disc pl-8 space-y-1 mb-3">
             <li className="text-justify">
               Prends le temps de connaître tes capacités, de{' '}
-              <strong className="text-teal-800 dark:text-teal-200">
+              <strong className="text-teal-800 dark:text-teal-400">
                 connaître ta roue
               </strong>
               , et{' '}
-              <strong className="text-teal-800 dark:text-teal-200">
+              <strong className="text-teal-800 dark:text-teal-400">
                 respecte la
               </strong>
               .
             </li>
             <li className="text-justify">
               Je répète : connais bien les limites de ta roue, respecte les, et{' '}
-              <strong className="text-teal-800 dark:text-teal-200">
+              <strong className="text-teal-800 dark:text-teal-400">
                 ne va pas au-delà&nbsp;!
               </strong>
             </li>
             <li>
               Respecte le{' '}
-              <strong className="text-teal-800 dark:text-teal-200">
+              <strong className="text-teal-800 dark:text-teal-400">
                 tilt-back{' '}
               </strong>
               (cf.{' '}
@@ -346,7 +346,7 @@ const CommonSense = () => {
             </li>
           </ul>
           {/*-----------------------------------------*/}
-          <div className="TealBlockbonsens">
+          <div className="debuter-gyroroue_bon-sens">
             <h4 className="mb-0">
               💟 Et n&apos;oublie pas : bon comportement = bonne image = bonne
               route&nbsp;!

@@ -335,7 +335,7 @@ export function Top() {
             asChild
             variant="outline"
             size="icon"
-            className="hidden border-white/70 bg-white/90 text-sky-900 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-text-link hover:bg-text-link/10 hover:shadow-md focus-visible:ring-text-link dark:border-sky-700 dark:bg-slate-800 dark:text-white dark:hover:border-orange-600 dark:hover:bg-slate-700 md:inline-flex motion-reduce:transform-none motion-reduce:transition-none"
+            className="hidden border-white/70 bg-white/90 text-sky-900 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-text-link hover:bg-text-link/10 hover:shadow-md focus-visible:ring-text-link dark:border-sky-700 dark:bg-slate-800 dark:text-white dark:hover:border-orange-800 dark:hover:bg-slate-700 md:inline-flex motion-reduce:transform-none motion-reduce:transition-none"
           >
             <Link href="/plan-du-site" aria-label="Recherche" title="Recherche">
               <Search aria-hidden="true" className="h-5 w-5" />
