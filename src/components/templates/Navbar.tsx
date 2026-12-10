@@ -1,400 +1,458 @@
 'use client'
 
-import {
-  Link,
-  Navbar,
-  NavbarBrand,
-  NavbarContent,
-  NavbarItem,
-} from '@heroui/react'
-import { useState } from 'react'
+import { ChevronDown, Menu, Search, X } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
 
 import Image from 'next/image'
+import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
-import { Button } from '@/components/ui/button'
 import { ThemeSwitcher } from '@/src/components/util/ThemeSwitcher'
 
 import logo from '@/public/BonheurSurSeine_logo.png'
-import PlanSite from '@/public/BonheurSurSeine_plandusite.png'
+
+type NavigationItem = {
+  label: string
+  href: string
+}
+
+const navigationGroups: {
+  id: string
+  label: string
+  href: string
+  items: NavigationItem[]
+}[] = [
+  {
+    id: 'bonheurscore',
+    label: 'BonheurScore',
+    href: '/BonheurScore',
+    items: [
+      { label: 'À propos', href: '/BonheurScore' },
+      { label: 'Tests et reviews', href: '/BonheurScore#liste-tests' },
+    ],
+  },
+  {
+    id: 'codes-promo',
+    label: 'Codes Promo',
+    href: '/codes-promo',
+    items: [
+      { label: 'Partenaires', href: '/codes-promo' },
+      {
+        label: 'Réductions exclusives',
+        href: '/codes-promo#grille_partenaires',
+      },
+    ],
+  },
+  {
+    id: 'tout-savoir',
+    label: 'Tout savoir',
+    href: '/tout-savoir-gyroroue',
+    items: [
+      { label: 'Accueil', href: '/tout-savoir-gyroroue' },
+      { label: 'Vidéos YouTube', href: '/videos-youtube' },
+      { label: 'Apprendre la gyroroue', href: '/apprendre-gyroroue' },
+      { label: 'Choisir sa gyroroue', href: '/choisir-gyroroue' },
+      { label: "L'essentiel pour débuter", href: '/debuter-gyroroue' },
+      { label: 'Aller plus loin', href: '/guide-utile-gyroroue' },
+      { label: "Le p'tit Dico du Bonheur", href: '/le-petit-dico-bonheur' },
+    ],
+  },
+  {
+    id: 'boite-a-idees',
+    label: 'Boîte à idées',
+    href: '/boite-a-idees',
+    items: [
+      { label: 'Proposer une idée', href: '/boite-a-idees#proposition' },
+      { label: 'Participer / voter', href: '/boite-a-idees#parcourir' },
+    ],
+  },
+  {
+    id: 'soutenir',
+    label: 'Soutenir',
+    href: '/mille-merci',
+    items: [
+      { label: 'Soutenir le projet', href: '/mille-merci#soutien' },
+      { label: 'Donner ton avis', href: '/mille-merci#tonavis' },
+      { label: 'Remerciements', href: '/mille-merci#copains' },
+    ],
+  },
+]
+
+function isActivePath(pathname: string, href: string) {
+  const basePath = href.split('#')[0]
+  if (!basePath) return false
+  return pathname === basePath || pathname.startsWith(`${basePath}/`)
+}
+
+function splitHref(href: string) {
+  const [basePath, hash] = href.split('#')
+  return { basePath, hash: hash ? `#${hash}` : '' }
+}
+
+function ConcaveUnderline() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 100 8"
+      preserveAspectRatio="none"
+      className="pointer-events-none mt-0.5 h-[5px] w-full overflow-visible"
+    >
+      <path
+        d="M 1 6.5 Q 50 1 99 6.5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        vectorEffect="non-scaling-stroke"
+      />
+    </svg>
+  )
+}
 
 export function Top() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [openMobileGroup, setOpenMobileGroup] = useState<string | null>(null)
+  const [currentHash, setCurrentHash] = useState('')
+  const [visibleSectionId, setVisibleSectionId] = useState<string | null>(null)
+  const navRef = useRef<HTMLElement>(null)
   const path = usePathname()
 
-  const menuItems = [
-    { name: 'Accueil', path: '/' },
-    { name: 'BonheurScore', path: '/BonheurScore' },
-    { name: 'Codes Promo', path: '/codes-promo' },
-    { name: 'Apprendre la roue', path: '/apprendre-gyroroue' },
-    { name: 'Choisir sa roue', path: '/choisir-gyroroue' },
-    { name: "L'essentiel pour bien démarrer", path: '/debuter-gyroroue' },
-    { name: 'Aller plus loin', path: '/guide-utile-gyroroue' },
-    { name: "Le p'tit Dico du Bonheur", path: '/le-petit-dico-bonheur' },
-    { name: 'Boîte à idées', path: '/boite-a-idees' },
-    { name: 'Vidéos YouTube', path: '/videos-youtube' },
-    { name: 'Soutenir', path: '/mille-merci' },
-  ]
+  useEffect(() => {
+    setIsMenuOpen(false)
+    setOpenMobileGroup(null)
+    setCurrentHash(typeof window !== 'undefined' ? window.location.hash : '')
+  }, [path])
 
-  /* --------------------------------------------- */
+  useEffect(() => {
+    const syncHash = () => setCurrentHash(window.location.hash)
+    window.addEventListener('hashchange', syncHash)
+    return () => window.removeEventListener('hashchange', syncHash)
+  }, [])
+
+  // Détecte quelle section ancrée (#id) est affichée dans la fenêtre
+  useEffect(() => {
+    const sectionIds = navigationGroups
+      .flatMap((group) => group.items)
+      .filter((item) => isActivePath(path, item.href))
+      .map((item) => splitHref(item.href).hash.replace(/^#/, ''))
+      .filter(Boolean)
+
+    if (sectionIds.length === 0) {
+      setVisibleSectionId(null)
+      return
+    }
+
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null)
+
+    if (elements.length === 0) {
+      setVisibleSectionId(null)
+      return
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort(
+            (a, b) => a.boundingClientRect.top - b.boundingClientRect.top,
+          )[0]
+
+        setVisibleSectionId(visible ? visible.target.id : null)
+      },
+      {
+        rootMargin: '-88px 0px -55% 0px',
+        threshold: 0,
+      },
+    )
+
+    elements.forEach((el) => observer.observe(el))
+
+    return () => observer.disconnect()
+  }, [path])
+
+  const isSubItemActive = (href: string) => {
+    const { basePath, hash } = splitHref(href)
+    if (!basePath || !(path === basePath || path.startsWith(`${basePath}/`))) {
+      return false
+    }
+
+    if (hash) {
+      const targetId = hash.slice(1)
+      const existsInDom =
+        typeof document !== 'undefined' &&
+        document.getElementById(targetId) !== null
+      return (
+        currentHash === hash || (existsInDom && visibleSectionId === targetId)
+      )
+    }
+
+    return !currentHash && !visibleSectionId
+  }
+
+  useEffect(() => {
+    if (!isMenuOpen) return
+
+    const handlePointerDown = (event: PointerEvent) => {
+      if (
+        event.target instanceof Node &&
+        !navRef.current?.contains(event.target)
+      ) {
+        setIsMenuOpen(false)
+        setOpenMobileGroup(null)
+      }
+    }
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        const focusTarget = navRef.current?.querySelector<HTMLButtonElement>(
+          '[aria-controls="mobile-navigation"]',
+        )
+        focusTarget?.focus()
+        setIsMenuOpen(false)
+        setOpenMobileGroup(null)
+      }
+    }
+
+    document.addEventListener('pointerdown', handlePointerDown)
+    document.addEventListener('keydown', handleKeyDown)
+
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown)
+      document.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [isMenuOpen])
+
   return (
-    <Navbar
-      className="py-4 px-0 bg-nav-light dark:bg-nav-dark"
-      isBordered={true}
-      position="static"
-      classNames={{
-        item: [
-          'flex',
-          'relative',
-          'h-full',
-          'items-center',
-          "data-[active=true]:after:content-['']",
-          'data-[active=true]:after:absolute',
-          'data-[active=true]:after:bottom-0',
-          'data-[active=true]:after:left-0',
-          'data-[active=true]:after:right-0',
-          'data-[active=true]:after:h-[2px]',
-          'data-[active=true]:after:rounded-[2px]',
-          'data-[active=true]:after:bg-[#fbbf24]',
-          'dark:data-[active=true]:after:bg-orange-600',
-        ],
-      }}
+    <header
+      ref={navRef}
+      className="relative z-40 border-b border-white/25 bg-gradient-to-r from-sky-700 via-nav-light to-sky-600 shadow-md shadow-slate-950/10 transition-colors duration-300 dark:border-white/10 dark:from-slate-950 dark:via-nav-dark dark:to-sky-900 dark:shadow-black/30 motion-reduce:transition-none"
     >
-      <div className="max-w-6xl mx-auto w-full flex justify-between items-center">
-        {/* ----------------------------- */}
-        {/*           Menu desktop        */}
-        {/* ----------------------------- */}
-        <NavbarContent className="mr-1" justify="center">
-          {/* Logo */}
-          <NavbarBrand>
-            <Link href="/" aria-current="page">
-              <Image
-                src={logo}
-                alt="Bonheur Sur Seine logo"
-                className="max-w-[60px] object-fill"
-                width={60}
-                height={60}
-              />
-            </Link>
-          </NavbarBrand>
-        </NavbarContent>
-        {/*--------------------------------------------*/}
-        {/* Menus */}
-        <NavbarContent
-          className="hidden md:flex gap-1 md:gap-1 lg:gap-3"
-          justify="center"
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-3 sm:px-4 md:h-20">
+        <Link
+          href="/"
+          aria-label="Bonheur Sur Seine - Accueil"
+          className="shrink-0 rounded-full ring-2 ring-white/60 shadow-md transition-transform duration-200 ease-out hover:scale-105 hover:ring-text-link dark:hover:ring-orange-600 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-text-link dark:focus-visible:outline-orange-600 motion-reduce:transform-none motion-reduce:transition-none"
         >
-          <div className="relative group">
-            <NavbarItem isActive={path.includes('/BonheurScore')}>
-              <Link
-                href="/BonheurScore"
-                className="text-white hover:text-text-link whitespace-nowrap"
-              >
-                BonheurScore
-              </Link>
-            </NavbarItem>
-            {/* Sous-menu */}
-            <div className="absolute left-0 top-full pt-1 w-44 rounded-lg bg-white dark:bg-gray-800 shadow-lg z-50 opacity-0 group-hover:opacity-100 group-hover:pointer-events-auto transition-opacity duration-200 pointer-events-none delay-50 dark:border-cyan-900 border-1">
-              <ul className="italic flex flex-col p-1 text-sm text-gray-800 dark:text-gray-100">
-                <li>
-                  <Link
-                    href="/BonheurScore"
-                    className="text-inherit text-sm hover:text-black dark:hover:text-white hover:bg-gray-200 dark:hover:bg-gray-700 rounded w-full"
-                  >
-                    🔸À propos
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/BonheurScore#liste-tests"
-                    className="text-inherit text-sm hover:text-black dark:hover:text-white hover:bg-gray-200 dark:hover:bg-gray-700 rounded w-full"
-                  >
-                    🔸Tous mes Tests
-                  </Link>
-                </li>
-              </ul>
-            </div>
-          </div>
-          {/*--------------------------------------------*/}
-          <div className="relative group">
-            <NavbarItem isActive={path.includes('/codes-promo')}>
-              <Link
-                href="/codes-promo"
-                className="text-white hover:text-text-link whitespace-nowrap"
-              >
-                Codes Promo
-              </Link>
-            </NavbarItem>
-            {/* Sous-menu */}
-            <div className="absolute left-0 top-full pt-1 w-44 rounded-lg bg-white dark:bg-gray-800 shadow-lg z-50 opacity-0 group-hover:opacity-100 group-hover:pointer-events-auto transition-opacity duration-200 pointer-events-none delay-50 dark:border-cyan-900 border-1">
-              <ul className="italic flex flex-col p-1 text-sm text-gray-800 dark:text-gray-100">
-                <li>
-                  <Link
-                    href="/codes-promo"
-                    className="text-inherit text-sm hover:text-black dark:hover:text-white hover:bg-gray-200 dark:hover:bg-gray-700 rounded w-full"
-                  >
-                    🔸Mes Partenaires
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/codes-promo#grille_partenaires"
-                    className="text-inherit text-sm hover:text-black dark:hover:text-white hover:bg-gray-200 dark:hover:bg-gray-700 rounded w-full"
-                  >
-                    🔸Offres Exclusives
-                  </Link>
-                </li>
-              </ul>
-            </div>
-          </div>
+          <Image
+            src={logo}
+            alt=""
+            className="h-11 w-11 rounded-full object-contain md:h-12 md:w-12"
+            width={48}
+            height={48}
+          />
+        </Link>
 
-          {/*--------------------------------------------*/}
-          <div className="relative group">
-            <NavbarItem isActive={path.includes('/tout-savoir-gyroroue')}>
-              <Link
-                href="/tout-savoir-gyroroue"
-                className="text-white hover:text-text-link whitespace-nowrap"
-              >
-                Tout savoir
-              </Link>
-            </NavbarItem>
-            {/* Sous-menu */}
-            <div className="absolute left-0 top-full pt-1 w-52 rounded-lg bg-white dark:bg-gray-800 shadow-lg z-50 opacity-0 group-hover:opacity-100 group-hover:pointer-events-auto transition-opacity duration-200 pointer-events-none delay-50 dark:border-cyan-900 border-1">
-              <ul className="italic flex flex-col p-1 text-sm text-gray-800 dark:text-gray-100">
-                <li>
-                  <Link
-                    href="/videos-youtube"
-                    className="text-inherit text-sm hover:text-black dark:hover:text-white hover:bg-gray-200 dark:hover:bg-gray-700 rounded w-full"
-                  >
-                    🔸Les vidéos YouTube
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/apprendre-gyroroue"
-                    className="text-inherit text-sm hover:text-black dark:hover:text-white hover:bg-gray-200 dark:hover:bg-gray-700 rounded w-full"
-                  >
-                    🔸Apprendre la monoroue
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/choisir-gyroroue"
-                    className="text-inherit text-sm hover:text-black dark:hover:text-white hover:bg-gray-200 dark:hover:bg-gray-700 rounded w-full"
-                  >
-                    🔸Choisir sa monoroue
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/debuter-gyroroue"
-                    className="text-inherit text-sm hover:text-black dark:hover:text-white hover:bg-gray-200 dark:hover:bg-gray-700 rounded w-full"
-                  >
-                    🔸L&apos;essentiel pour débuter
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/guide-utile-gyroroue"
-                    className="text-inherit text-sm hover:text-black dark:hover:text-white hover:bg-gray-200 dark:hover:bg-gray-700 rounded w-full"
-                  >
-                    🔸Aller plus loin
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/le-petit-dico-bonheur"
-                    className="text-inherit text-sm hover:text-black dark:hover:text-white hover:bg-gray-200 dark:hover:bg-gray-700 rounded w-full"
-                  >
-                    🔸Le p&apos;tit Dico du Bonheur
-                  </Link>
-                </li>
-              </ul>
-            </div>
-          </div>
+        {/* Navigation desktop */}
+        <nav
+          aria-label="Navigation principale"
+          className="hidden h-full items-center md:flex md:gap-0.5 lg:gap-1"
+        >
+          {navigationGroups.map((group) => {
+            const active = isActivePath(path, group.href)
+            const menuId = `desktop-${group.id}-menu`
 
-          {/*--------------------------------------------*/}
-          <div className="relative group">
-            <NavbarItem
-              isActive={
-                path.includes('/boite-a-idees') ||
-                path.includes('/videos-youtube')
-              }
-            >
-              <Link
-                href="/boite-a-idees"
-                className="text-white hover:text-text-link whitespace-nowrap"
+            return (
+              <div
+                key={group.id}
+                className="group relative flex h-full shrink-0 items-center"
               >
-                Boite à idées
-              </Link>
-            </NavbarItem>
-            {/* Sous-menu */}
-            <div className="absolute left-0 top-full pt-1 w-52 rounded-lg bg-white dark:bg-gray-800 shadow-lg z-50 opacity-0 group-hover:opacity-100 group-hover:pointer-events-auto transition-opacity duration-200 pointer-events-none delay-50 dark:border-cyan-900 border-1">
-              <ul className="italic flex flex-col p-1 text-sm text-gray-800 dark:text-gray-100">
-                <li>
-                  <Link
-                    href="/boite-a-idees#proposition"
-                    className="text-inherit text-sm hover:text-black dark:hover:text-white hover:bg-gray-200 dark:hover:bg-gray-700 rounded w-full"
-                  >
-                    🔸Proposer une idée
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/boite-a-idees#parcourir"
-                    className="text-inherit text-sm hover:text-black dark:hover:text-white hover:bg-gray-200 dark:hover:bg-gray-700 rounded w-full"
-                  >
-                    🔸Voter et participer
-                  </Link>
-                </li>
-              </ul>
-            </div>
-          </div>
-          {/*--------------------------------------------*/}
-          <div className="relative group">
-            <NavbarItem isActive={path.includes('/mille-merci')}>
-              <Link
-                href="/mille-merci"
-                className="text-white hover:text-text-link whitespace-nowrap"
-              >
-                Soutenir
-              </Link>
-            </NavbarItem>
-            {/* Sous-menu */}
-            <div className="absolute left-0 top-full pt-1 w-44 rounded-lg bg-white dark:bg-gray-800 shadow-lg z-50 opacity-0 group-hover:opacity-100 group-hover:pointer-events-auto transition-opacity duration-200 pointer-events-none delay-50 dark:border-cyan-900 border-1">
-              <ul className="italic flex flex-col p-1 text-sm text-gray-800 dark:text-gray-100">
-                <li>
-                  <Link
-                    href="/mille-merci#soutien"
-                    className="text-inherit text-sm hover:text-black dark:hover:text-white hover:bg-gray-200 dark:hover:bg-gray-700 rounded w-full"
-                  >
-                    🔸Soutenir mon travail
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/mille-merci#tonavis"
-                    className="text-inherit text-sm hover:text-black dark:hover:text-white hover:bg-gray-200 dark:hover:bg-gray-700 rounded w-full"
-                  >
-                    🔸Donner ton avis
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/mille-merci#copains"
-                    className="text-inherit text-sm hover:text-black dark:hover:text-white hover:bg-gray-200 dark:hover:bg-gray-700 rounded w-full"
-                  >
-                    🔸Remerciements
-                  </Link>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </NavbarContent>
+                <Link
+                  href={group.href}
+                  aria-current={active ? 'page' : undefined}
+                  className="inline-flex items-center gap-1 rounded-xl px-2.5 py-2 text-xs font-semibold whitespace-nowrap text-white transition-colors duration-150 ease-out hover:bg-white/10 lg:px-3 lg:text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-text-link  dark:focus-visible:outline-orange-600 motion-reduce:transition-none"
+                >
+                  <span className="relative inline-flex flex-col items-center">
+                    <span>{group.label}</span>
+                    {active && (
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute left-0 top-full w-full text-text-link dark:text-orange-600"
+                      >
+                        <ConcaveUnderline />
+                      </span>
+                    )}
+                  </span>
+                  <ChevronDown
+                    aria-hidden="true"
+                    className="h-3.5 w-3.5 opacity-85 transition-transform duration-200 ease-out group-hover:rotate-180 group-focus-within:rotate-180 motion-reduce:transition-none"
+                  />
+                </Link>
 
-        {/* Actions droite */}
-        <NavbarContent className="" justify="end">
-          <NavbarItem className="hidden md:inline-flex ml-1">
-            <Button
-              title="Plan du site"
-              variant="outline"
-              size="icon"
-              className="dark:bg-cyan-800 p-0.5"
-            >
-              <Link href="/plan-du-site" aria-current="page">
-                <Image
-                  src={PlanSite}
-                  alt="Plan du Site"
-                  className="object-fill dark:invert"
-                  width={60}
-                  height={60}
-                />
-              </Link>
-            </Button>
-          </NavbarItem>
-          <NavbarItem>
-            <ThemeSwitcher />
-          </NavbarItem>
+                {/* Sous-menu desktop */}
+                <div
+                  id={menuId}
+                  className="pointer-events-none absolute left-0 top-[75%] z-50 -translate-y-1 opacity-0 transition-[opacity,transform] duration-150 ease-out group-focus-within:pointer-events-auto group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100 motion-reduce:transform-none motion-reduce:transition-none shadow-lg"
+                >
+                  <ul className="w-max min-w-44 rounded-lg border border-slate-200/90 bg-white/95 py-1 leading-tight shadow-xl shadow-slate-950/15 backdrop-blur-md dark:border-white/10 dark:bg-nav-dark/95 dark:shadow-black/40">
+                    {group.items.map((item) => {
+                      const itemActive = isSubItemActive(item.href)
+                      const { hash } = splitHref(item.href)
+
+                      return (
+                        <li key={`${item.label}-${item.href}`}>
+                          <Link
+                            href={item.href}
+                            aria-current={itemActive ? 'page' : undefined}
+                            onClick={() => {
+                              if (hash) setCurrentHash(hash)
+                            }}
+                            className={`block whitespace-nowrap border-l-2 pl-1 pr-2.5 py-0.5 transition-all duration-150 ease-out hover:translate-x-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-text-link dark:focus-visible:outline-orange-600 motion-reduce:transform-none motion-reduce:transition-none ${
+                              itemActive
+                                ? 'border-text-link hover:bg-text-link/15 font-semibold text-slate-950 dark:border-orange-600 dark:text-orange-400'
+                                : 'border-l-0 border-transparent text-slate-700 hover:border-text-link hover:bg-text-link/15 hover:text-slate-950 dark:text-slate-200 dark:hover:border-orange-600 dark:hover:bg-orange-600/20 dark:hover:text-white'
+                            }`}
+                          >
+                            <span className="text-[14px]">🔸{item.label}</span>
+                          </Link>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                </div>
+              </div>
+            )
+          })}
+        </nav>
+
+        <div className="flex shrink-0 items-center gap-1.5">
+          <Link
+            href="/plan-du-site"
+            aria-label="Recherche"
+            title="Recherche"
+            className="hidden h-9 w-9 items-center justify-center rounded-xl p-2 text-white transition-colors duration-150 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-text-link dark:focus-visible:outline-orange-600 md:inline-flex motion-reduce:transition-none"
+          >
+            <Search aria-hidden="true" className="h-5 w-5" />
+          </Link>
+          <ThemeSwitcher />
           <button
             type="button"
             aria-label={isMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
-            className="md:hidden p-2"
-            onClick={() => setIsMenuOpen((open) => !open)}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-navigation"
+            className="inline-flex rounded-xl p-2 text-white transition-colors duration-150 hover:bg-white/10 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-text-link dark:focus-visible:outline-orange-600 md:hidden motion-reduce:transform-none motion-reduce:transition-none"
+            onClick={() => {
+              setIsMenuOpen((isOpen) => !isOpen)
+              setOpenMobileGroup(null)
+            }}
           >
-            {isMenuOpen ? (
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                fill="none"
-                stroke="white"
-                strokeWidth="2"
-                strokeLinecap="round"
-              >
-                <line x1="18" y1="6" x2="6" y2="18" />
-                <line x1="6" y1="6" x2="18" y2="18" />
-              </svg>
-            ) : (
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                fill="none"
-                stroke="white"
-                strokeWidth="2"
-                strokeLinecap="round"
-              >
-                <line x1="3" y1="6" x2="21" y2="6" />
-                <line x1="3" y1="12" x2="21" y2="12" />
-                <line x1="3" y1="18" x2="21" y2="18" />
-              </svg>
-            )}
+            <span aria-hidden="true" className="relative block h-6 w-6">
+              <Menu
+                className={`absolute inset-0 h-6 w-6 transition-all duration-200 ease-out motion-reduce:transition-none ${
+                  isMenuOpen
+                    ? 'rotate-45 scale-75 opacity-0'
+                    : 'rotate-0 scale-100 opacity-100'
+                }`}
+              />
+              <X
+                className={`absolute inset-0 h-6 w-6 transition-all duration-200 ease-out motion-reduce:transition-none ${
+                  isMenuOpen
+                    ? 'rotate-0 scale-100 opacity-100'
+                    : '-rotate-45 scale-75 opacity-0'
+                }`}
+              />
+            </span>
           </button>
-        </NavbarContent>
-
-        {/* ----------------------------- */}
-        {/*           Menu mobile         */}
-        {/* ----------------------------- */}
-        {isMenuOpen && (
-          <div className="md:hidden absolute top-full left-0 right-0 z-[100] bg-nav-light dark:bg-nav-dark shadow-lg flex flex-col py-2 px-4 max-h-[450px] overflow-y-auto">
-            {menuItems.map((item, index) => (
-              <Link
-                key={`${item.name}-${index}`}
-                href={item.path}
-                className="w-full rounded-xl hover:bg-rose-700 hover:text-white px-3 py-1.5 font-semibold transition-colors text-white"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                🔵&nbsp;&nbsp;{item.name}
-              </Link>
-            ))}
-            <div className="flex items-center justify-end gap-2 font-medium">
-              <Link
-                href="/plan-du-site"
-                onClick={() => setIsMenuOpen(false)}
-                className="tracking-widest hover:cursor-pointer hover:underline text-xs xl:text-base text-white"
-              >
-                Rechercher
-              </Link>
-              <Button
-                title="Plan du site"
-                variant="outline"
-                size="icon"
-                className="dark:bg-cyan-800 p-0.5 h-6 w-6"
-              >
-                <Link href="/plan-du-site" onClick={() => setIsMenuOpen(false)}>
-                  <Image
-                    src={PlanSite}
-                    alt="Plan du Site"
-                    className="object-fill dark:invert"
-                    width={16}
-                    height={16}
-                  />
-                </Link>
-              </Button>
-            </div>
-          </div>
-        )}
+        </div>
       </div>
-    </Navbar>
+
+      {/**********************************************************/}
+      {/* Menu mobile */}
+      <nav
+        id="mobile-navigation"
+        aria-label="Navigation mobile"
+        aria-hidden={!isMenuOpen}
+        className={`absolute left-0 right-0 top-full z-50 max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-white/25 bg-gradient-to-b from-sky-600 to-sky-700 px-4 pb-4 pt-3 shadow-xl shadow-slate-950/20 backdrop-blur-md transition-[opacity,transform] duration-250 ease-out dark:border-white/10 dark:from-sky-950 dark:to-slate-950 dark:shadow-black/40 md:hidden motion-reduce:transition-none ${
+          isMenuOpen
+            ? 'translate-y-0 opacity-100'
+            : 'pointer-events-none -translate-y-2 opacity-0'
+        }`}
+      >
+        {navigationGroups.map((group) => {
+          const expanded = openMobileGroup === group.id
+          const active = isActivePath(path, group.href)
+          const menuId = `mobile-${group.id}-menu`
+
+          return (
+            <div
+              key={group.id}
+              className="border-b border-white/15 dark:border-white/10"
+            >
+              <button
+                type="button"
+                aria-expanded={expanded}
+                aria-controls={menuId}
+                onClick={() =>
+                  setOpenMobileGroup((curr) =>
+                    curr === group.id ? null : group.id,
+                  )
+                }
+                className={`flex min-h-11 w-full items-center justify-between rounded-xl px-3 text-left font-semibold transition-colors duration-150 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-text-link dark:focus-visible:outline-orange-600 motion-reduce:transition-none ${
+                  active
+                    ? 'border-l-2 border-text-link text-white dark:border-orange-600'
+                    : 'text-white'
+                }`}
+              >
+                <span className="text-base">{group.label}</span>
+                <ChevronDown
+                  aria-hidden="true"
+                  className={`h-5 w-5 transition-transform duration-200 ease-out motion-reduce:transition-none ${
+                    expanded ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+              <div
+                id={menuId}
+                aria-hidden={!expanded}
+                className={`grid transition-[grid-template-rows,opacity] duration-250 ease-out motion-reduce:transition-none ${
+                  expanded
+                    ? 'grid-rows-[1fr] opacity-100'
+                    : 'grid-rows-[0fr] opacity-0'
+                }`}
+              >
+                <div className="min-h-0 overflow-hidden">
+                  <ul className="space-y-0.5 pb-2 pl-4 pt-1 leading-snug">
+                    {group.items.map((item) => {
+                      const itemActive = isSubItemActive(item.href)
+                      const { hash } = splitHref(item.href)
+
+                      return (
+                        <li key={`${item.label}-${item.href}`}>
+                          <Link
+                            href={item.href}
+                            aria-current={itemActive ? 'page' : undefined}
+                            onClick={() => {
+                              if (hash) setCurrentHash(hash)
+                              setIsMenuOpen(false)
+                            }}
+                            className={`block border-l-2 px-3 py-1 text-white transition-all duration-150 ease-out hover:translate-x-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-text-link text-base dark:focus-visible:outline-orange-600 motion-reduce:transform-none motion-reduce:transition-none ${
+                              itemActive
+                                ? 'border-text-link hover:bg-text-link/15 font-semibold text-white dark:border-orange-600'
+                                : 'border-l-0 border-transparent hover:border-text-link hover:bg-text-link/15 dark:hover:border-orange-600 dark:hover:bg-orange-600/20'
+                            }`}
+                          >
+                            ▫️{item.label}
+                          </Link>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          )
+        })}
+
+        <Link
+          href="/plan-du-site"
+          onClick={() => setIsMenuOpen(false)}
+          className="mt-2 flex min-h-10 items-center gap-2 rounded-xl px-3 text-base font-semibold text-white transition-colors duration-150 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-text-link dark:focus-visible:outline-orange-600 motion-reduce:transition-none"
+        >
+          <Search aria-hidden="true" className="h-5 w-5" />
+          Recherche
+        </Link>
+      </nav>
+    </header>
   )
 }
