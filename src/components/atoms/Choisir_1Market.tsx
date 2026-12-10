@@ -1,6 +1,7 @@
 'use client'
 
 import { Accordion, AccordionItem } from '@heroui/react'
+import { Building2, Mountain, Route } from 'lucide-react'
 
 import Link from 'next/link'
 
@@ -36,8 +37,21 @@ const Market = () => {
             key="1"
             aria-label="Centre-Ville"
             title={
-              <span className="text-xl font-semibold text-indigo-800 dark:text-indigo-200">
-                Centre-Ville
+              <span className="flex items-center gap-3">
+                <span
+                  aria-hidden="true"
+                  className="choisir-gyroroue__market-category-icon choisir-gyroroue__market-category-icon--city"
+                >
+                  <Building2 className="h-5 w-5" strokeWidth={1.8} />
+                </span>
+                <span className="flex min-w-0 flex-col">
+                  <span className="text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-indigo-700 dark:text-indigo-300">
+                    01 · Proximité
+                  </span>
+                  <span className="text-xl font-semibold text-indigo-900 dark:text-indigo-100">
+                    Centre-Ville
+                  </span>
+                </span>
               </span>
             }
             subtitle={
@@ -55,12 +69,12 @@ const Market = () => {
                         rounded-full
                         bg-indigo-800 dark:bg-indigo-900/70
                         border
-                        border-indigo-300 dark:border-indigo-600
+                        border-indigo-100 dark:border-indigo-700
                         shadow-sm
                         transition-all duration-300
                         group-hover:scale-110
-                        group-hover:border-indigo-300
-                        dark:group-hover:border-indigo-500"
+                        group-hover:border-indigo-100
+                        dark:group-hover:border-indigo-600"
               >
                 <strong className="transition-transform">
                   <svg
@@ -78,6 +92,7 @@ const Market = () => {
               </div>
             }
             classNames={{
+              base: 'group choisir-gyroroue__market-category choisir-gyroroue__market-category--city',
               indicator: 'data-[open=true]:rotate-180 transition-transform',
             }}
           >
@@ -123,8 +138,21 @@ const Market = () => {
             key="2"
             aria-label="Agglomération"
             title={
-              <span className="text-xl font-semibold text-indigo-800 dark:text-indigo-200">
-                Agglomération
+              <span className="flex items-center gap-3">
+                <span
+                  aria-hidden="true"
+                  className="choisir-gyroroue__market-category-icon choisir-gyroroue__market-category-icon--agglomeration"
+                >
+                  <Route className="h-5 w-5" strokeWidth={1.8} />
+                </span>
+                <span className="flex min-w-0 flex-col">
+                  <span className="text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-blue-700 dark:text-blue-300">
+                    02 · Quotidien
+                  </span>
+                  <span className="text-xl font-semibold text-blue-900 dark:text-blue-100">
+                    Agglomération
+                  </span>
+                </span>
               </span>
             }
             subtitle={
@@ -142,12 +170,12 @@ const Market = () => {
                         rounded-full
                         bg-indigo-800 dark:bg-indigo-900/70
                         border
-                        border-indigo-300 dark:border-indigo-600
+                        border-indigo-100 dark:border-indigo-700
                         shadow-sm
                         transition-all duration-300
                         group-hover:scale-110
-                        group-hover:border-indigo-300
-                        dark:group-hover:border-indigo-500"
+                        group-hover:border-indigo-100
+                        dark:group-hover:border-indigo-600"
               >
                 <strong className="transition-transform">
                   <svg
@@ -165,6 +193,7 @@ const Market = () => {
               </div>
             }
             classNames={{
+              base: 'group choisir-gyroroue__market-category choisir-gyroroue__market-category--agglomeration',
               indicator: 'data-[open=true]:rotate-180 transition-transform',
             }}
           >
@@ -198,8 +227,21 @@ const Market = () => {
             key="3"
             aria-label="Loisir"
             title={
-              <span className="text-xl font-semibold text-indigo-800 dark:text-indigo-200">
-                Loisir
+              <span className="flex items-center gap-3">
+                <span
+                  aria-hidden="true"
+                  className="choisir-gyroroue__market-category-icon choisir-gyroroue__market-category-icon--leisure"
+                >
+                  <Mountain className="h-5 w-5" strokeWidth={1.8} />
+                </span>
+                <span className="flex min-w-0 flex-col">
+                  <span className="text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-violet-700 dark:text-violet-300">
+                    03 · Évasion
+                  </span>
+                  <span className="text-xl font-semibold text-violet-900 dark:text-violet-100">
+                    Loisir
+                  </span>
+                </span>
               </span>
             }
             subtitle={
@@ -217,12 +259,12 @@ const Market = () => {
                         rounded-full
                         bg-indigo-800 dark:bg-indigo-900/70
                         border
-                        border-indigo-300 dark:border-indigo-600
+                        border-indigo-100 dark:border-indigo-700
                         shadow-sm
                         transition-all duration-300
                         group-hover:scale-110
-                        group-hover:border-indigo-300
-                        dark:group-hover:border-indigo-500"
+                        group-hover:border-indigo-100
+                        dark:group-hover:border-indigo-600"
               >
                 <strong className="transition-transform">
                   <svg
@@ -240,6 +282,7 @@ const Market = () => {
               </div>
             }
             classNames={{
+              base: 'group choisir-gyroroue__market-category choisir-gyroroue__market-category--leisure',
               indicator: 'data-[open=true]:rotate-180 transition-transform',
             }}
           >
