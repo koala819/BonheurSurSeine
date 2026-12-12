@@ -58,7 +58,7 @@ const Deballage = () => {
       </div>
       {/*---------------------------------------------------------------------*/}
       <h4 className="mt-4 mb-1">➡️ Sortir la roue du mode transport&nbsp;:</h4>
-      <div className="ml-4">
+      <div className="sm:ml-4 md:ml-6">
         <p className="mb-1">
           Lorsque tu ouvres le carton, il est normal que la roue ne
           s&apos;équilibre pas lorsque tu l&apos;allumes.
@@ -117,7 +117,7 @@ const Deballage = () => {
       <h4 className="mt-4 mb-1 scroll-mt-24" id="applis">
         ➡️ Les applications mobiles&nbsp;:
       </h4>
-      <div className="sm:ml-4">
+      <div className="sm:ml-4 md:ml-6">
         <p className="mb-0">
           La plupart des roues électriques sont prévues pour être connectées et
           configurées grâce à un smartphone connecté en Bluetooth.
@@ -164,14 +164,21 @@ const Deballage = () => {
                 </td>
                 <td className="w-[35%] px-2 py-1">
                   <div className="flex items-center gap-1">
+                    <Link
+                      href="https://www.pgyer.com/YdFJXBvo"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="shrink-0 text-green-500 flex items-center"
+                    >
+                      <FaAndroid />
+                    </Link>
                     <div className="flex flex-col leading-tight">
                       <Link
                         href="https://www.pgyer.com/YdFJXBvo"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-green-500 inline-flex items-center gap-1"
+                        className="text-green-500"
                       >
-                        <FaAndroid aria-hidden="true" />
                         <span className="underline">Android</span>
                       </Link>
                       <span className="text-xs text-gray-500 dark:text-gray-300">
@@ -480,7 +487,7 @@ const Deballage = () => {
       <h4 className="mt-4 mb-1 scroll-mt-24" id="powerpads">
         ➡️ Et les powerpads&nbsp;?
       </h4>
-      <div className="ml-4">
+      <div className="sm:ml-4 md:ml-6">
         <div className="flex flex-col sm:flex-row items-center mb-1 gap-1">
           {/* TEXTE */}
           <aside className="flex-1">

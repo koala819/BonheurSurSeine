@@ -13,7 +13,7 @@ const guides = [
     titleStyle: 'group-hover:text-cyan-700 dark:group-hover:text-cyan-300',
     sstitre: 'Maîtriser les bases',
     description:
-      'Découvre comment une monoroue réagit, et suis une méthode pas à pas pour te lancer en toute confiance…',
+      'Une méthode pas à pas pour apprivoiser ta roue et rouler en confiance…',
     cta: 'Démarre ton apprentissage',
     pgmStyle:
       'hover:bg-cyan-50 hover:text-cyan-700 hover:border-cyan-200 dark:hover:bg-cyan-950 dark:hover:text-cyan-500 dark:hover:border-cyan-800/60',
@@ -40,9 +40,8 @@ const guides = [
     sstitre: 'Les indispensables',
     description: (
       <>
-        Tout ce qu’il te faut avant de prendre la route : prépare ton 1
-        <sup>er</sup> trajet sereinement, adopte les bons réflexes et équipe-toi
-        comme il faut pour rouler en sécurité…
+        Prépare ton 1<sup>er</sup> trajet, équipe-toi et adopte les bons
+        réflexes avant de prendre la route…
       </>
     ),
     cta: 'Prépare ton premier trajet',
@@ -50,13 +49,13 @@ const guides = [
       'hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-200 dark:hover:bg-emerald-950 dark:hover:text-emerald-500 dark:hover:border-emerald-800/60',
     sections: [
       { label: 'Premier déballage', href: '/debuter-gyroroue#deballage' },
-      { label: 'Les applications', href: '/debuter-gyroroue#applis' },
-      { label: 'Les powerpads', href: '/debuter-gyroroue#powerpads' },
+      { label: 'Applications', href: '/debuter-gyroroue#applis' },
+      { label: 'Powerpads', href: '/debuter-gyroroue#powerpads' },
       { label: 'Le bon sens', href: '/debuter-gyroroue#bonsens' },
-      { label: "L'équipement", href: '/debuter-gyroroue#equipement' },
-      { label: "L'assurance", href: '/debuter-gyroroue#assurance' },
-      { label: 'Le Code de la route', href: '/debuter-gyroroue#code' },
-      { label: "L'entretien", href: '/debuter-gyroroue#entretien' },
+      { label: 'Équipement', href: '/debuter-gyroroue#equipement' },
+      { label: 'Assurance', href: '/debuter-gyroroue#assurance' },
+      { label: 'Code de la route', href: '/debuter-gyroroue#code' },
+      { label: 'Entretien', href: '/debuter-gyroroue#entretien' },
       { label: 'Les assos', href: '/debuter-gyroroue#asso' },
     ],
   },
@@ -70,13 +69,13 @@ const guides = [
     titleStyle: 'group-hover:text-indigo-700 dark:group-hover:text-indigo-400',
     sstitre: 'Guide d’achat',
     description:
-      'Tu hésites ? Tu ne sais pas par où commencer ? Fais le point sur tes besoins, explore les marques et compare les modèles pour choisir la roue faite pour toi…',
+      'Analyse tes besoins et compare les marques pour sélectionner la bonne roue…',
     cta: 'Choisis ta future roue',
     pgmStyle:
       'hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-200 dark:hover:bg-indigo-950 dark:hover:text-indigo-500 dark:hover:border-indigo-800/60',
     sections: [
       { label: 'Le marché', href: '/choisir-gyroroue#marche' },
-      { label: 'Les principales marques', href: '/choisir-gyroroue#marques' },
+      { label: 'Les marques', href: '/choisir-gyroroue#marques' },
       { label: 'Les constructeurs', href: '/choisir-gyroroue#infos' },
       { label: 'Identifier tes usages', href: '/choisir-gyroroue#besoins' },
       {
@@ -97,31 +96,31 @@ const guides = [
     titleStyle: 'group-hover:text-amber-800 dark:group-hover:text-amber-600',
     sstitre: 'Guide pratique',
     description:
-      'Maîtrise tous les secrets de ta roue : va plus loin dans ta pratique en explorant le fonctionnement de la batterie, du pneu, des suspensions et bien d’autres sujets…',
+      'Explore les guides techniques : fonctionnement, batterie, pneu, suspensions bien d’autres sujets…',
     cta: 'Approfondis tes connaissances',
     pgmStyle:
       'hover:bg-amber-50 hover:text-amber-700 hover:border-amber-200 dark:hover:bg-amber-950 dark:hover:text-amber-400 dark:hover:border-amber-800/60',
     sections: [
       {
-        label: 'Découvrir les limites',
+        label: 'Fonctionnement',
         href: '/guide-utile-gyroroue#infocles',
       },
-      { label: 'La batterie', href: '/guide-utile-gyroroue#batterie' },
-      { label: "L'autonomie", href: '/guide-utile-gyroroue#cells' },
-      { label: 'Le pneu', href: '/guide-utile-gyroroue#pneu' },
+      { label: 'Batterie', href: '/guide-utile-gyroroue#batterie' },
+      { label: 'Autonomie', href: '/guide-utile-gyroroue#cells' },
+      { label: 'Pneu', href: '/guide-utile-gyroroue#pneu' },
       {
-        label: 'Gonfler son pneu',
+        label: 'Pression du pneu',
         href: '/guide-utile-gyroroue#pneu_pression',
       },
-      { label: 'La suspension', href: '/guide-utile-gyroroue#suspension' },
+      { label: 'Suspension', href: '/guide-utile-gyroroue#suspension' },
       {
-        label: 'Les réglages',
+        label: 'Réglages',
         href: '/guide-utile-gyroroue#suspension_reglages',
       },
-      { label: 'Trouver son chemin', href: '/guide-utile-gyroroue#navi' },
+      { label: 'Applis GPS', href: '/guide-utile-gyroroue#navi' },
       { label: 'Savoir en vrac', href: '/guide-utile-gyroroue#vrac' },
       {
-        label: "Calculer l'autonomie",
+        label: 'Euc.one',
         href: '/guide-utile-gyroroue#estimer_autonomie',
       },
       {
@@ -175,8 +174,8 @@ export function ToutSavoirMenusArticles() {
                 </p>
               </Link>
 
-              <div className="mt-5 border-t border-slate-100 pt-3 dark:border-slate-800">
-                <p className="mb-2 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
+              <div className="mt-2 border-t border-slate-100 pt-3 dark:border-slate-700">
+                <p className="mb-1 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
                   Au programme :
                 </p>
                 <ul className="flex flex-wrap gap-1.5">
@@ -186,7 +185,7 @@ export function ToutSavoirMenusArticles() {
                         href={section.href}
                         className={`inline-flex items-center rounded-lg border border-slate-200/80 bg-slate-50 px-1.5 py-0.5 text-[0.7rem] font-medium text-slate-600 transition-colors  dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-300 ${guide.pgmStyle}`}
                       >
-                        <span aria-hidden="true" className="mr-1 text-[10px]">
+                        <span aria-hidden="true" className="mr-0 text-[10px]">
                           🔸
                         </span>
                         {section.label}
@@ -197,10 +196,10 @@ export function ToutSavoirMenusArticles() {
               </div>
             </div>
 
-            <div className="mt-5 border-t border-slate-100 pt-2 dark:border-slate-800">
+            <div className="mt-2 border-t border-slate-100 pt-2 dark:border-slate-800">
               <Link
                 href={guide.href}
-                className="inline-flex items-center gap-2 font-semibold text-cyan-800 transition-colors group-hover:text-cyan-600 dark:text-cyan-300 dark:group-hover:text-cyan-200"
+                className={`inline-flex items-center gap-2 font-semibold  transition-colors ${guide.titleStyle}`}
               >
                 {guide.cta}
                 <span

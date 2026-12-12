@@ -7,11 +7,11 @@ const Entretien = () => {
   return (
     <>
       <p className="mb-1 text-left">
-        <strong className="text-amber-900 dark:text-brown-200">
+        <strong className="text-amber-900 dark:text-brown-300">
           Comme tout véhicule
         </strong>
         , la gyroroue demande un minimum d&apos;attention et un{' '}
-        <strong className="text-amber-900 dark:text-brown-200">
+        <strong className="text-amber-900 dark:text-brown-300">
           {' '}
           entretien régulier
         </strong>{' '}
@@ -35,88 +35,95 @@ const Entretien = () => {
 
       {/*------------------------------------*/}
       <h4 id="entretien-reflexes" className="scroll-mt-24 mt-4 mb-2">
-        {' '}
         ➡️ Les bons réflexes
       </h4>
-      <ul className="compactlist2 mb-6">
-        <li className="text-left">
-          <strong className="text-amber-900 dark:text-brown-200">
-            Avant chaque trajet&nbsp;:
-          </strong>{' '}
-          assure-toi rapidement de son bon état général, sois attentif à tout
-          bruit suspect, et vérifie l&apos;usure et la pression du pneu.
-        </li>
-        <li className="text-left">
-          <strong className="text-amber-900 dark:text-brown-200">
-            Des contrôles réguliers&nbsp;:
-          </strong>{' '}
-          Chaque élément est essentiel. Inspecte la visserie, les pédales,
-          l&apos;éclairage, la suspension (poussières, usure), la charge de la
-          batterie, et le bon état de la coque (pour contrer tout risque
-          d&apos;infiltration).
-        </li>
-      </ul>
+      <div className="sm:ml-4 md:ml-6">
+        <ul className="compactlist2 mb-6">
+          <li className="text-left">
+            <strong className="text-amber-900 dark:text-brown-300">
+              Avant chaque trajet&nbsp;:
+            </strong>{' '}
+            assure-toi rapidement de son bon état général, sois attentif à tout
+            bruit suspect, et vérifie l&apos;usure et la pression du pneu.
+          </li>
+          <li className="text-left">
+            <strong className="text-amber-900 dark:text-brown-300">
+              Des contrôles réguliers&nbsp;:
+            </strong>{' '}
+            Chaque élément est essentiel. Inspecte la visserie, les pédales,
+            l&apos;éclairage, la suspension (poussières, usure), la charge de la
+            batterie, et le bon état de la coque (pour contrer tout risque
+            d&apos;infiltration).
+          </li>
+        </ul>
+      </div>
 
       {/*------------------------------------*/}
       <h4 id="entretien-batterie" className="scroll-mt-24 mt-4 mb-2">
         🪫 Préserver la durée de vie de la batterie
       </h4>
-      <p className="mb-0">
-        À ce jour, les fabricants utilisent des batteries basées sur la{' '}
-        <strong className="text-amber-900 dark:text-brown-200">
-          technologie lithium-ion, performante mais sensible
-        </strong>{' '}
-        à certaines conditions d&apos;utilisation. <br />
-        Quelques règles d&apos;or&nbsp;:
-      </p>
-      <ul className="compactlist2 mb-4">
-        <li className="text-left">
-          Évite les températures extrêmes (froid intense ou plein soleil
-          prolongé).
-        </li>
-        <li className="text-left">
-          Évite au maximum les décharges profondes (tomber à 0%).
-        </li>
-        <li className="text-left">
-          Après un roulage intense, patiente quelques dizaines de minutes avant
-          de brancher la roue pour laisser la batterie refroidir.
-        </li>
-        <li className="text-left">
-          En cas de non-utilisation prolongée, stocke-la idéalement entre 30% et
-          70% de charge.
-        </li>
-      </ul>
-
+      <div className="sm:ml-4 md:ml-6">
+        <p className="mb-0">
+          À ce jour, les fabricants utilisent des batteries basées sur la{' '}
+          <strong className="text-amber-900 dark:text-brown-300">
+            technologie lithium-ion, performante mais sensible
+          </strong>{' '}
+          à certaines conditions d&apos;utilisation. <br />
+          Quelques règles d&apos;or&nbsp;:
+        </p>
+        <ul className="compactlist2 mb-4">
+          <li className="text-left">
+            Évite les températures extrêmes (froid intense ou plein soleil
+            prolongé).
+          </li>
+          <li className="text-left">
+            Évite au maximum les décharges profondes (tomber à 0%).
+          </li>
+          <li className="text-left">
+            Après un roulage intense, patiente quelques dizaines de minutes
+            avant de brancher la roue pour laisser la batterie refroidir.
+          </li>
+          <li className="text-left">
+            En cas de non-utilisation prolongée, stocke-la idéalement entre 30%
+            et 70% de charge.
+          </li>
+        </ul>
+      </div>
       {/*------------------------------------*/}
       <h4 id="entretien-recharge" className="scroll-mt-24 mt-4 mb-2">
         ⚠️ Recharger en toute sécurité
       </h4>
-      <ul className="compactlist2 mb-4">
-        <li className="text-left">
-          Utilise{' '}
-          <strong className="text-amber-900 dark:text-brown-200">
-            uniquement
-          </strong>{' '}
-          le chargeur d&apos;origine ou un modèle compatible avec ta roue
-          (prise, tension et ampérage).
-        </li>
-        <li className="text-left">
-          Débranche le chargeur une fois la charge terminée, et ne laisse pas la
-          roue en charge sans surveillance.
-        </li>
-        <li className="text-left">
-          Recharge dans un endroit dégagé, stable et à l&apos;écart de matériaux
-          inflammables.
-        </li>
-        <li className="text-left">
-          <strong className="text-amber-900 dark:text-brown-200">
-            Batterie chaude ou gonflée&nbsp;? Choc important ou odeur
-            suspecte&nbsp;?
-          </strong>{' '}
-          Ne la branche surtout pas ! <br /> Et confie-la à un professionnel
-          qualifié plutôt que de tenter quoi que ce soit.
-        </li>
-      </ul>
+      <div className="sm:ml-4 md:ml-6">
+        <ul className="compactlist2 mb-4">
+          <li className="text-left">
+            Utilise{' '}
+            <strong className="text-amber-900 dark:text-brown-300">
+              uniquement
+            </strong>{' '}
+            le chargeur d&apos;origine ou{' '}
+            <strong className="text-amber-900 dark:text-brown-300">
+              un modèle compatible{' '}
+            </strong>
+            avec ta roue (prise, tension et ampérage).
+          </li>
+          <li className="text-left">
+            Débranche le chargeur une fois la charge terminée, et ne laisse pas
+            la roue en charge sans surveillance.
+          </li>
+          <li className="text-left">
+            Recharge dans un endroit dégagé, stable et à l&apos;écart de
+            matériaux inflammables.
+          </li>
+          <li className="text-left">
+            <strong className="text-amber-900 dark:text-brown-300">
+              Batterie chaude ou gonflée&nbsp;? Choc important ou odeur
+              suspecte&nbsp;?
+            </strong>{' '}
+            Ne la branche surtout pas ! <br /> Et confie-la à un professionnel
+            qualifié plutôt que de tenter quoi que ce soit.
+          </li>
+        </ul>
+      </div>
 
       <p className="mt-1 mb-4 text-left">
         🔎 Pour aller plus loin&nbsp;:{' '}
