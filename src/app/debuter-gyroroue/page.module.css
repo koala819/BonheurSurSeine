@@ -426,6 +426,30 @@
   @apply inline-flex min-h-11 min-w-11 items-center;
 }
 
+.content .applications table {
+  @apply text-sm md:text-base;
+}
+
+.content .applications table a {
+  @apply min-h-0 min-w-0;
+}
+
+.content .applications :global(.text-green-500) {
+  color: theme('colors.green.500');
+}
+
+.content .applications :global(.text-blue-500) {
+  color: theme('colors.blue.500');
+}
+
+:global(.dark) .content .applications :global(.text-green-500) {
+  @apply text-green-300;
+}
+
+:global(.dark) .content .applications :global(.text-blue-500) {
+  @apply text-blue-300;
+}
+
 .article[data-chapter='code'] .content li,
 .article[data-chapter='code'] .content li span {
   @apply text-[0.95rem] leading-[1.6];
@@ -582,6 +606,22 @@
 }
 
 @media (max-width: 639px) {
+  .content .applications table a {
+    @apply min-h-11 min-w-11;
+  }
+
+  .content .applications table a.applicationIconLink {
+    @apply min-w-0 shrink-0;
+  }
+
+  .content .applications table a.applicationTextLink {
+    @apply min-h-0;
+  }
+
+  .content .applications table a:global(.link-style) {
+    @apply min-h-6 min-w-6;
+  }
+
   .travelShortcut {
     @apply w-11 p-0;
   }

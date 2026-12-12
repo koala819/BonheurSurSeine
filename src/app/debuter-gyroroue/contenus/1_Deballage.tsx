@@ -3,6 +3,8 @@ import { FaAndroid, FaApple } from 'react-icons/fa'
 import Image from 'next/image'
 import Link from 'next/link'
 
+import styles from '../page.module.css'
+
 import powerpads from '@/public/3.debuter/Powerpads - Patton Beidou orange.jpg'
 import logo_app_begode from '@/public/3.debuter/marques/logo_app_begode.webp'
 import logo_app_darknessbot from '@/public/3.debuter/marques/logo_app_darknessbot.webp'
@@ -122,7 +124,7 @@ const Deballage = () => {
           La plupart des roues électriques sont prévues pour être connectées et
           configurées grâce à un smartphone connecté en Bluetooth.
         </p>
-        <div className="mt-0 overflow-x-auto">
+        <div className={`${styles.applications} mt-0 overflow-x-auto`}>
           <p className="mt-2">
             <strong>Applications Constructeurs</strong>
           </p>
@@ -164,34 +166,37 @@ const Deballage = () => {
                 </td>
                 <td className="w-[35%] px-2 py-1">
                   <div className="flex items-center gap-1">
-                    <Link
+                    <a
                       href="https://www.pgyer.com/YdFJXBvo"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="shrink-0 text-green-500 flex items-center"
+                      aria-label="Télécharger l'application Android Begode"
+                      className={`${styles.applicationIconLink} text-green-500`}
                     >
-                      <FaAndroid />
-                    </Link>
-                    <div className="flex flex-col leading-tight">
-                      <Link
+                      <FaAndroid className="shrink-0" />
+                    </a>
+                    <div className="flex flex-col">
+                      <a
                         href="https://www.pgyer.com/YdFJXBvo"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-green-500"
+                        className={`${styles.applicationTextLink} underline leading-tight text-green-500`}
                       >
-                        <span className="underline">Android</span>
-                      </Link>
-                      <span className="text-xs text-gray-500 dark:text-gray-300">
-                        via site{' '}
-                        <Link
+                        Android
+                      </a>
+                      <div className="leading-tight">
+                        <span className="text-xs text-gray-500 dark:text-gray-300">
+                          ou via site{' '}
+                        </span>
+                        <a
                           href="https://www.begode.com/pages/app"
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="link-style"
+                          className="text-xs link-style underline text-gray-500 dark:text-gray-300"
                         >
                           Begode
-                        </Link>
-                      </span>
+                        </a>
+                      </div>
                     </div>
                   </div>
                 </td>
