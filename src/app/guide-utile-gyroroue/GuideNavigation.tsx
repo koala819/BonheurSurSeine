@@ -19,7 +19,7 @@ type NavigationState = {
 }
 
 const linkStyle =
-  'rounded-lg font-semibold text-amber-900 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 dark:text-amber-200'
+  'rounded-lg font-semibold text-amber-900 underline-offset-4 hover:underline focus-visible:outline dark:text-amber-500/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 dark:text-amber-200'
 
 export default function GuideNavigation({
   themes,
@@ -86,9 +86,15 @@ export default function GuideNavigation({
   return (
     <div ref={guide} className="mx-auto max-w-6xl">
       <div>{introduction}</div>
-      <h2 id="guide-sommaire" className="mb-2 mt-8 scroll-mt-24">
-        À explorer à ton rythme
-      </h2>
+
+      <div className="max-w-6xl mx-auto">
+        <p
+          id="guide-sommaire"
+          className="mb-[0.3rem]  text-xs font-extrabold uppercase tracking-[0.08em] text-amber-900 dark:text-amber-500/80 mt-8 mx-auto max-w-5xl scroll-mt-24"
+        >
+          À explorer à ton rythme
+        </p>{' '}
+      </div>
       <div
         hidden={navigation !== null && navigation.theme !== null}
         className="space-y-8"
@@ -210,25 +216,6 @@ export default function GuideNavigation({
                 {theme.description}
               </p>
             </header>
-
-            <nav
-              aria-label={`Dans la rubrique ${theme.title}`}
-              className="mt-4 rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900"
-            >
-              <p className="mb-2 font-semibold">Dans cette rubrique</p>
-              <ul className="m-0 flex list-none flex-wrap gap-x-4 gap-y-2 p-0">
-                {theme.sections.map((section) => (
-                  <li key={section.id}>
-                    <a
-                      href={`#${section.id}`}
-                      className={`${linkStyle} underline`}
-                    >
-                      {section.title}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
 
             {theme.content}
 

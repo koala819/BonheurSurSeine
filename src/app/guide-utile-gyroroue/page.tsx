@@ -12,8 +12,8 @@ import { TitrePageHeader } from '@/src/components/molecules/TitrePages'
 
 import GuideNavigation from './GuideNavigation'
 import Infographies from './contenu/SavoirUtile_0Infographies'
-import Battery from './contenu/SavoirUtile_3Batterie'
-import Pneu from './contenu/SavoirUtile_3Pneu'
+import Battery from './contenu/SavoirUtile_1Batterie'
+import Pneu from './contenu/SavoirUtile_2Pneu'
 import Suspension from './contenu/SavoirUtile_3Suspension'
 import Navi from './contenu/SavoirUtile_4Navi'
 import Vrac from './contenu/SavoirUtile_5Vrac'
@@ -100,7 +100,7 @@ export default function Page() {
       <GuideNavigation
         themes={themes}
         introduction={
-          <div className="flex flex-col items-center gap-x-2 gap-y-0 md:flex-row">
+          <div className="flex flex-col items-center gap-x-2 gap-y-2 md:flex-row">
             <aside className="space-y-1 md:w-1/2">
               <p className="mb-0 mt-0 text-left">
                 Ce <strong>guide complet</strong> sur la gyroroue contient des{' '}
@@ -110,7 +110,7 @@ export default function Page() {
                 suspension, applications pratiques et confort de conduite...
               </p>
             </aside>
-            <aside className="mb-0 mt-0 space-y-1 rounded-lg border-l-4 border-amber-700 bg-gradient-to-br from-[#fffbeb] via-[#fff7ed] to-[#fef3c7] p-4 shadow-md dark:bg-amber-950 dark:from-[#240d02] dark:via-[#4b1d04] dark:to-[#431407] md:mx-2 md:w-1/2">
+            <aside className="mb-0 mt-0  space-y-1 rounded-lg border-l-4 border-amber-700 bg-gradient-to-br from-[#fffbeb] via-[#fff7ed] to-[#fef3c7] p-4 shadow-md dark:bg-amber-950 dark:from-[#240d02] dark:via-[#4b1d04] dark:to-[#431407] md:mx-2 md:w-1/2">
               <h4 className="mb-0 mt-0">
                 🎓 Qui a dit &laquo;&nbsp;un wheeler averti en vaut
                 deux&nbsp;&raquo;&nbsp;?

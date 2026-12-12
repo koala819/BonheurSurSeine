@@ -10,12 +10,11 @@ import jauge_simple from '@/public/4.guide/BSS-Batterie - simple.png'
 const Practical_Battery = () => {
   return (
     <section
-      className="scroll-mt-24 my-8 space-y-4 bg-white dark:bg-gray-700
-      rounded-lg p-2 md:p-4 mb-6
+      className="scroll-mt-24 mb-8 space-y-4 bg-white dark:bg-slate-900
+      rounded-lg p-2 md:p-4
       border border-gray-200 dark:border-gray-600
       shadow-md shadow-gray-400 dark:shadow-neutral-900"
     >
-      <h3>⚡ La batterie : fonctionnement et autonomie</h3>
       {/*---------------------------------------*/}
       <div className="flex flex-col lg:flex-row items-center mb-2 gap-3">
         {/* TEXTE */}
@@ -179,7 +178,7 @@ const Practical_Battery = () => {
         assurer notre sécurité.
       </p>
       <div className="flex flex-col items-center mb-6">
-        <div className="w-full sm:w-4/5 md:w-3/4 lg:w-5/6 aspect-video rounded-xl shadow-md overflow-hidden">
+        <div className="sm:w-4/5 md:w-3/4 lg:w-5/6 aspect-video rounded-xl shadow-md overflow-hidden">
           <iframe
             className="w-full h-full"
             src="https://www.youtube.com/embed/-pTtcu3SqbI?si=K0c_wy7f4ARzHMbi"
@@ -188,7 +187,7 @@ const Practical_Battery = () => {
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           ></iframe>
         </div>
-        <p className="text-xs sm:text-sm italic text-gray-600 dark:text-gray-400 text-center">
+        <p className="max-w-4xl text-xs sm:text-sm italic text-gray-600 dark:text-gray-400 text-center">
           Une introduction simple pour comprendre les packs batteries&nbsp;:
           tension, ampérage, association en série ou parallèle…
         </p>
