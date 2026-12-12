@@ -5,9 +5,8 @@ import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 
-import { Quiz_Ecran } from '@/src/components/atoms/Choisir_3Needs1-quiz-ecran'
-
 import Image_bon_sens from '@/public/2.choisir/Image_choisir_identifier_besoins(light)2.jpg'
+import { Quiz_Ecran } from '@/src/app/choisir-gyroroue/contenu/Choisir_3Needs1-quiz-ecran'
 
 //-----------------------------------------------
 //style des Checkbox utilisés pour les 7 questions.

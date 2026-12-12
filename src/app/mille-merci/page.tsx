@@ -1,13 +1,13 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
-import Merci_Accueil from '@/src/components/atoms/Merci_0Accueil'
-import RatingStars from '@/src/components/atoms/Merci_1RatingStars'
-import PageMerci from '@/src/components/atoms/Merci_2Remercier'
 import Quote_financement from '@/src/components/molecules/Block_CallToAction'
 import { TitrePageHeader } from '@/src/components/molecules/TitrePages'
 
 import { createClient } from '@/prismicio'
+import Merci_Accueil from '@/src/app/mille-merci/contenu/Merci_0Accueil'
+import RatingStars from '@/src/app/mille-merci/contenu/Merci_1RatingStars'
+import PageMerci from '@/src/app/mille-merci/contenu/Merci_2Remercier'
 
 export const metadata: Metadata = {
   title: 'Bonheur Sur Seine - Soutenir la chaîne',

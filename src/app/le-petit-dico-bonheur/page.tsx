@@ -2,10 +2,10 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 
-import Practical_Dico from '@/src/components/atoms/LePetitDico_1'
 import { TitrePageHeader } from '@/src/components/molecules/TitrePages'
 
 import image_idées from '@/public/4.dico/Image_dico (light).jpg'
+import Practical_Dico from '@/src/app/le-petit-dico-bonheur/contenu/LePetitDico_1'
 
 export const metadata: Metadata = {
   title: "Le p'tit Dico du Bonheur - Lexique de la gyroroue",

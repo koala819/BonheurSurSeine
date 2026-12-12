@@ -3,8 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Slider from 'react-slick'
 
-import ModalAvis from '@/src/components/atoms/Merci_1RatingStars2touslesAvis'
-
+import ModalAvis from '@/src/app/mille-merci/contenu/Merci_1RatingStars2touslesAvis'
 import 'slick-carousel/slick/slick-theme.css'
 import 'slick-carousel/slick/slick.css'
 

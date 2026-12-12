@@ -4,8 +4,7 @@ import { Button } from '@heroui/react'
 import { useEffect, useRef, useState } from 'react'
 import Slider from 'react-slick'
 
-import ModalAvis from '@/src/components/gameEUCBSS/notif-eucgame2-touslesavis'
-
+import ModalAvis from '@/src/app/game-euc/contenu/notif-eucgame2-touslesavis'
 //import confetti from 'canvas-confetti'
 import 'slick-carousel/slick/slick-theme.css'
 // Import CSS slick-carousel

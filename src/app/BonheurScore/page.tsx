@@ -4,11 +4,11 @@ import { notFound } from 'next/navigation'
 
 import { BonheurScoreProps } from '@/src/types/models'
 
-import { BonheurScore1 } from '@/src/components/atoms/BonheurScore_1-intro'
-import { BonheurScore2 } from '@/src/components/atoms/BonheurScore_2-reviews'
 import { TitrePageHeader } from '@/src/components/molecules/TitrePages'
 
 import { createClient } from '@/prismicio'
+import { BonheurScore1 } from '@/src/app/BonheurScore/contenu/BonheurScore_1-intro'
+import { BonheurScore2 } from '@/src/app/BonheurScore/contenu/BonheurScore_2-reviews'
 
 export const metadata: Metadata = {
   title:

@@ -1,12 +1,12 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
-import Acces_MEWfr from '@/src/components/atoms/CodePromo_1MEWfr'
-//import Boutiq_Temp from '@/src/components/atoms/CodePromo_2boutiq_temp'
-import Grille_Part from '@/src/components/atoms/CodePromo_3grille_partenaires'
 import { TitrePageHeader } from '@/src/components/molecules/TitrePages'
 
 import { createClient } from '@/prismicio'
+import Acces_MEWfr from '@/src/app/codes-promo/contenu/CodePromo_1MEWfr'
+//import Boutiq_Temp from '@/src/app/codes-promo/contenu/CodePromo_2boutiq_temp'
+import Grille_Part from '@/src/app/codes-promo/contenu/CodePromo_3grille_partenaires'
 
 export const metadata: Metadata = {
   title:

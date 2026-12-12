@@ -1,9 +1,8 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 
-import { BoiteAIdees } from '@/src/components/atoms/Boite_à_Idées'
-
 import image_idées from '@/public/5.boite-a-idées/boite-a-idees-illustration(light).jpg'
+import { BoiteAIdees } from '@/src/app/boite-a-idees/contenu/Boite_à_Idées'
 
 export const metadata: Metadata = {
   title: 'Bonheur Sur Seine - Boîte à idées',

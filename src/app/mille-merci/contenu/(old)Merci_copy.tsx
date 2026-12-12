@@ -5,11 +5,11 @@ import Link from 'next/link'
 
 import { ContactFriends } from '@/src/types/models'
 
-import RatingStars2 from '@/src/components/atoms/Merci_1RatingStars'
 import Quote_financement from '@/src/components/molecules/Block_CallToAction'
 
 import undefindAvatar from '@/public/5.merci/People.png'
 import bonheurSurSeine from '@/public/5.merci/PhotoBSS - Remerciements.jpg'
+import RatingStars2 from '@/src/app/mille-merci/contenu/Merci_1RatingStars'
 
 export default function Contact({ friends }: { friends: ContactFriends[] }) {
   {

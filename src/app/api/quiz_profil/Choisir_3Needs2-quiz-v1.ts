@@ -1,7 +1,6 @@
 'use server'
 
-import { ProfileKey } from '@/src/components/atoms/Choisir_3Needs1-quiz-list-profils'
-
+import { ProfileKey } from '@/src/app/choisir-gyroroue/contenu/Choisir_3Needs1-quiz-list-profils'
 import fs from 'fs'
 import path from 'path'
 

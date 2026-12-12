@@ -1,11 +1,12 @@
 import type { Metadata } from 'next'
 
-import Choice from '@/src/components/atoms/Choisir_0Choice'
-import Market from '@/src/components/atoms/Choisir_1Market'
-import Marques from '@/src/components/atoms/Choisir_2Marques'
-import Needs from '@/src/components/atoms/Choisir_3Needs0'
-import Compare from '@/src/components/atoms/Choisir_4Compare'
 import { TitrePageHeader } from '@/src/components/molecules/TitrePages'
+
+import Choice from '@/src/app/choisir-gyroroue/contenu/Choisir_0Choice'
+import Market from '@/src/app/choisir-gyroroue/contenu/Choisir_1Market'
+import Marques from '@/src/app/choisir-gyroroue/contenu/Choisir_2Marques'
+import Needs from '@/src/app/choisir-gyroroue/contenu/Choisir_3Needs0'
+import Compare from '@/src/app/choisir-gyroroue/contenu/Choisir_4Compare'
 
 export const metadata: Metadata = {
   title: 'Gyroroue – Choisir sa monoroue électrique',

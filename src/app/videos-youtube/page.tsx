@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
 
-import { VideosYoutube } from '@/src/components/atoms/VideosYoutube'
 import YouTubeSubscribeButton from '@/src/components/molecules/Boutton_abonnement'
 import { TitrePageHeader } from '@/src/components/molecules/TitrePages'
+
+import { VideosYoutube } from '@/src/app/videos-youtube/contenu/VideosYoutube'
 
 export const metadata: Metadata = {
   title: 'Bonheur Sur Seine - Mes Vidéos YouTube',

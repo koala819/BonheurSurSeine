@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 
-import PlanDuSiteClient from '@/src/components/atoms/XPlan_du_site'
 import { TitrePageHeader } from '@/src/components/molecules/TitrePages'
+
+import PlanDuSiteClient from '@/src/app/plan-du-site/contenu/XPlan_du_site'
 
 export const metadata: Metadata = {
   title: 'Rechercher dans le site Bonheur Sur Seine',

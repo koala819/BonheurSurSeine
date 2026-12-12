@@ -1,10 +1,11 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
-import { ToutSavoirPageYtbe } from '@/src/components/atoms/Tout-savoir_1page-ytbe'
-import { ToutSavoirMenusArticles } from '@/src/components/atoms/Tout-savoir_2menus_articles'
-import { ToutSavoirPageDico } from '@/src/components/atoms/Tout-savoir_2menus_dico'
 import { TitrePageHeader } from '@/src/components/molecules/TitrePages'
+
+import { ToutSavoirPageYtbe } from '@/src/app/tout-savoir-gyroroue/contenu/Tout-savoir_1page-ytbe'
+import { ToutSavoirMenusArticles } from '@/src/app/tout-savoir-gyroroue/contenu/Tout-savoir_2menus_articles'
+import { ToutSavoirPageDico } from '@/src/app/tout-savoir-gyroroue/contenu/Tout-savoir_2menus_dico'
 
 export const metadata: Metadata = {
   title: 'Gyroroue – Tout savoir sur la gyroroue',

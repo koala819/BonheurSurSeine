@@ -1,8 +1,9 @@
 import Link from 'next/link'
 
-import RexEUC from '@/src/components/gameEUCBSS/gameEUC'
-import Notifeucgame from '@/src/components/gameEUCBSS/notif-eucgame1'
 import { TitrePageHeader } from '@/src/components/molecules/TitrePages'
+
+import RexEUC from '@/src/app/game-euc/contenu/gameEUC'
+import Notifeucgame from '@/src/app/game-euc/contenu/notif-eucgame1'
 
 // Ajuste le chemin si nécessaire
 export const metadata = {

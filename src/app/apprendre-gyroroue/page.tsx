@@ -1,9 +1,10 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
-import Cestquoi from '@/src/components/atoms/Apprendre_0Cestquoi'
-import Apprendre from '@/src/components/atoms/Apprendre_1Apprendre'
 import { TitrePageHeader } from '@/src/components/molecules/TitrePages'
+
+import Cestquoi from '@/src/app/apprendre-gyroroue/contenu/Apprendre_0Cestquoi'
+import Apprendre from '@/src/app/apprendre-gyroroue/contenu/Apprendre_1Apprendre'
 
 export const metadata: Metadata = {
   title: 'Gyroroue – Tutoriel pour apprendre la monoroue électrique',
