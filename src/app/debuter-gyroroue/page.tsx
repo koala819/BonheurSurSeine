@@ -29,6 +29,7 @@ import { themes } from './themes'
 
 import HeroPhoto from '@/public/3.debuter/PhotoBSS - Bien Démarrer.jpg'
 
+// Métadonnées de recherche et de partage de la page.
 export const metadata: Metadata = {
   title: 'Gyroroue - L’essentiel pour débuter (les fondamentaux à connaître)',
   description:
@@ -46,6 +47,7 @@ type Chapter = {
   content: ComponentType
 }
 
+// Contenus et icônes propres à la page, dans l’ordre défini dans themes.ts.
 const chapters: Chapter[] = [
   {
     ...themes[0],
@@ -85,6 +87,7 @@ const chapters: Chapter[] = [
   },
 ]
 
+/*-----------------------------------------------------------------*/
 export default function Page() {
   return (
     <div
@@ -92,14 +95,13 @@ export default function Page() {
       className={`${styles.page} px-2 py-10 sm:px-4 md:px-6 lg:px-8`}
     >
       <Navigation />
+      {/* Introduction du guide et résumé. */}
       <div id="debuter-p6-sommaire" className="scroll-mt-24">
-        {/***********************************************************************/}
         <TitrePageHeader
           eyebrow="Les premiers pas"
           title="L’essentiel pour bien démarrer"
         />
         <p className="mx-auto max-w-5xl"></p>
-        {/***********************************************************************/}
         <section className="space-y-8">
           {/* Image avec citation -  Contenu en 2 colonnes */}
           <div className="max-w-6xl mx-auto grid md:grid-cols-[1fr_minmax(400px,1fr)] gap-2 items-center">
@@ -169,6 +171,7 @@ export default function Page() {
         </section>
       </div>
 
+      {/* Tuiles du sommaire : sélectionner une tuile ouvre le thème correspondant. */}
       <div className={styles.landing}>
         <nav
           id="debuter-p6-themes"
@@ -203,6 +206,7 @@ export default function Page() {
         </div>
       </div>
 
+      {/* Articles des thèmes, menu de navigation et raccourcis précédent/suivant. */}
       <div className={`${styles.guide} mx-auto max-w-6xl`}>
         {chapters.map((chapter, index) => {
           const { id, title, icon: Icon, content: Content } = chapter
@@ -301,6 +305,7 @@ export default function Page() {
                 )}
               </nav>
 
+              {/* Navigation met à jour ces raccourcis pendant le défilement. */}
               <nav
                 aria-label={`Navigation rapide : ${title}`}
                 className={styles.floatingNavigation}
@@ -321,7 +326,7 @@ export default function Page() {
                   >
                     <ArrowLeft aria-hidden="true" size={17} />
                     <span>
-                      <small>Thème précédent</small>
+                      <small>Précédent</small>
                       {previous.title}
                     </span>
                   </a>
@@ -334,7 +339,7 @@ export default function Page() {
                     data-p6-floating="next"
                   >
                     <span>
-                      <small>Thème suivant</small>
+                      <small>Suivant</small>
                       {next.title}
                     </span>
                     <ArrowRight aria-hidden="true" size={17} />

@@ -9,11 +9,13 @@ export default function Navigation() {
     const siteNavbar = page.closest('main')?.previousElementSibling
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
 
+    // État du thème sélectionné dans l’URL et de ses raccourcis flottants.
     let activeArticle: HTMLElement | null = null
     let frame = 0
     let scrollFrame = 0
     let lastHash: string | null = null
 
+    // Repositionne les raccourcis entre leurs liens dans l’article et leur position fixe.
     function updateShortcut() {
       frame = 0
       if (!activeArticle || !page) return
@@ -60,7 +62,12 @@ export default function Navigation() {
 
         const sourceRect = source.getBoundingClientRect()
         const sourceY = sourceRect.top + sourceRect.height / 2
-        const restingY = window.innerHeight * 0.8
+        const restingViewportPercent = Number.parseFloat(
+          window
+            .getComputedStyle(page)
+            .getPropertyValue('--p6-travel-resting-y'),
+        )
+        const restingY = window.innerHeight * (restingViewportPercent / 100)
         const progress = Math.max(
           0,
           Math.min(
@@ -74,7 +81,7 @@ export default function Navigation() {
         const viewportWidth = document.documentElement.clientWidth
         shortcut.style.setProperty(
           '--p6-travel-edge',
-          `${direction === 'previous' ? layout.left + 8 : viewportWidth - layout.right + 8}px`,
+          `${direction === 'previous' ? layout.left - 40 : viewportWidth - layout.right - 40}px`,
         )
         const styles = window.getComputedStyle(shortcut)
         const edge = parseFloat(
@@ -103,6 +110,7 @@ export default function Navigation() {
       if (!frame) frame = requestAnimationFrame(updateShortcut)
     }
 
+    // Synchronise l’article affiché, la tuile visitée et le menu avec l’URL.
     function updateTheme() {
       const hash = window.location.hash.slice(1)
       if (hash === lastHash) return
@@ -158,6 +166,7 @@ export default function Navigation() {
     window.addEventListener('resize', scheduleShortcut)
     reducedMotion.addEventListener('change', scheduleShortcut)
 
+    // Supprime les écouteurs et l’état temporaire au démontage de la page.
     return () => {
       cancelAnimationFrame(frame)
       cancelAnimationFrame(scrollFrame)
