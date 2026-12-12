@@ -391,11 +391,7 @@
 
 .content > h3,
 .content > h4 {
-  @apply mb-[0.65rem] mt-[1.8rem] scroll-mt-24 text-[1.15rem] font-[750] leading-[1.35] text-[color:var(--p6-icon-fg)];
-}
-
-.content section > h4 {
-  @apply mb-3 border-l-[3px] border-l-[color:var(--p6-icon-fg)] pl-3 text-[1.15rem] font-[750] text-[color:var(--p6-icon-fg)];
+  @apply mb-[0.65rem] mt-[1.8rem] scroll-mt-24 text-[1.15rem] font-[750] leading-[1.35];
 }
 
 :global(.dark) .article[data-chapter='entretien'] .content h4 {

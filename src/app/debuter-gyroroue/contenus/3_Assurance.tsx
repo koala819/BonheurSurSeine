@@ -41,124 +41,126 @@ const Assurance = () => {
         </aside>
       </div>
 
-      <h3 id="assurance-a-retenir" className="scroll-mt-24">
+      <h4 id="assurance-a-retenir" className="scroll-mt-24">
         À retenir :
-      </h3>
-      <ul className="list-disc pl-6 space-y-2 mb-4">
-        <li className="text-left">
-          <strong className="text-rose-600 dark:text-rose-500">
-            La gyroroue est un véhicule
-          </strong>{' '}
-          terrestre à moteur qui doit être assurée. Le type de contrat est au
-          minimum en{' '}
-          <strong className="text-rose-600 dark:text-rose-500">
-            responsabilité civile
-          </strong>
-          .
-        </li>
+      </h4>
+      <div className="sm:ml-4 md:ml-6">
+        <ul className="list-disc pl-6 space-y-2 mb-4">
+          <li className="text-left">
+            <strong className="text-rose-600 dark:text-rose-500">
+              La gyroroue est un véhicule
+            </strong>{' '}
+            terrestre à moteur qui doit être assurée. Le type de contrat est au
+            minimum en{' '}
+            <strong className="text-rose-600 dark:text-rose-500">
+              responsabilité civile
+            </strong>
+            .
+          </li>
 
-        <li className="">
-          <i>Attention</i>, les contrats d&apos;assurance habitation ne couvrent
-          généralement pas les EDPM, catégorie à laquelle appartiennent les
-          roues. Il faut un{' '}
-          <strong className="text-rose-600 dark:text-rose-500">
-            contrat d&apos;assurance dédié
-          </strong>{' '}
-          (comme pour une moto ou une voiture).
-        </li>
-        <li className="">
-          Chaque roue doit être assurée individuellement.{' '}
-          <strong className="text-rose-600 dark:text-rose-500">
-            Le contrat est lié au véhicule
-          </strong>
-          , pas à la personne&nbsp;:{' '}
-          <strong className="text-rose-600 dark:text-rose-500">
-            2&nbsp;véhicules = 2&nbsp;contrats
-          </strong>
-          . Les packs ou formules multi-roues sont rares, et il n&apos;existe
-          pas d&apos;assurance &laquo;&nbsp;par personne&nbsp;&raquo; qui couvre
-          automatiquement toutes les roues que vous utilisez.
-        </li>
-        <li className="">
-          En l&apos;absence d&apos;assurance, tu risques une amende
-          (jusqu&apos;à 3750€ -{' '}
-          <Link
-            href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000025043014"
-            target="_blank"
-            className="link-style"
-          >
-            L324-2
-          </Link>
-          ), la confiscation du véhicule, et surtout des dizaines de milliers
-          d&apos;euros à charge en cas de collision/blessure d&apos;un autre
-          usager.
-        </li>
+          <li className="">
+            <i>Attention</i>, les contrats d&apos;assurance habitation ne
+            couvrent généralement pas les EDPM, catégorie à laquelle
+            appartiennent les roues. Il faut un{' '}
+            <strong className="text-rose-600 dark:text-rose-500">
+              contrat d&apos;assurance dédié
+            </strong>{' '}
+            (comme pour une moto ou une voiture).
+          </li>
+          <li className="">
+            Chaque roue doit être assurée individuellement.{' '}
+            <strong className="text-rose-600 dark:text-rose-500">
+              Le contrat est lié au véhicule
+            </strong>
+            , pas à la personne&nbsp;:{' '}
+            <strong className="text-rose-600 dark:text-rose-500">
+              2&nbsp;véhicules = 2&nbsp;contrats
+            </strong>
+            . Les packs ou formules multi-roues sont rares, et il n&apos;existe
+            pas d&apos;assurance &laquo;&nbsp;par personne&nbsp;&raquo; qui
+            couvre automatiquement toutes les roues que vous utilisez.
+          </li>
+          <li className="">
+            En l&apos;absence d&apos;assurance, tu risques une amende
+            (jusqu&apos;à 3750€ -{' '}
+            <Link
+              href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000025043014"
+              target="_blank"
+              className="link-style"
+            >
+              L324-2
+            </Link>
+            ), la confiscation du véhicule, et surtout des dizaines de milliers
+            d&apos;euros à charge en cas de collision/blessure d&apos;un autre
+            usager.
+          </li>
 
-        <li className="">
-          En France, la carte verte (i.e. attestation d&apos;assurance) et la
-          vignette verte (i.e. papillon vert) ont été officiellement supprimées
-          le 1er avril 2024{' '}
-          <Link
-            href="https://www.service-public.fr/particuliers/actualites/A17230"
-            target="_blank"
-            className="link-style"
-          >
-            <i>pour les véhicules immatriculés</i>
-          </Link>{' '}
-          (les forces de l&apos;ordre utilisent le{' '}
-          <Link
-            href="https://www.fva-assurance.fr/"
-            target="_blank"
-            className="link-style"
-          >
-            fichier des véhicules assurés
-          </Link>
-          ). Les EDPM (trottinettes, gyroroues) n&apos;étant pas immatriculés,
-          ils n&apos;y sont pas enregistrés.
-          <br />
-          La{' '}
-          <strong className="text-rose-600 dark:text-rose-500">
-            carte verte est nécessaire
-          </strong>{' '}
-          (
-          <Link
-            href="https://www.service-public.fr/particuliers/vosdroits/F1362"
-            target="_blank"
-            className="link-style"
-          >
-            imprimée sur papier blanc
-          </Link>
-          )&nbsp;: la vignette doit être apposée sur le véhicule (
-          <Link
-            href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006812169"
-            target="_blank"
-            className="link-style"
-          >
-            R211-21-1
-          </Link>{' '}
-          et{' '}
-          <Link
-            href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006812176"
-            target="_blank"
-            className="link-style"
-          >
-            R211-21-5
-          </Link>
-          ) et il faut{' '}
-          <strong className="text-rose-600 dark:text-rose-500">
-            avoir l&apos;attestation d&apos;assurance sur soi
-          </strong>{' '}
-          (
-          <Link
-            href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048547657"
-            target="_blank"
-            className="link-style"
-          >
-            R211-21-14
-          </Link>
-          ).
-        </li>
-      </ul>
+          <li className="">
+            En France, la carte verte (i.e. attestation d&apos;assurance) et la
+            vignette verte (i.e. papillon vert) ont été officiellement
+            supprimées le 1er avril 2024{' '}
+            <Link
+              href="https://www.service-public.fr/particuliers/actualites/A17230"
+              target="_blank"
+              className="link-style"
+            >
+              <i>pour les véhicules immatriculés</i>
+            </Link>{' '}
+            (les forces de l&apos;ordre utilisent le{' '}
+            <Link
+              href="https://www.fva-assurance.fr/"
+              target="_blank"
+              className="link-style"
+            >
+              fichier des véhicules assurés
+            </Link>
+            ). Les EDPM (trottinettes, gyroroues) n&apos;étant pas immatriculés,
+            ils n&apos;y sont pas enregistrés.
+            <br />
+            La{' '}
+            <strong className="text-rose-600 dark:text-rose-500">
+              carte verte est nécessaire
+            </strong>{' '}
+            (
+            <Link
+              href="https://www.service-public.fr/particuliers/vosdroits/F1362"
+              target="_blank"
+              className="link-style"
+            >
+              imprimée sur papier blanc
+            </Link>
+            )&nbsp;: la vignette doit être apposée sur le véhicule (
+            <Link
+              href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006812169"
+              target="_blank"
+              className="link-style"
+            >
+              R211-21-1
+            </Link>{' '}
+            et{' '}
+            <Link
+              href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006812176"
+              target="_blank"
+              className="link-style"
+            >
+              R211-21-5
+            </Link>
+            ) et il faut{' '}
+            <strong className="text-rose-600 dark:text-rose-500">
+              avoir l&apos;attestation d&apos;assurance sur soi
+            </strong>{' '}
+            (
+            <Link
+              href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048547657"
+              target="_blank"
+              className="link-style"
+            >
+              R211-21-14
+            </Link>
+            ).
+          </li>
+        </ul>
+      </div>
       {/*-----------------------------------------------------------*/}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 items-center">
         {/* Image (1/4) */}
