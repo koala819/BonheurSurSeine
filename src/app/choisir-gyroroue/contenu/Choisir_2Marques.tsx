@@ -277,13 +277,13 @@ const Marques = () => {
   return (
     <section
       id="marques"
-      className="scroll-mt-24 my-8 space-y-4 bg-white dark:bg-gray-700
+      className="scroll-mt-24 my-8 space-y-4 bg-white dark:bg-slate-900
       rounded-lg p-2 md:p-4 mb-6
-      border border-gray-200 dark:border-gray-600
+      border border-gray-200 dark:border-slate-800
       shadow-md hover:shadow-lg transition-shadow duration-300
      shadow-gray-400 hover:shadow-gray-400
      dark:shadow-neutral-900 dark:hover:shadow-neutral-950
-     hover:border-sky-700    dark:hover:border-sky-600
+     hover:border-indigo-300 dark:hover:border-indigo-800
        hover:-translate-y-[1px] motion-reduce:transform-none motion-reduce:transition-none"
     >
       <Accordion
@@ -429,10 +429,10 @@ const Marques = () => {
                   aria-label={brand.name}
                   title={
                     <div className="flex flex-col">
-                      <span className="choisir-gyroroue__brand-name">
+                      <span className="font-semibold text-sky-800 text-large dark:text-sky-100">
                         {brand.name}
                       </span>
-                      <span className="text-xs font-light text-gray-500 dark:text-gray-400">
+                      <span className="text-xs font-light text-gray-500 dark:text-gray-300">
                         Cliquer pour découvrir la marque
                       </span>
                     </div>
@@ -441,7 +441,7 @@ const Marques = () => {
                     <div
                       className="flex items-center justify-center
                         w-8 h-8 rounded-full
-                        bg-sky-200 dark:bg-sky-900
+                        bg-sky-200 dark:bg-sky-800
                         border border-gray-200 dark:border-gray-500
                         shadow-sm
                         transition-all duration-300

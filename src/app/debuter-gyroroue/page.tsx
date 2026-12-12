@@ -25,7 +25,6 @@ import CodeRoute from './contenus/4_CodeRoute'
 import Entretien from './contenus/5_Entretien'
 import Associations from './contenus/6_Associations'
 import styles from './page.module.css'
-import { themes } from './themes'
 
 import HeroPhoto from '@/public/3.debuter/PhotoBSS - Bien Démarrer.jpg'
 
@@ -38,6 +37,16 @@ export const metadata: Metadata = {
     canonical: `${process.env.CLIENT_URL}/debuter-gyroroue`,
   },
 }
+
+// Ordre des thèmes et identifiants d’ancre.
+export const themes = [
+  { id: 'deballage', title: 'Premier déballage' },
+  { id: 'bonsens', title: 'Le bon sens' },
+  { id: 'assurance', title: 'L’assurance' },
+  { id: 'code', title: 'Le Code de la route' },
+  { id: 'entretien', title: 'L’entretien' },
+  { id: 'asso', title: 'Groupes & associations' },
+] as const
 
 type Chapter = {
   id: string

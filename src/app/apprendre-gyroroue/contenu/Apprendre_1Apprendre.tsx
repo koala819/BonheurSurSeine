@@ -12,7 +12,7 @@ const Apprendre1 = () => {
   return (
     <section
       id="apprendre"
-      className="scroll-mt-60 my-8 space-y-6 bg-white dark:bg-gray-700 shadow-md rounded-lg p-2 md:p-4 lg:p-6 mb-6"
+      className="scroll-mt-60 my-8 space-y-6 bg-white dark:bg-slate-900 shadow-md rounded-lg p-2 md:p-4 lg:p-6 mb-6"
     >
       <div className="relative w-full h-48 md:h-64 lg:h-80 overflow-hidden rounded-lg shadow-lg mb-10">
         <Image
@@ -144,10 +144,7 @@ const Apprendre1 = () => {
                 text: "Avancer et tourner, c'est un début. Mais pour vraiment maîtriser ta roue, il faut aussi savoir freiner, éviter, et rester stable en toutes conditions.",
               },
             ].map(({ title, icon, text }, i) => (
-              <div
-                key={i}
-                className="apprendre-gyroroue__conseil-card"
-              >
+              <div key={i} className="apprendre-gyroroue__conseil-card">
                 <h5 className="text-lg font-semibold mb-2">
                   {icon} {title}
                 </h5>

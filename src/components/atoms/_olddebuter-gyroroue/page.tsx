@@ -1,16 +1,16 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 
+//import Link from 'next/link'
+import Premier_deballage from '@/src/components/atoms/_olddebuter-gyroroue/contenu/Débuter_1Premier_deballage'
+import CommonSense from '@/src/components/atoms/_olddebuter-gyroroue/contenu/Débuter_2Bonsens'
+import Assurance from '@/src/components/atoms/_olddebuter-gyroroue/contenu/Débuter_3Assurance'
+import HighwayCode from '@/src/components/atoms/_olddebuter-gyroroue/contenu/Débuter_4HighwayCode'
+import Maintenance from '@/src/components/atoms/_olddebuter-gyroroue/contenu/Débuter_5Entretien'
+import Associations from '@/src/components/atoms/_olddebuter-gyroroue/contenu/Débuter_6Associations'
 import { TitrePageHeader } from '@/src/components/molecules/TitrePages'
 
 import HeroPhoto from '@/public/3.debuter/PhotoBSS - Bien Démarrer.jpg'
-//import Link from 'next/link'
-import Premier_deballage from '@/src/app/_olddebuter-gyroroue/contenu/Débuter_1Premier_deballage'
-import CommonSense from '@/src/app/_olddebuter-gyroroue/contenu/Débuter_2Bonsens'
-import Assurance from '@/src/app/_olddebuter-gyroroue/contenu/Débuter_3Assurance'
-import HighwayCode from '@/src/app/_olddebuter-gyroroue/contenu/Débuter_4HighwayCode'
-import Maintenance from '@/src/app/_olddebuter-gyroroue/contenu/Débuter_5Entretien'
-import Associations from '@/src/app/_olddebuter-gyroroue/contenu/Débuter_6Associations'
 
 export const metadata: Metadata = {
   title: 'Gyroroue - L’essentiel pour débuter (les fondamentaux à connaître)',

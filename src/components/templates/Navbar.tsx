@@ -275,7 +275,7 @@ export function Top() {
                 <Link
                   href={group.href}
                   aria-current={active ? 'page' : undefined}
-                  className="inline-flex items-center gap-1 rounded-xl px-2 py-1.5 text-xs font-semibold whitespace-nowrap text-white transition-colors duration-150 ease-out hover:bg-text-link/10 dark:hover:bg-orange-600/20 lg:px-3 lg:text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-text-link dark:focus-visible:outline-orange-600 motion-reduce:transition-none"
+                  className="inline-flex items-center gap-1 rounded-xl px-2 py-1.5 text-xs font-semibold whitespace-nowrap text-white transition-colors duration-150 ease-out hover:bg-text-link/10 dark:hover:bg-orange-900/50 lg:px-3 lg:text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-text-link dark:focus-visible:outline-orange-600 motion-reduce:transition-none"
                 >
                   <span className="relative inline-flex flex-col items-center">
                     <span>{group.label}</span>
@@ -312,10 +312,10 @@ export function Top() {
                             onClick={() => {
                               if (hash) setCurrentHash(hash)
                             }}
-                            className={`block whitespace-nowrap pl-1 pr-2.5 py-0.5 transition-all duration-150 ease-out hover:translate-x-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-text-link dark:focus-visible:outline-orange-600 motion-reduce:transform-none motion-reduce:transition-none ${
+                            className={`block whitespace-nowrap pl-1 pr-2.5 py-0.5 transition-all duration-150 ease-out hover:translate-x-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-text-link dark:hover:bg-orange-900/30 dark:focus-visible:outline-orange-900/50 motion-reduce:transform-none motion-reduce:transition-none ${
                               itemActive
                                 ? 'border-l-2 border-text-link hover:bg-text-link/10 font-semibold text-slate-950 dark:border-orange-600 dark:text-orange-400'
-                                : 'text-slate-700 hover:border-text-link hover:bg-text-link/10 hover:text-slate-950 dark:text-slate-200 dark:hover:border-orange-600 dark:hover:bg-orange-600/20 dark:hover:text-white'
+                                : 'text-slate-700 hover:border-text-link hover:bg-text-link/10 hover:text-slate-950 dark:text-slate-200 dark:hover:border-orange-600 dark:hover:bg-orange-900/30 dark:hover:text-white'
                             }`}
                           >
                             <span className="text-[14px]">🔸{item.label}</span>

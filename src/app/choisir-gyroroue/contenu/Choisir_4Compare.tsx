@@ -11,7 +11,7 @@ const Compare = () => {
   return (
     <section
       id="comparer"
-      className="scroll-mt-24 my-8 space-y-4 bg-white dark:bg-gray-700  shadow-md rounded-lg p-6 mb-6"
+      className="scroll-mt-24 my-8 space-y-4 bg-white dark:bg-slate-900 shadow-md rounded-lg p-6 mb-6"
     >
       <h2>Comparer</h2>
 

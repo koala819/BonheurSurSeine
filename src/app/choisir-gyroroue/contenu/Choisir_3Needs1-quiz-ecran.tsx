@@ -101,7 +101,7 @@ export const Quiz_Ecran = () => {
   return (
     <>
       {/* --- ÉCRAN D'ACCUEIL (Fixe sur la page) --- */}
-      <div className="choisir-gyroroue__needs-quiz-launch">
+      <div className="mx-auto mb-6 max-w-lg scroll-mt-56 rounded-xl border border-emerald-500/30 bg-gradient-to-br from-emerald-50 via-emerald-100 to-lime-100 px-6 py-3 shadow-inner dark:border-emerald-600 dark:from-slate-900 dark:via-emerald-950 dark:to-green-900/80">
         <div className="text-center py-2">
           <h3 className="text-xl font-bold ">
             <span className="text-4xl">🎯</span> Découvre ton profil&nbsp;!
@@ -134,7 +134,12 @@ export const Quiz_Ecran = () => {
             'right-3 left-auto top-1 text-gray-500 hover:text-gray-800 dark:text-gray-400 dark:hover:text-white',
         }}
       >
-        <ModalContent className="rounded-xl bg-slate-100 dark:bg-gray-800 p-1">
+        <ModalContent
+          className="rounded-xl p-1
+          border border-gray-500
+          bg-gradient-to-br from-slate-200 via-slate-200 to-slate-50
+        dark:from-gray-900 dark:via-gray-950 dark:to-gray-900/80"
+        >
           {/* HEADER DYNAMIQUE */}
           <div className="mx-4 text-lg font-semibold mt-1 mb-1 border-b border-gray-200 dark:border-gray-700 pb-2">
             {currentStep <= QUESTIONS.length ? (
@@ -190,8 +195,8 @@ export const Quiz_Ecran = () => {
                           onClick={() => handleAnswer(option.value)}
                           className={`w-full text-left p-1.5 rounded-lg border transition-all duration-150 text-xs sm:text-sm font-base ${
                             isSelected
-                              ? 'border-emerald-600 bg-emerald-50 dark:bg-emerald-950/30 text-emerald-900 dark:text-emerald-100 ring-2 ring-emerald-500/20'
-                              : 'border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:border-emerald-500 dark:hover:border-emerald-500 hover:bg-emerald-50/30 dark:hover:bg-emerald-950/20'
+                              ? 'border-emerald-700 bg-emerald-50 dark:bg-emerald-950/30 text-emerald-900 dark:text-emerald-100 ring-2 ring-emerald-500/20'
+                              : 'border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 hover:border-emerald-500 dark:hover:border-emerald-700 hover:bg-emerald-50/30 dark:hover:bg-emerald-900/30'
                           }`}
                         >
                           <div className="flex justify-between items-center">
