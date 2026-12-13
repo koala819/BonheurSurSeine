@@ -9,7 +9,7 @@ import jauge_simple from '@/public/4.guide/BSS-Batterie - simple.png'
 
 const Practical_Battery = () => {
   return (
-    <section className="min-w-0 space-y-4 px-4 py-5 sm:px-8 sm:py-6">
+    <section className="min-w-0 space-y-4 px-2 py-5 sm:px-6 sm:py-6">
       {/*---------------------------------------*/}
       <div className="flex flex-col lg:flex-row items-center mb-2 gap-3">
         {/* TEXTE */}
@@ -83,7 +83,7 @@ const Practical_Battery = () => {
       {/*---------------------------------------*/}
       {/*----------- En quelques mot -----------*/}
       {/*---------------------------------------*/}
-      <h3 id="batterie_fonctionnement" className="mt-4 mb-2 scroll-mt-40">
+      <h3 id="guide-batterie-fonction" className="mt-4 mb-2 scroll-mt-40">
         ➡️ Fonctionnement
       </h3>
       <div className="blueBlock mb-4">
@@ -190,7 +190,7 @@ const Practical_Battery = () => {
       {/*---------------------------------------*/}
       {/*----------- Tension minimale ----------*/}
       {/*---------------------------------------*/}
-      <h3 className="mt-4 mb-2 scroll-mt-40" id="cells">
+      <h3 className="mt-4 mb-2 scroll-mt-40" id="guide-batterie-tension-min">
         ➡️ Autonomie et tension minimale
       </h3>
       <div className="blueBlock_batterie mb-4">
@@ -233,7 +233,7 @@ const Practical_Battery = () => {
       {/*---------------------------------------*/}
       {/*----------- type de cellule -----------*/}
       {/*---------------------------------------*/}
-      <h3 id="batterie_cellules" className="mt-6 mb-2 scroll-mt-40">
+      <h3 id="guide-batterie-cellules" className="mt-6 mb-2 scroll-mt-40">
         ➡️ Et le type de cellule&nbsp;?
       </h3>
       <div className="flex flex-col sm:flex-row items-center mb-2 gap-1">

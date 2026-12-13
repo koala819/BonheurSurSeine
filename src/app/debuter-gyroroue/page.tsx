@@ -171,9 +171,7 @@ export default function Page() {
             </div>
           </div>
           <div className="max-w-6xl mx-auto">
-            <p
-              className={`${styles.kicker} ${styles.exploreLabel} mx-auto max-w-5xl`}
-            >
+            <p className={`${styles.kicker} ${styles.exploreLabel} mx-auto`}>
               À explorer à ton rythme
             </p>{' '}
           </div>

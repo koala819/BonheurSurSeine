@@ -29,77 +29,51 @@ export const metadata: Metadata = {
 
 const themes = [
   {
-    id: 'batterie',
+    id: 'guide-batterie-titre',
     title: 'La batterie',
     color: 'rose' as const,
     description: 'Fonctionnement, pourcentage et autonomie.',
     icon: <BatteryCharging key="batterie-icon" size={24} />,
     content: <Battery key="batterie-content" />,
-    sections: [
-      { id: 'batterie_fonctionnement', title: 'Fonctionnement' },
-      { id: 'cells', title: 'Autonomie et tension' },
-      { id: 'batterie_cellules', title: 'Types de cellules' },
-    ],
   },
   {
-    id: 'pneu',
+    id: 'guide-pneu-titre',
     title: 'Le pneu',
     color: 'blue' as const,
     description: 'Choix, pression et entretien.',
     icon: <CircleDot key="pneu-icon" size={24} />,
     content: <Pneu key="pneu-content" />,
-    sections: [
-      { id: 'pneu_types', title: 'Types de pneus' },
-      { id: 'pneu_pression', title: 'Pression' },
-      { id: 'pneu_entretien', title: 'Entretien' },
-    ],
   },
   {
-    id: 'suspension',
+    id: 'guide-suspension-titre',
     title: 'La suspension',
     color: 'olive' as const,
     description: 'Comprendre les systèmes et leurs réglages.',
     icon: <SlidersHorizontal key="suspension-icon" size={24} />,
     content: <Suspension key="suspension-content" />,
-    sections: [
-      { id: 'suspension_confort', title: 'Confort et compromis' },
-      { id: 'suspension_elements', title: 'Principaux éléments' },
-      { id: 'suspension_idees', title: 'Idées reçues' },
-      { id: 'suspension_reglages', title: 'Réglages' },
-    ],
   },
   {
-    id: 'navi',
+    id: 'guide-chemin-titre',
     title: 'Trouver son chemin',
     color: 'sky' as const,
     description: 'Applications et cartes pour préparer tes trajets.',
     icon: <Map key="navi-icon" size={24} />,
     content: <Navi key="navi-content" />,
-    sections: [
-      { id: 'navi_cartes', title: 'Cartes et applications' },
-      { id: 'navi_wikiloc', title: 'Wikiloc' },
-      { id: 'navi_parcours', title: 'Tracer un parcours' },
-    ],
   },
   {
-    id: 'vrac',
+    id: 'guide-vrac-titre',
     title: 'Savoir en vrac',
     color: 'violet' as const,
     description: 'Outils et conseils pratiques à découvrir.',
     icon: <Lightbulb key="vrac-icon" size={24} />,
     content: <Vrac key="vrac-content" />,
-    sections: [
-      { id: 'vente_occasion', title: 'Vente d’occasion' },
-      { id: 'estimer_autonomie', title: 'Estimer son autonomie' },
-      { id: 'vrac_iqlight', title: 'Mode d’emploi IQlight' },
-    ],
   },
 ]
 
 export default function Page() {
   return (
     <div className="px-2 py-10 sm:px-4 md:px-6 lg:px-8">
-      <div id="guide-entete" className="scroll-mt-24" tabIndex={-1}>
+      <div className="scroll-mt-24" tabIndex={-1}>
         <TitrePageHeader eyebrow="Guide pratique" title="Aller plus loin" />
       </div>
       <GuideNavigation

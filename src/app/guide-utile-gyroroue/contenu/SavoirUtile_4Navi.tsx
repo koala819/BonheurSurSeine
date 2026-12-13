@@ -37,7 +37,7 @@ const Practical_Vrac = () => {
   }, [])
 
   return (
-    <section className="min-w-0 space-y-4 px-4 py-5 sm:px-8 sm:py-6">
+    <section className="min-w-0 space-y-4 px-2 py-5 sm:px-6 sm:py-6">
       <h3>🛣️ Préparer ses trajets</h3>
       {/*--------------------------------------------------------*/}
       {/*                        BLOC 1                          */}
@@ -79,7 +79,7 @@ const Practical_Vrac = () => {
       {/*--------------------------------------------------------*/}
       {/*                        BLOC 2                          */}
       {/*--------------------------------------------------------*/}
-      <section id="navi_cartes" className="scroll-mt-40 pt-3">
+      <section className="scroll-mt-40 pt-3">
         <p className="text-gray-500 dark:text-gray-300 mt-0 text-right text-small">
           <i>Citées par ordre alphabétique</i>
           😉
@@ -215,7 +215,7 @@ const Practical_Vrac = () => {
       {/*--------------------------------------------------------*/}
       {/*                        BLOC 3                          */}
       {/*--------------------------------------------------------*/}
-      <section id="navi_wikiloc" className="scroll-mt-40 pt-4">
+      <section className="scroll-mt-40 pt-4">
         <div className="flex flex-col sm:flex-row mb-4">
           <aside className="sm:w-1/3 lg:w-1/3 flex items-center justify-center">
             <Link href={'https://fr.wikiloc.com/'} passHref target="_blank">
@@ -269,7 +269,7 @@ const Practical_Vrac = () => {
       {/*--------------------------------------------------------*/}
       {/*                        BLOC 4                          */}
       {/*--------------------------------------------------------*/}
-      <section id="navi_parcours" className="mt-4 mb-4 scroll-mt-40 pt-1">
+      <section className="mt-4 mb-4 scroll-mt-40 pt-1">
         <div className="flex flex-col sm:flex-row mb-0">
           <aside className="sm:w-1/2 md:w-2/5 lg:w-2/5 flex">
             <p className="">

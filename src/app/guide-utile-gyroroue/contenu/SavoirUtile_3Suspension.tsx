@@ -9,7 +9,7 @@ import Les3suspensions from '@/public/4.guide/Suspension2-les_amortisseurs.jpg'
 
 const Suspension = () => {
   return (
-    <section className="min-w-0 space-y-4 px-4 py-5 sm:px-8 sm:py-6">
+    <section className="min-w-0 space-y-4 px-2 py-5 sm:px-6 sm:py-6">
       <h3>🦿 Comprendre sa suspension</h3>
       {/*-------------------------------------------------------------*/}
       {/*--------------------- INTRO ---------------------------------*/}
@@ -22,7 +22,7 @@ const Suspension = () => {
 
       {/*----------------------------------------------------------------*/}
       {/*----------------- Vraiment une révolution ? --------------------*/}
-      <h4 id="suspension_confort" className="mt-6 mb-2 scroll-mt-40">
+      <h4 className="mt-6 mb-2 scroll-mt-40">
         ➡️ Le confort… au prix fort&nbsp;?
       </h4>
       <p>
@@ -157,27 +157,29 @@ const Suspension = () => {
         </table>
       </div>
 
-      <h5 className="font-bold mt-5 mb-0">🔧 Et l&apos;entretien&nbsp;?</h5>
-      <p>
-        Comme sur un vélo ou une moto, une suspension comporte des pièces
-        mobiles qui travaillent en permanence et qui{' '}
-        <strong className="text-olive-600 dark:text-olive-300">
-          nécessitent des contrôles réguliers
-        </strong>{' '}
-        (jeux mécaniques, vis desserrées, bruits anormaux, fuites éventuelles,
-        usure des pièces mobiles).
-      </p>
-      <p>
-        Une{' '}
-        <strong className="text-olive-600 dark:text-olive-300">
-          suspension mal entretenue
-        </strong>{' '}
-        perdra en efficacité, sera inconfortable, et pourra{' '}
-        <strong className="text-olive-600 dark:text-olive-300">
-          devenir dangereuse
-        </strong>{' '}
-        (générant des déséquilibres).
-      </p>
+      <div className="">
+        <h5 className="font-bold mt-5 mb-1">🔧 Et l&apos;entretien&nbsp;?</h5>
+        <p className="mt-1">
+          Comme sur un vélo ou une moto, une suspension comporte des pièces
+          mobiles qui travaillent en permanence et qui{' '}
+          <strong className="text-olive-600 dark:text-olive-300">
+            nécessitent des contrôles réguliers
+          </strong>{' '}
+          (jeux mécaniques, vis desserrées, bruits anormaux, fuites éventuelles,
+          usure des pièces mobiles).
+        </p>
+        <p className="mt-1">
+          Une{' '}
+          <strong className="text-olive-600 dark:text-olive-300">
+            suspension mal entretenue
+          </strong>{' '}
+          perdra en efficacité, sera inconfortable, et pourra{' '}
+          <strong className="text-olive-600 dark:text-olive-300">
+            devenir dangereuse
+          </strong>{' '}
+          (générant des déséquilibres).
+        </p>
+      </div>
       <div className="BlockSuspension">
         <p className="mb-0 font-bold">
           ⚠️ Plus la pratique est engagée, plus l&apos;entretien devient
@@ -195,7 +197,7 @@ const Suspension = () => {
 
       {/*-----------------------------------------------------*/}
       {/*------------------CONCEPTION-------------------------*/}
-      <h4 id="suspension_elements" className="mt-8 mb-2 scroll-mt-40">
+      <h4 id="guide-suspension-elements" className="mt-8 mb-2 scroll-mt-40">
         ➡️ Les principaux éléments
       </h4>
       <div className="mb-2 md:mb-4">
@@ -410,7 +412,7 @@ const Suspension = () => {
 
       {/*------------------------------------------------------------*/}
       {/*------------------ IDEES RECUES ----------------------------*/}
-      <h4 id="suspension_idees" className="mt-8 mb-2 scroll-mt-40">
+      <h4 id="guide-suspension-erreurs" className="mt-8 mb-2 scroll-mt-40">
         ➡️ Attention aux idées reçues
       </h4>
       <p className="my-2">
@@ -556,7 +558,7 @@ const Suspension = () => {
 
       {/*---------------------------------------------------------------------*/}
       {/*------------------ Bien régler sa suspension ------------------------*/}
-      <h4 className="mt-8 mb-2 scroll-mt-40" id="suspension_reglages">
+      <h4 className="mt-8 mb-2 scroll-mt-40" id="guide-suspension-reglages">
         ➡️ Bien régler sa suspension
       </h4>
       <div className="mb-2 md:mb-4">
@@ -576,7 +578,7 @@ const Suspension = () => {
       </div>
 
       {/*--------------- REGLAGES POSSIBLES -----------------------*/}
-      <h5 className="mt-4 scroll-mt-40 font-semibold" id="suspension_réglages">
+      <h5 className="mt-4 scroll-mt-40 font-semibold">
         🔹 Les 3 réglages possibles
       </h5>
       <div className="ml-6 mr-4 mb-2 md:mb-4">

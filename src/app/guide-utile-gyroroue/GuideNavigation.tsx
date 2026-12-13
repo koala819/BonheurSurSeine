@@ -12,7 +12,6 @@ type Theme = {
   description: string
   icon: ReactNode
   content: ReactNode
-  sections: { id: string; title: string }[]
 }
 
 type NavigationState = {
@@ -184,7 +183,7 @@ export default function GuideNavigation({
         <div className="mt-8 flex flex-wrap items-center justify-between gap-2">
           <p
             id="guide-infographies"
-            className="mb-[0.3rem] text-xs font-extrabold uppercase tracking-[0.08em] text-amber-900 dark:text-amber-300"
+            className="mb-[0.3rem] text-xs font-extrabold uppercase tracking-[0.08em] text-amber-900 dark:text-amber-300 scroll-mt-24"
           >
             À explorer en images
           </p>
@@ -205,21 +204,21 @@ export default function GuideNavigation({
             À explorer à ton rythme
           </p>{' '}
         </div>
+        <p className="mb-4 text-slate-600 dark:text-slate-300">
+          Choisis un thème. Un terme technique&nbsp;? Consulte{' '}
+          <Link
+            href="/le-petit-dico-bonheur"
+            className="font-semibold text-amber-800 underline dark:text-amber-300"
+          >
+            Le P&apos;tit Dico du Bonheur
+          </Link>
+          .
+        </p>
         <div
           hidden={navigation !== null && navigation.theme !== null}
           className="space-y-8"
         >
           <nav aria-label="Sommaire du guide">
-            <p className="mb-4 text-slate-600 dark:text-slate-300">
-              Choisis un thème. Un terme technique&nbsp;? Consulte{' '}
-              <Link
-                href="/le-petit-dico-bonheur"
-                className="font-semibold text-amber-800 underline dark:text-amber-300"
-              >
-                Le P&apos;tit Dico du Bonheur
-              </Link>
-              .
-            </p>
             <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2 lg:grid-cols-3">
               {themes.map(({ id, title, description, icon, color }) => (
                 <li key={id}>
@@ -271,7 +270,7 @@ export default function GuideNavigation({
             data-guide-theme={theme.id}
             hidden={navigation !== null && navigation.theme !== theme.id}
             className="mb-8 min-w-0 scroll-mt-24 rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900"
-            aria-labelledby={`guide-titre-${theme.id}`}
+            aria-label={theme.title}
             tabIndex={-1}
           >
             <header
@@ -336,12 +335,7 @@ export default function GuideNavigation({
                 >
                   {theme.icon}
                 </span>
-                <h2
-                  id={`guide-titre-${theme.id}`}
-                  className="mb-0 scroll-mt-24"
-                >
-                  {theme.title}
-                </h2>
+                <h2 className="mb-0 scroll-mt-24">{theme.title}</h2>
               </div>
             </header>
 

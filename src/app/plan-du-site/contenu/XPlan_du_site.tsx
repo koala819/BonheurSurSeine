@@ -147,36 +147,36 @@ const sections = [
       },
       {
         label: '⚡ Batterie - fonctionnement, autonomie',
-        href: '/guide-utile-gyroroue#batterie',
+        href: '/guide-utile-gyroroue#guide-batterie-titre',
       },
       {
         label: '🔋 Batterie - tensions min des cellules',
-        href: '/guide-utile-gyroroue#cells',
+        href: '/guide-utile-gyroroue#guide-batterie-tension-min',
       },
       {
         label: '🛞 Pneu - types de pneus',
-        href: '/guide-utile-gyroroue#pneu',
+        href: '/guide-utile-gyroroue#guide-pneu-titre',
       },
       {
         label: '🌀 Pneu - pression et entretien',
-        href: '/guide-utile-gyroroue#pneu_pression',
+        href: '/guide-utile-gyroroue#guide-pneu-pression',
       },
       {
         label: '🦿 Suspension - choix et conseils',
-        href: '/guide-utile-gyroroue#suspension',
+        href: '/guide-utile-gyroroue#guide-suspension-titre',
       },
       {
         label: '↕️ Suspension - réglages',
-        href: '/guide-utile-gyroroue#suspension_reglages',
+        href: '/guide-utile-gyroroue#guide-suspension-reglages',
       },
       {
         label: '🛣️ Se déplacer - applis GPS & cartes',
-        href: '/guide-utile-gyroroue#navi',
+        href: '/guide-utile-gyroroue#guide-chemin-titre',
       },
-      { label: '😉 Savoir en vrac', href: '/guide-utile-gyroroue#vrac' },
+      { label: '😉 Savoir en vrac', href: '/guide-utile-gyroroue#guide-vrac-titre' },
       {
         label: "💸 Achat/Vente d'occasion",
-        href: '/guide-utile-gyroroue#vente_occasion',
+        href: '/guide-utile-gyroroue#guide-vrac-occaz',
       },
     ],
   },

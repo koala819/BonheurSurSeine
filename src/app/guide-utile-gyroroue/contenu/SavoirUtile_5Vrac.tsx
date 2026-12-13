@@ -7,13 +7,12 @@ import vente from '@/public/4.guide/Vente_occasion_bleu.jpeg'
 
 const Practical_Vrac = () => {
   return (
-    <section className="min-w-0 space-y-4 px-4 py-5 sm:px-8 sm:py-6">
-      <h3>😉 Outils et ressources</h3>
+    <section className="min-w-0 space-y-4 px-2 py-5 sm:px-6 sm:py-6">
       {/*--------------------------------------------------------*/}
       {/*                       BLOC 1                           */}
       {/*--------------------------------------------------------*/}
-      <div className="mt-0 scroll-mt-40" id="vente_occasion">
-        <h4 className="mt-2 mb-2 flex items-center gap-2 justify-between">
+      <div className="mt-0 scroll-mt-40" id="guide-vrac-occaz">
+        <h3 className="mt-2 mb-2 flex items-center gap-2 justify-between">
           ➡️ Modèle d&apos;attestation de vente
           <Link
             href="/4.guide/BSS-Exemple - Attestation de vente - lettre de cession.docx"
@@ -26,61 +25,64 @@ const Practical_Vrac = () => {
               className="p1 border border-black rounded-lg cursor-pointer max-w-[70px] max-h-[40px]"
             />
           </Link>
-        </h4>
-        <p className="mb-2">
-          Lors d&apos;une vente d&apos;occasion, la <b>lettre de cession</b>{' '}
-          formalise la transaction et protège les 2 parties&nbsp;:
-        </p>
-        <ul className="list-disc pl-5 mb-2">
-          <li>
-            <b>Vendeur&nbsp;: </b>dégage la responsabilité dès la remise de la
-            roue, justifie la cession auprès de ton assureur (la responsabilité
-            civile reste obligatoire tant que l&apos;EDPM n&apos;est ni détruit
-            ni revendu) et trace la vente en cas de contestation.
-          </li>
-          <li>
-            <b>Acheteur&nbsp;: </b>atteste de l&apos;origine licite du matériel
-            et facilite les démarches en cas de vol, de sinistre, de panne, de
-            litige ou de nouvelle revente.
-          </li>
-        </ul>
-        <p className="mb-2">
-          À titre de repère, il existe un{' '}
-          <Link
-            href="https://www.service-public.gouv.fr/particuliers/vosdroits/R20300"
-            target="_blank"
-            className="link-style font-semibold"
-          >
-            formulaire Cerfa
-          </Link>{' '}
-          pour les véhicules immatriculés, tandis que{' '}
-          <Link
-            href="https://www.service-public.gouv.fr/particuliers/vosdroits/F31683"
-            target="_blank"
-            className="link-style font-semibold"
-          >
-            le site officiel Service-Public.fr
-          </Link>{' '}
-          précise les règles (requis au-delà de 1&nbsp;500€, informations à
-          faire apparaitre, etc.) pour les autres biens.
-        </p>
-        <p className="mb-2">
-          Un modèle simplifié (.docx) est disponible ❇️
-          <Link
-            href="/4.guide/BSS-Exemple - Attestation de vente - lettre de cession.docx"
-            target="_blank"
-            className="link-style"
-          >
-            &nbsp;<b>ICI</b>&nbsp;
-          </Link>
-          ❇️.
-        </p>
+        </h3>
+        <div className="ml-6">
+          <p className="mb-2">
+            Lors d&apos;une vente d&apos;occasion, la <b>lettre de cession</b>{' '}
+            formalise la transaction et protège les 2 parties&nbsp;:
+          </p>
+          <ul className="list-disc pl-5 mb-2">
+            <li>
+              <b>Vendeur&nbsp;: </b>dégage la responsabilité dès la remise de la
+              roue, justifie la cession auprès de ton assureur (la
+              responsabilité civile reste obligatoire tant que l&apos;EDPM
+              n&apos;est ni détruit ni revendu) et trace la vente en cas de
+              contestation.
+            </li>
+            <li>
+              <b>Acheteur&nbsp;: </b>atteste de l&apos;origine licite du
+              matériel et facilite les démarches en cas de vol, de sinistre, de
+              panne, de litige ou de nouvelle revente.
+            </li>
+          </ul>
+          <p className="mb-2">
+            À titre de repère, il existe un{' '}
+            <Link
+              href="https://www.service-public.gouv.fr/particuliers/vosdroits/R20300"
+              target="_blank"
+              className="link-style font-semibold"
+            >
+              formulaire Cerfa
+            </Link>{' '}
+            pour les véhicules immatriculés, tandis que{' '}
+            <Link
+              href="https://www.service-public.gouv.fr/particuliers/vosdroits/F31683"
+              target="_blank"
+              className="link-style font-semibold"
+            >
+              le site officiel Service-Public.fr
+            </Link>{' '}
+            précise les règles (requis au-delà de 1&nbsp;500€, informations à
+            faire apparaitre, etc.) pour les autres biens.
+          </p>
+          <p className="mb-2">
+            Un modèle simplifié (.docx) est disponible ❇️
+            <Link
+              href="/4.guide/BSS-Exemple - Attestation de vente - lettre de cession.docx"
+              target="_blank"
+              className="link-style"
+            >
+              &nbsp;<b>ICI</b>&nbsp;
+            </Link>
+            ❇️.
+          </p>
+        </div>
       </div>
       {/*--------------------------------------------------------*/}
       {/*                       BLOC 2                           */}
       {/*--------------------------------------------------------*/}
-      <div className="mt-8 scroll-mt-40" id="estimer_autonomie">
-        <h4 className="mt-2 mb-2 flex items-center gap-2 justify-between">
+      <div className="mt-12 scroll-mt-40" id="guide-vrac-eucone">
+        <h3 className="mt-2 mb-2 flex items-center gap-2 justify-between">
           ➡️ Estimer ton autonomie
           <Link
             href="https://www.euc.one/calculator"
@@ -93,8 +95,8 @@ const Practical_Vrac = () => {
               className="p-1 border rounded-lg bg-black cursor-pointer max-w-[70px] max-h-[40px]"
             />
           </Link>
-        </h4>
-        <p className="">
+        </h3>
+        <p className="ml-6">
           Le site ❇️
           <Link
             href="https://www.euc.one/calculator"
@@ -114,8 +116,8 @@ const Practical_Vrac = () => {
       {/*--------------------------------------------------------*/}
       {/*                       BLOC 3                           */}
       {/*--------------------------------------------------------*/}
-      <div id="vrac_iqlight" className="mt-8 scroll-mt-40">
-        <h4 className="mt-2 mb-2 flex items-center gap-2 justify-between">
+      <div className="mt-12 scroll-mt-40" id="guide-vrac-iqlight">
+        <h3 className="mt-2 mb-2 flex items-center gap-2 justify-between">
           ➡️ Mode d&apos;emploi IQlight V2
           <Link
             href="https://rudy-tech.pl/en/15-iqlight"
@@ -128,8 +130,8 @@ const Practical_Vrac = () => {
               className="p1 border border-black rounded-lg cursor-pointer max-w-[70px] max-h-[40px]"
             />
           </Link>
-        </h4>
-        <p className="">
+        </h3>
+        <p className="ml-6">
           Voici la version française du mode d&apos;emploi (
           <i>traduite par mes soins</i>) du magnifique{' '}
           <Link
@@ -164,25 +166,28 @@ const Practical_Vrac = () => {
       {/*--------------------------------------------------------*/}
       {/*                 BLOC CONSTRUCTION                      */}
       {/*--------------------------------------------------------*/}
-      <h3 className="text-center mt-12 mb-0">
-        🚧&nbsp;EN&nbsp;CONSTRUCTION&nbsp;🚧
-      </h3>
-      Reviens prochainement pour en savoir plus sur...
-      <h5>🔜 Les moteurs</h5>
-      <h5>🔜 Les accessoires</h5>
-      <h5>
-        🔜 Plein d&apos;autres sujets&nbsp;:{' '}
-        <i>
-          <Link
-            href="https://fr.tipeee.com/bonheur-sur-seine"
-            target="_blank"
-            className="link-style"
-          >
-            Ne clique pas ici
-          </Link>
-        </i>
-      </h5>
-      <p></p>
+      <div className="mt-48 scroll-mt-40" id="guide-vrac-construction">
+        <h3 className="mt-2 mb-2 gap-2 text-center">
+          🚧&nbsp;EN&nbsp;CONSTRUCTION&nbsp;🚧
+        </h3>
+        <div>
+          Reviens prochainement pour en savoir plus sur...
+          <h5>🔜 Les moteurs</h5>
+          <h5>🔜 Les accessoires</h5>
+          <h5>
+            🔜 Plein d&apos;autres sujets&nbsp;:{' '}
+            <i>
+              <Link
+                href="https://fr.tipeee.com/bonheur-sur-seine"
+                target="_blank"
+                className="link-style"
+              >
+                Ne clique pas ici
+              </Link>
+            </i>
+          </h5>
+        </div>
+      </div>
       <p className="text-gray-500 dark:text-gray-300 mt-4 text-xs">
         rédigé par{' '}
         <Link

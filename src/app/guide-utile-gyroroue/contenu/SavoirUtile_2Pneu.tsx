@@ -7,7 +7,7 @@ import Jantes from '@/public/4.guide/Pneus2_les jantes_toutes.jpg'
 
 const Pneu = () => {
   return (
-    <section className="min-w-0 space-y-4 px-4 py-5 sm:px-8 sm:py-6">
+    <section className="min-w-0 space-y-4 px-2 py-5 sm:px-6 sm:py-6">
       <h3>🛞 Choisir et entretenir son pneu</h3>
       {/*------------------INTRO----------------------------------------*/}
       <div className="blueBlock_pneu mb-4">
@@ -34,7 +34,7 @@ const Pneu = () => {
       {/*---------------------------------------------------------------*/}
       {/*------------------TYPES----------------------------------------*/}
 
-      <h4 id="pneu_types" className="mt-6 mb-2 scroll-mt-40">
+      <h4 id="guide-pneu-types" className="mt-6 mb-2 scroll-mt-40">
         ➡️ Les types de pneus&nbsp;?
       </h4>
       <p className="mt-2">
@@ -207,7 +207,7 @@ const Pneu = () => {
 
       {/*---------------------------------------------------------------*/}
       {/*------------------ PRESSION -----------------------------------*/}
-      <h4 className="mt-6 mb-2 scroll-mt-40" id="pneu_pression">
+      <h4 className="mt-6 mb-2 scroll-mt-40" id="guide-pneu-pression">
         ➡️ Pression : un réglage clé
       </h4>
       <div className="mt-3 mb-3">
@@ -388,7 +388,7 @@ const Pneu = () => {
 
       {/*---------------------------------------------------------------*/}
       {/*------------------ENTRETIEN -----------------------------------*/}
-      <h4 id="pneu_entretien" className="mt-6 mb-2 scroll-mt-40">
+      <h4 id="guide-pneu-changement" className="mt-6 mb-2 scroll-mt-40">
         ➡️ Entretenir et changer son pneu
       </h4>
       <div className="pinkBlock_pneu mb-2">

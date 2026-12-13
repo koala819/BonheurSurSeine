@@ -280,7 +280,7 @@ const Needs = () => {
           <QuestionItem>
             Je recherche une roue avant tout munie d&apos;une suspension (cf.{' '}
             <Link
-              href={'/guide-utile-gyroroue#suspension'}
+              href={'/guide-utile-gyroroue#guide-suspension-titre'}
               className="text-emerald-600 underline hover:text-blue-700 dark:hover:text-blue-400"
               target="_blank"
             >
