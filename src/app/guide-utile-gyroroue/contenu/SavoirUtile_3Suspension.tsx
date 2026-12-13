@@ -9,13 +9,8 @@ import Les3suspensions from '@/public/4.guide/Suspension2-les_amortisseurs.jpg'
 
 const Suspension = () => {
   return (
-    <section
-      className="scroll-mt-24 my-8 space-y-4 bg-white dark:bg-gray-700
-      rounded-lg p-2 md:p-4 mb-6
-      border border-gray-200 dark:border-gray-600
-      shadow-md shadow-gray-400 dark:shadow-neutral-900"
-    >
-      <h3>🦿 La suspension : choix, réglages et conseils</h3>
+    <section className="min-w-0 space-y-4 px-4 py-5 sm:px-8 sm:py-6">
+      <h3>🦿 Comprendre sa suspension</h3>
       {/*-------------------------------------------------------------*/}
       {/*--------------------- INTRO ---------------------------------*/}
       <p>

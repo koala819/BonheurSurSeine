@@ -23,7 +23,7 @@ const Page = () => {
         title="Apprendre la gyroroue"
       />
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-2 gap-y-0 items-center">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-2 gap-y-0 items-center max-w-6xl mx-auto">
         {/* Texte gauche */}
         <div>
           <p>

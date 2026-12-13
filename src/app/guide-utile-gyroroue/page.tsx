@@ -31,6 +31,7 @@ const themes = [
   {
     id: 'batterie',
     title: 'La batterie',
+    color: 'rose' as const,
     description: 'Fonctionnement, pourcentage et autonomie.',
     icon: <BatteryCharging key="batterie-icon" size={24} />,
     content: <Battery key="batterie-content" />,
@@ -43,6 +44,7 @@ const themes = [
   {
     id: 'pneu',
     title: 'Le pneu',
+    color: 'blue' as const,
     description: 'Choix, pression et entretien.',
     icon: <CircleDot key="pneu-icon" size={24} />,
     content: <Pneu key="pneu-content" />,
@@ -55,6 +57,7 @@ const themes = [
   {
     id: 'suspension',
     title: 'La suspension',
+    color: 'olive' as const,
     description: 'Comprendre les systèmes et leurs réglages.',
     icon: <SlidersHorizontal key="suspension-icon" size={24} />,
     content: <Suspension key="suspension-content" />,
@@ -68,6 +71,7 @@ const themes = [
   {
     id: 'navi',
     title: 'Trouver son chemin',
+    color: 'sky' as const,
     description: 'Applications et cartes pour préparer tes trajets.',
     icon: <Map key="navi-icon" size={24} />,
     content: <Navi key="navi-content" />,
@@ -80,6 +84,7 @@ const themes = [
   {
     id: 'vrac',
     title: 'Savoir en vrac',
+    color: 'violet' as const,
     description: 'Outils et conseils pratiques à découvrir.',
     icon: <Lightbulb key="vrac-icon" size={24} />,
     content: <Vrac key="vrac-content" />,

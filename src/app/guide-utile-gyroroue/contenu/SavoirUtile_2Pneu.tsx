@@ -7,13 +7,8 @@ import Jantes from '@/public/4.guide/Pneus2_les jantes_toutes.jpg'
 
 const Pneu = () => {
   return (
-    <section
-      className="scroll-mt-24 my-8 space-y-4 bg-white dark:bg-gray-700
-      rounded-lg p-2 md:p-4 mb-6
-      border border-gray-200 dark:border-gray-600
-      shadow-md shadow-gray-400 dark:shadow-neutral-900"
-    >
-      <h3>🛞 Le pneu : choix, pression et entretien</h3>
+    <section className="min-w-0 space-y-4 px-4 py-5 sm:px-8 sm:py-6">
+      <h3>🛞 Choisir et entretenir son pneu</h3>
       {/*------------------INTRO----------------------------------------*/}
       <div className="blueBlock_pneu mb-4">
         <b className="mb-0 mt-0">
@@ -47,7 +42,7 @@ const Pneu = () => {
         de lire leur taille&nbsp;:
       </p>
       {/* Les 2 blocs en grid */}
-      <div className="ml-6 mr-4 mb-2 md:mb-4">
+      <div className="mb-2 md:mb-4">
         <div className="grid gap-2 md:gap-4 lg:grid-cols-2 mb-4">
           {/* CONCEPTION TUBETYPE (LOGIQUE VÉLO) */}
           <div

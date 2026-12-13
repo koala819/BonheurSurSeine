@@ -9,12 +9,7 @@ import jauge_simple from '@/public/4.guide/BSS-Batterie - simple.png'
 
 const Practical_Battery = () => {
   return (
-    <section
-      className="scroll-mt-24 mb-8 space-y-4 bg-white dark:bg-slate-900
-      rounded-lg p-2 md:p-4
-      border border-gray-200 dark:border-gray-600
-      shadow-md shadow-gray-400 dark:shadow-neutral-900"
-    >
+    <section className="min-w-0 space-y-4 px-4 py-5 sm:px-8 sm:py-6">
       {/*---------------------------------------*/}
       <div className="flex flex-col lg:flex-row items-center mb-2 gap-3">
         {/* TEXTE */}
@@ -88,9 +83,9 @@ const Practical_Battery = () => {
       {/*---------------------------------------*/}
       {/*----------- En quelques mot -----------*/}
       {/*---------------------------------------*/}
-      <h4 id="batterie_fonctionnement" className="mt-4 mb-2 scroll-mt-40">
+      <h3 id="batterie_fonctionnement" className="mt-4 mb-2 scroll-mt-40">
         ➡️ Fonctionnement
-      </h4>
+      </h3>
       <div className="blueBlock mb-4">
         <p className="mt-0 mb-0 font-bold"> Ce qu&apos;il faut savoir&nbsp;:</p>
         <p>
@@ -195,9 +190,9 @@ const Practical_Battery = () => {
       {/*---------------------------------------*/}
       {/*----------- Tension minimale ----------*/}
       {/*---------------------------------------*/}
-      <h4 className="mt-4 mb-2 scroll-mt-40" id="cells">
+      <h3 className="mt-4 mb-2 scroll-mt-40" id="cells">
         ➡️ Autonomie et tension minimale
-      </h4>
+      </h3>
       <div className="blueBlock_batterie mb-4">
         <b className="mb-0 mt-0">
           Avec un moteur électrique, l&apos;autonomie réelle n&apos;est pas une
@@ -238,9 +233,9 @@ const Practical_Battery = () => {
       {/*---------------------------------------*/}
       {/*----------- type de cellule -----------*/}
       {/*---------------------------------------*/}
-      <h4 id="batterie_cellules" className="mt-6 mb-2 scroll-mt-40">
+      <h3 id="batterie_cellules" className="mt-6 mb-2 scroll-mt-40">
         ➡️ Et le type de cellule&nbsp;?
-      </h4>
+      </h3>
       <div className="flex flex-col sm:flex-row items-center mb-2 gap-1">
         {/* TEXTE */}
         <aside className="flex-1">

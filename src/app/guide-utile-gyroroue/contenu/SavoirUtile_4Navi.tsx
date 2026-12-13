@@ -37,18 +37,13 @@ const Practical_Vrac = () => {
   }, [])
 
   return (
-    <section
-      className="scroll-mt-24 my-8 space-y-4 bg-white dark:bg-gray-700
-      rounded-lg p-2 md:p-4 mb-6
-      border border-gray-200 dark:border-gray-600
-      shadow-md shadow-gray-400 dark:shadow-neutral-900"
-    >
-      <h3>🛣️ Trouver son chemin : applis &amp; cartes</h3>
+    <section className="min-w-0 space-y-4 px-4 py-5 sm:px-8 sm:py-6">
+      <h3>🛣️ Préparer ses trajets</h3>
       {/*--------------------------------------------------------*/}
       {/*                        BLOC 1                          */}
       {/*--------------------------------------------------------*/}
-      <div className="mt-0 mb-0 flex flex-col sm:flex-row items-center">
-        <aside className="sm:w-1/2 md:w-3/5 space-y-2 mr-4">
+      <div className="mt-0 mb-0 flex flex-col items-center gap-4 sm:flex-row">
+        <aside className="space-y-2 sm:w-1/2 md:w-3/5">
           <div className="blueBlock mb-3">
             <h4>
               📢 En 2 mots&nbsp;: <br />
