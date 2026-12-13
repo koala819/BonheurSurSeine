@@ -36,22 +36,25 @@ export default function Page() {
       <ToutSavoirPageDico />
 
       <div className="my-6"></div>
-      <div className="yellowBlock">
-        <h3>
+
+      <div className="rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 via-orange-50 to-amber-100 p-5 text-amber-950 shadow-sm dark:border-amber-800 dark:from-amber-950 dark:via-orange-950 dark:to-amber-900 dark:text-amber-100 sm:p-6">
+        <h3 className="mb-1 mt-0 text-xl font-bold">
           ❤️ Enjoy, et n&apos;hésite pas{' '}
           <Link
             href="/mille-merci#tonavis"
             className="link-style hover:text-yellow-800 hover:dark:text-yellow-400 underline"
           >
             à me dire ce que tu en penses…
-          </Link>{' '}
-          <br />
+          </Link>
+        </h3>
+        <p className="my-0 text-sm sm:text-base font-semibold">
           Cela m&apos;encourage énormément&nbsp;!
-          <br />
+        </p>
+        <p className="mb-0 mt-4 border-t border-amber-200 pt-4 text-sm dark:border-amber-800 sm:text-base font-semibold">
           Et comme dit mon papa&nbsp;: &laquo;&nbsp;
           <i>Ce sont les bons clients qui font les bonnes maisons</i>
           &nbsp;!&nbsp;&raquo;
-        </h3>
+        </p>
       </div>
     </div>
   )
