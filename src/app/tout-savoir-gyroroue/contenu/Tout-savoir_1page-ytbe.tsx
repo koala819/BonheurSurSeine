@@ -4,7 +4,7 @@ export function ToutSavoirPageYtbe() {
   return (
     <div>
       <section className="mx-auto mt-8 max-w-5xl">
-        <div className="group relative isolate flex flex-col gap-6 overflow-hidden rounded-2xl bg-gradient-to-r from-cyan-700 via-blue-700 to-indigo-800 p-6 text-white shadow-xl shadow-blue-950/20 transition duration-200 hover:-translate-y-[1px] hover:shadow-2xl sm:flex-row sm:items-center sm:justify-between sm:p-8">
+        <div className="group relative isolate flex flex-col gap-6 overflow-hidden rounded-2xl bg-gradient-to-r from-cyan-700 via-blue-700 to-indigo-800 p-4 text-white shadow-xl shadow-blue-950/20 transition duration-200 hover:-translate-y-[1px] hover:shadow-2xl sm:flex-row sm:items-center sm:justify-between sm:p-8">
           <span
             aria-hidden="true"
             className="absolute -right-16 -top-24 -z-10 h-72 w-72 rounded-full bg-cyan-300/20 blur-3xl transition group-hover:bg-cyan-200/30"
