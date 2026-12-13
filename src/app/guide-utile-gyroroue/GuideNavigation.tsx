@@ -117,14 +117,11 @@ export default function GuideNavigation({
           encodeURIComponent(element.id) === navigation.hash,
       )
       if (!target) return
-      const scrollTarget = target.hasAttribute('data-guide-theme')
-        ? document.getElementById('guide-entete') ?? target
-        : target
-      scrollTarget.scrollIntoView({ block: 'start', behavior: 'instant' })
+      target.scrollIntoView({ block: 'start', behavior: 'instant' })
       if (navigation.focus) {
-        if (!scrollTarget.hasAttribute('tabindex'))
-          scrollTarget.setAttribute('tabindex', '-1')
-        scrollTarget.focus({ preventScroll: true })
+        if (!target.hasAttribute('tabindex'))
+          target.setAttribute('tabindex', '-1')
+        target.focus({ preventScroll: true })
       }
     })
     return () => cancelAnimationFrame(frame)
@@ -192,16 +189,11 @@ export default function GuideNavigation({
             À explorer en images
           </p>
         </div>
+        <p className="mb-4 text-slate-600 dark:text-slate-300">
+          Deux infographies pour mieux comprendre le fonctionnement et les
+          limites de ta roue.
+        </p>
         {infographies}
-        {navigation?.theme && (
-          <a
-            href={`#guide-titre-${navigation.theme}`}
-            className={`${linkStyle} mt-2 inline-flex min-h-11 items-center gap-1 text-sm`}
-          >
-            Aller à la rubrique sélectionnée
-            <ArrowRight size={17} aria-hidden="true" />
-          </a>
-        )}
       </section>
       {/**************************************/}
       <section aria-labelledby="guide-sommaire">

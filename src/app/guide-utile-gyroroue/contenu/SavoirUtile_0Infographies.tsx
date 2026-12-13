@@ -27,7 +27,7 @@ function Infographie({
         <Image
           src={image}
           alt={alt}
-          sizes="(min-width: 1280px) 576px, 50vw"
+          sizes="(min-width: 1280px) 576px, (min-width: 640px) 50vw, 100vw"
           className="h-auto w-full rounded-lg"
         />
         <span
@@ -37,7 +37,7 @@ function Infographie({
           <ZoomIn size={18} />
         </span>
       </Link>
-      <figcaption className="mx-[0.9rem] mt-1 text-center text-xs italic text-gray-600 dark:text-gray-400 md:text-sm">
+      <figcaption className="mx-[0.9rem] mt-1 text-center text-[0.625rem] italic text-gray-600 dark:text-gray-400 md:text-xs">
         {description}
       </figcaption>
     </figure>
@@ -47,7 +47,7 @@ function Infographie({
 export default function InfographiesSection() {
   return (
     <div className="scroll-mt-24" id="infocles">
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <Infographie
           description="Les 3 chaînes de perception, de commande et de puissance sont complémentaires et limitées par leur maillon le plus faible."
           image={EUC1_fonctionnement}
