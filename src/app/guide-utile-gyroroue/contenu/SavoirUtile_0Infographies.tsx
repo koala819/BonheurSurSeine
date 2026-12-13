@@ -1,3 +1,5 @@
+import { ZoomIn } from 'lucide-react'
+
 import Image, { type StaticImageData } from 'next/image'
 import Link from 'next/link'
 
@@ -5,52 +7,57 @@ import EUC1_fonctionnement from '@/public/4.guide/BSS_infographie1.png'
 import EUC2_coupure from '@/public/4.guide/BSS_infographie2.png'
 
 function Infographie({
-  titre,
+  description,
   image,
+  alt,
 }: {
-  titre: string
+  description: string
   image: StaticImageData
+  alt: string
 }) {
   return (
-    <article className="min-w-0">
+    <figure className="min-w-0">
       <Link
         href={image.src}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`Ouvrir l’infographie « ${titre} » en grand dans un nouvel onglet`}
-        className="flex h-full items-center gap-3 rounded-xl border border-amber-200 bg-white p-2 shadow-sm transition-shadow hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 dark:border-amber-800 dark:bg-slate-900 sm:flex-col sm:items-stretch"
+        aria-label={`Ouvrir l’infographie dans un nouvel onglet`}
+        className="group relative block cursor-zoom-in rounded-xl border border-amber-200 bg-white p-1 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-amber-500 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 dark:border-amber-800 dark:hover:border-amber-400 motion-reduce:transform-none motion-reduce:transition-none"
       >
         <Image
           src={image}
-          alt=""
-          sizes="(min-width: 640px) 50vw, 40vw"
-          className="h-auto w-2/5 shrink-0 rounded-lg border border-slate-200 bg-white dark:border-slate-600 sm:w-full"
+          alt={alt}
+          sizes="(min-width: 1280px) 576px, 50vw"
+          className="h-auto w-full rounded-lg"
         />
-        <span className="min-w-0 px-1 pb-1">
-          <strong className="block text-sm leading-snug sm:text-base">
-            {titre}
-          </strong>
-          <span className="mt-1 block text-xs font-semibold text-amber-800 dark:text-amber-300">
-            Ouvrir en grand ↗
-          </span>
+        <span
+          aria-hidden="true"
+          className="absolute right-2 top-2 rounded-full bg-white/90 p-1.5 text-amber-900 shadow-sm transition-transform duration-200 group-hover:scale-110 motion-reduce:transform-none motion-reduce:transition-none"
+        >
+          <ZoomIn size={18} />
         </span>
       </Link>
-    </article>
+      <figcaption className="mx-[0.9rem] mt-1 text-center text-xs italic text-gray-600 dark:text-gray-400 md:text-sm">
+        {description}
+      </figcaption>
+    </figure>
   )
 }
 
 export default function InfographiesSection() {
   return (
     <div className="scroll-mt-24" id="infocles">
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-2 gap-3">
         <Infographie
-          titre="Comment fonctionne une gyroroue ?"
+          description="Les 3 chaînes de perception, de commande et de puissance sont complémentaires et limitées par leur maillon le plus faible."
           image={EUC1_fonctionnement}
+          alt="Fonctionnement d’une gyroroue : composants électriques et mécaniques, chaîne batterie-carte mère-moteur et principe du maillon faible."
         />
 
         <Infographie
-          titre="Quand la roue atteint ses limites…"
+          description="Comprendre les causes des coupures, le cumul des facteurs de risque et l’importance de conserver une marge de sécurité."
           image={EUC2_coupure}
+          alt="Coupure en gyroroue : défaillance matérielle ou surconduite, combinaison des facteurs de risque et importance de la marge de sécurité."
         />
       </div>
     </div>

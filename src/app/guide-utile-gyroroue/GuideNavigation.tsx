@@ -191,17 +191,7 @@ export default function GuideNavigation({
           >
             À explorer en images
           </p>
-          <a
-            href="#guide-sommaire"
-            className={`${linkStyle} inline-flex min-h-11 items-center gap-1 text-sm`}
-          >
-            Voir les 5 thèmes <ArrowRight size={17} aria-hidden="true" />
-          </a>
         </div>
-        <p className="mb-3 text-sm text-slate-600 dark:text-slate-300">
-          Sélectionne une infographie pour l&apos;ouvrir en grand dans un nouvel
-          onglet.
-        </p>
         {infographies}
         {navigation?.theme && (
           <a
@@ -278,8 +268,6 @@ export default function GuideNavigation({
         </div>
       </section>
       {/**************************************/}
-      <div>{conclusion}</div>
-
       {themes.map((theme, index) => {
         const previous = themes[index - 1]
         const next = themes[index + 1]
@@ -444,6 +432,7 @@ export default function GuideNavigation({
           </article>
         )
       })}
+      <div className="mt-6">{conclusion}</div>
     </div>
   )
 }
