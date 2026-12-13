@@ -38,7 +38,7 @@ const Entretien = () => {
         ➡️ Les bons réflexes
       </h4>
       <div className="sm:ml-4 md:ml-6">
-        <ul className="compactlist2 mb-6">
+        <ul className="compactlist2 mb-4">
           <li className="text-left">
             <strong className="text-amber-900 dark:text-brown-300">
               Avant chaque trajet&nbsp;:

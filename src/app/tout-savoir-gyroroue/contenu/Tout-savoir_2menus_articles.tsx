@@ -9,6 +9,7 @@ const guides = [
     iconStyle:
       'bg-cyan-100 text-cyan-800 dark:bg-cyan-950/70 dark:text-cyan-300',
     accent: 'from-cyan-500 to-sky-600',
+    hoverGlow: 'group-hover:bg-cyan-100/80 dark:group-hover:bg-cyan-700/60',
     title: 'Apprendre',
     titleStyle: 'group-hover:text-cyan-700 dark:group-hover:text-cyan-300',
     sstitre: 'Maîtriser les bases',
@@ -34,6 +35,8 @@ const guides = [
     iconStyle:
       'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300',
     accent: 'from-emerald-500 to-teal-600',
+    hoverGlow:
+      'group-hover:bg-emerald-100/80 dark:group-hover:bg-emerald-700/60',
     title: "L'essentiel pour bien démarrer",
     titleStyle:
       'group-hover:text-emerald-700 dark:group-hover:text-emerald-400',
@@ -65,6 +68,7 @@ const guides = [
     iconStyle:
       'bg-indigo-100 text-indigo-800 dark:bg-indigo-950/70 dark:text-indigo-300',
     accent: 'from-indigo-500 to-blue-600',
+    hoverGlow: 'group-hover:bg-indigo-100/80 dark:group-hover:bg-indigo-700/60',
     title: 'Bien choisir',
     titleStyle: 'group-hover:text-indigo-700 dark:group-hover:text-indigo-400',
     sstitre: 'Guide d’achat',
@@ -92,8 +96,9 @@ const guides = [
     iconStyle:
       'bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300',
     accent: 'from-amber-500 to-orange-600',
+    hoverGlow: 'group-hover:bg-orange-100/80 dark:group-hover:bg-orange-700/60',
     title: 'Aller plus loin',
-    titleStyle: 'group-hover:text-amber-800 dark:group-hover:text-amber-600',
+    titleStyle: 'group-hover:text-amber-800 dark:group-hover:text-amber-300',
     sstitre: 'Guide pratique',
     description:
       'Explore les guides techniques : fonctionnement, batterie, pneu, suspensions bien d’autres sujets…',
@@ -106,19 +111,28 @@ const guides = [
         href: '/guide-utile-gyroroue#guide-infographies',
       },
       { label: 'Batterie', href: '/guide-utile-gyroroue#guide-batterie-titre' },
-      { label: 'Autonomie', href: '/guide-utile-gyroroue#guide-batterie-tension-min' },
+      {
+        label: 'Autonomie',
+        href: '/guide-utile-gyroroue#guide-batterie-tension-min',
+      },
       { label: 'Pneu', href: '/guide-utile-gyroroue#guide-pneu-titre' },
       {
         label: 'Pression du pneu',
         href: '/guide-utile-gyroroue#guide-pneu-pression',
       },
-      { label: 'Suspension', href: '/guide-utile-gyroroue#guide-suspension-titre' },
+      {
+        label: 'Suspension',
+        href: '/guide-utile-gyroroue#guide-suspension-titre',
+      },
       {
         label: 'Réglages',
         href: '/guide-utile-gyroroue#guide-suspension-reglages',
       },
       { label: 'Applis GPS', href: '/guide-utile-gyroroue#guide-chemin-titre' },
-      { label: 'Savoir en vrac', href: '/guide-utile-gyroroue#guide-vrac-titre' },
+      {
+        label: 'Savoir en vrac',
+        href: '/guide-utile-gyroroue#guide-vrac-titre',
+      },
       {
         label: 'Euc.one',
         href: '/guide-utile-gyroroue#guide-vrac-eucone',
@@ -146,7 +160,9 @@ export function ToutSavoirMenusArticles() {
               aria-hidden="true"
               className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${guide.accent}`}
             />
-            <div className="pointer-events-none absolute -right-12 -top-14 -z-10 h-40 w-40 rounded-full bg-slate-100/80 blur-2xl transition-colors group-hover:bg-cyan-100/80 dark:bg-slate-800/60 dark:group-hover:bg-cyan-950/50" />
+            <div
+              className={`pointer-events-none absolute -right-12 -top-14 -z-10 h-40 w-40 rounded-full bg-slate-100/80 blur-2xl transition-colors dark:bg-slate-800/60 ${guide.hoverGlow}`}
+            />
 
             <div className="flex flex-1 flex-col">
               <Link href={guide.href} className="block focus:outline-none">
