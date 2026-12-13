@@ -38,7 +38,6 @@ const Practical_Vrac = () => {
 
   return (
     <section className="min-w-0 space-y-4 px-2 py-5 sm:px-6 sm:py-6">
-      <h3>🛣️ Préparer ses trajets</h3>
       {/*--------------------------------------------------------*/}
       {/*                        BLOC 1                          */}
       {/*--------------------------------------------------------*/}
@@ -59,10 +58,11 @@ const Practical_Vrac = () => {
             >
               Google&nbsp;Maps
             </Link>
-            &nbsp;! Mais ce n&apos;est pas le plus adapté pour planifier ses
+            &nbsp;! Pratique, mais pas le plus adapté pour planifier ses
             randos&nbsp;!
             <br />
-            Il existe d&apos;autres sites spécialisés très pratiques.
+            Il existe d&apos;autres sites spécialisés (pour les vélo ou les
+            EDPM) très pratiques pour préparer ses trajets.
           </p>
         </aside>
         <aside className="sm:w-1/2 md:w-2/5 text-right text-xs mt-1 mb-0">

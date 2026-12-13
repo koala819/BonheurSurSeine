@@ -143,7 +143,7 @@ const sections = [
     items: [
       {
         label: "👁️ Comprendre la roue en 1 coup d'oeil",
-        href: '/guide-utile-gyroroue#infocles',
+        href: '/guide-utile-gyroroue#guide-infographies',
       },
       {
         label: '⚡ Batterie - fonctionnement, autonomie',

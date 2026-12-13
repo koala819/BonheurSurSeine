@@ -46,7 +46,7 @@ function Infographie({
 
 export default function InfographiesSection() {
   return (
-    <div className="scroll-mt-24" id="infocles">
+    <div className="">
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <Infographie
           description="Les 3 chaînes de perception, de commande et de puissance sont complémentaires et limitées par leur maillon le plus faible."

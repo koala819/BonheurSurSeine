@@ -8,7 +8,6 @@ import Jantes from '@/public/4.guide/Pneus2_les jantes_toutes.jpg'
 const Pneu = () => {
   return (
     <section className="min-w-0 space-y-4 px-2 py-5 sm:px-6 sm:py-6">
-      <h3>🛞 Choisir et entretenir son pneu</h3>
       {/*------------------INTRO----------------------------------------*/}
       <div className="blueBlock_pneu mb-4">
         <b className="mb-0 mt-0">

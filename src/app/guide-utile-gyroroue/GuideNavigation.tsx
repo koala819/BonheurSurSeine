@@ -195,10 +195,10 @@ export default function GuideNavigation({
         {infographies}
       </section>
       {/**************************************/}
-      <section aria-labelledby="guide-sommaire">
+      <section aria-labelledby="guide-sommaire-tuiles">
         <div className="max-w-6xl mx-auto">
           <p
-            id="guide-sommaire"
+            id="guide-sommaire-tuiles"
             className="mb-[0.3rem]  text-xs font-extrabold uppercase tracking-[0.08em] text-amber-900 dark:text-amber-300 mt-8 mx-auto scroll-mt-24"
           >
             À explorer à ton rythme
@@ -276,12 +276,14 @@ export default function GuideNavigation({
             <header
               className={`rounded-t-2xl bg-gradient-to-br px-4 pb-4 pt-2 sm:px-8 ${palette.banner}`}
             >
-              <span
-                className={`-mx-4 -mt-2 mb-2 block h-1 rounded-t-2xl bg-gradient-to-r sm:-mx-8 ${palette.accent}`}
-              />
+              <span className="-mx-4 -mt-2 mb-2 block h-1 overflow-hidden sm:-mx-8">
+                <span
+                  className={`block h-4 rounded-t-2xl bg-gradient-to-r ${palette.accent}`}
+                />
+              </span>
               <div className="relative flex flex-wrap items-center justify-between gap-2">
                 <a
-                  href="#guide-sommaire"
+                  href="#guide-sommaire-tuiles"
                   className={`${linkStyle} inline-flex min-h-11 items-center gap-[0.35rem] text-[0.85rem] font-bold`}
                 >
                   <ArrowLeft size={17} aria-hidden="true" /> Tous les thèmes
@@ -347,7 +349,7 @@ export default function GuideNavigation({
               className="flex flex-wrap justify-between gap-3 border-t border-slate-200 px-4 py-4 dark:border-slate-700 sm:px-8"
             >
               <a
-                href={previous ? `#${previous.id}` : '#guide-sommaire'}
+                href={previous ? `#${previous.id}` : '#guide-sommaire-tuiles'}
                 className={`${linkStyle} inline-flex min-h-11 items-center gap-2`}
               >
                 <ArrowLeft size={17} aria-hidden="true" />
@@ -359,7 +361,7 @@ export default function GuideNavigation({
                 </span>
               </a>
               <a
-                href={next ? `#${next.id}` : '#guide-sommaire'}
+                href={next ? `#${next.id}` : '#guide-sommaire-tuiles'}
                 className={`${linkStyle} ml-auto inline-flex min-h-11 items-center gap-2 text-right`}
               >
                 <span>
@@ -375,7 +377,7 @@ export default function GuideNavigation({
               <nav aria-label={`Navigation rapide : ${theme.title}`}>
                 {shortcuts.return && (
                   <a
-                    href="#guide-sommaire"
+                    href="#guide-sommaire-tuiles"
                     className={`${linkStyle} fixed left-2 top-[4.5rem] z-40 inline-flex min-h-11 items-center gap-1 rounded-lg border border-amber-200 bg-white px-3 shadow-md dark:border-amber-800 dark:bg-slate-900 md:top-[5.5rem]`}
                   >
                     <ArrowLeft size={17} aria-hidden="true" /> Tous les thèmes

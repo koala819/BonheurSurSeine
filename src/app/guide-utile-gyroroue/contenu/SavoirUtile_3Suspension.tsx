@@ -10,7 +10,6 @@ import Les3suspensions from '@/public/4.guide/Suspension2-les_amortisseurs.jpg'
 const Suspension = () => {
   return (
     <section className="min-w-0 space-y-4 px-2 py-5 sm:px-6 sm:py-6">
-      <h3>🦿 Comprendre sa suspension</h3>
       {/*-------------------------------------------------------------*/}
       {/*--------------------- INTRO ---------------------------------*/}
       <p>

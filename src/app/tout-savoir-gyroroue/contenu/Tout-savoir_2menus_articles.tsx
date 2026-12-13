@@ -103,7 +103,7 @@ const guides = [
     sections: [
       {
         label: 'Fonctionnement',
-        href: '/guide-utile-gyroroue#infocles',
+        href: '/guide-utile-gyroroue#guide-infographies',
       },
       { label: 'Batterie', href: '/guide-utile-gyroroue#guide-batterie-titre' },
       { label: 'Autonomie', href: '/guide-utile-gyroroue#guide-batterie-tension-min' },
