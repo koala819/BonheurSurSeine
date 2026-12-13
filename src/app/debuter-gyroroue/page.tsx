@@ -91,6 +91,7 @@ export default function Page() {
           <div id="debuter-p6-sommaire" className="scroll-mt-24">
             <TitrePageHeader
               eyebrow="Les premiers pas"
+              eyebrowColor="emerald"
               title="L’essentiel pour bien démarrer"
             />
             <p className="mx-auto max-w-5xl"></p>

@@ -1,12 +1,29 @@
 type TitrePageHeaderProps = {
   eyebrow: string
   title: string
+  eyebrowColor?: 'cyan' | 'emerald' | 'indigo' | 'amber' | 'fuchsia' | 'sky'
 }
 
-export function TitrePageHeader({ eyebrow, title }: TitrePageHeaderProps) {
+const eyebrowColors = {
+  neutral: 'text-slate-700 dark:text-slate-300',
+  cyan: 'text-cyan-800 dark:text-cyan-300',
+  emerald: 'text-emerald-800 dark:text-emerald-300',
+  indigo: 'text-indigo-700 dark:text-indigo-300',
+  amber: 'text-amber-800 dark:text-amber-300',
+  fuchsia: 'text-fuchsia-700 dark:text-fuchsia-300',
+  sky: 'text-sky-700 dark:text-sky-300',
+}
+
+export function TitrePageHeader({
+  eyebrow,
+  title,
+  eyebrowColor,
+}: TitrePageHeaderProps) {
   return (
     <header className="mx-auto max-w-5xl text-left">
-      <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-cyan-700 dark:text-cyan-300">
+      <p
+        className={`mb-2 text-sm font-semibold uppercase tracking-widest ${eyebrowColors[eyebrowColor ?? 'neutral']}`}
+      >
         {eyebrow}
       </p>
       <h1>{title}</h1>

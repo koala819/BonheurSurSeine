@@ -46,7 +46,11 @@ export default async function Page() {
 
     return (
       <div className="py-10 px-2 sm:px-4 md:px-6 lg:px-8">
-        <TitrePageHeader eyebrow="Tests & Reviews" title="BonheurScore" />
+        <TitrePageHeader
+          eyebrow="Tests & Reviews"
+          eyebrowColor="fuchsia"
+          title="BonheurScore"
+        />
         <p className="mx-auto max-w-5xl text-left leading-relaxed text-slate-700 dark:text-slate-300">
           Découvre les meilleures gyroroues du marché grâce à mes essais en{' '}
           <Link

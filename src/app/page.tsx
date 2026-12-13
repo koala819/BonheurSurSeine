@@ -1,3 +1,14 @@
+import {
+  BookOpenText,
+  Compass,
+  GraduationCap,
+  Rocket,
+  Search,
+  ShieldCheck,
+  Tags,
+  Trophy,
+} from 'lucide-react'
+
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -23,9 +34,9 @@ export default async function Page() {
       {/*            TEXTE ACCUEIL +  PHOTO            */}
       {/*----------------------------------------------*/}
 
-      <section className="mx-auto px-4 md:px-6 lg:px-8 mt-8 mb-2 sm:mb-4 md:mb-8 lg:mb-10">
-        <div className="flex flex-wrap justify-between">
-          <aside className="flex w-full md:w-5/12 lg:w-1/3 flex-col justify-center">
+      <section className="mx-auto mb-4 mt-8 px-4 md:mb-8 md:px-6 lg:px-8">
+        <div className="grid items-center gap-6 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-8">
+          <div className="min-w-0">
             <h1 className="text-3xl font-bold">Salut à toi !</h1>
             <div className="space-y-2">
               <p>
@@ -54,14 +65,14 @@ export default async function Page() {
               </p>
             </div>
             {/* Bouton S'abonner YouTube */}
-            <div className="flex justify-center py-2">
+            <div className="flex justify-center pt-3 md:justify-start">
               <YouTubeSubscribeButton channelUrl="https://www.youtube.com/@BonheurSurSeine?sub_confirmation=1" />
             </div>
-          </aside>
+          </div>
 
-          <aside className="mt-2 flex w-full relative md:w-7/12 lg:w-2/3 h-[200px] sm:h-[300px] md:h-[500px] lg:h-[400px]">
+          <div className="relative h-[200px] min-w-0 sm:h-[300px] md:h-[360px] lg:h-[400px]">
             {/* Image de Derrière */}
-            <div className="absolute inset-0 lg:m-10 overflow-hidden rounded-lg shadow-lg w-full h-full lg:min-w-full">
+            <div className="absolute inset-0 overflow-hidden rounded-2xl shadow-lg">
               <Image
                 src={accueil1}
                 alt=""
@@ -73,7 +84,7 @@ export default async function Page() {
             </div>
 
             {/* Image de Devant */}
-            <div className="z-10 relative w-1/4 md:w-1/3 lg:w-1/6 aspect-square lg:ml-12 mt-auto mb-2">
+            <div className="absolute bottom-3 left-3 z-10 aspect-square w-1/4 max-w-32">
               <Image
                 src={accueil2}
                 alt=""
@@ -82,7 +93,7 @@ export default async function Page() {
                 sizes="(max-width: 768px) 30vw, 20vw"
               />
             </div>
-          </aside>
+          </div>
         </div>
       </section>
 
@@ -96,56 +107,114 @@ export default async function Page() {
           <strong>curieux, aux débutants et aux passionnés</strong>.
         </p>
         <p className="mt-2 text-left font-bold">Que souhaites-tu faire ?</p>
-        <div className="mt-3 mb-3 grid mx-3 grid-cols-2 sm:grid-cols-3 gap-3 text-center">
+        <nav
+          aria-label="Accès rapides"
+          className="mb-3 mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3"
+        >
           <Link
             href="/apprendre-gyroroue"
-            className="px-1 py-2 rounded-lg font-semibold bg-white hover:bg-cyan-200 dark:bg-cyan-800 shadow dark:hover:bg-cyan-700 transition-all duration-100 hover:scale-105 flex items-center justify-center"
+            className="relative flex min-h-24 flex-col items-center justify-center gap-1.5 overflow-hidden rounded-xl border border-slate-200 bg-white p-2 text-center font-semibold leading-tight text-slate-900 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-cyan-500 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-cyan-400 dark:focus-visible:outline-cyan-300 motion-reduce:transform-none motion-reduce:transition-none"
           >
-            Apprendre
+            <span
+              aria-hidden="true"
+              className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-cyan-500 to-sky-600"
+            />
+            <span
+              aria-hidden="true"
+              className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-cyan-100 text-cyan-800 dark:bg-cyan-950 dark:text-cyan-300"
+            >
+              <GraduationCap size={21} />
+            </span>
+            <span className="w-full text-center leading-tight">Apprendre</span>
           </Link>
           <Link
             href="/choisir-gyroroue"
-            className="px-1 py-2 rounded-lg font-semibold bg-white hover:bg-cyan-200 dark:bg-cyan-800 shadow dark:hover:bg-cyan-700 transition-all duration-100 hover:scale-105 flex items-center justify-center"
+            className="relative flex min-h-24 flex-col items-center justify-center gap-1.5 overflow-hidden rounded-xl border border-slate-200 bg-white p-2 text-center font-semibold leading-tight text-slate-900 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-indigo-500 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-indigo-400 dark:focus-visible:outline-cyan-300 motion-reduce:transform-none motion-reduce:transition-none"
           >
-            Choisir
+            <span
+              aria-hidden="true"
+              className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-indigo-500 to-blue-600"
+            />
+            <span
+              aria-hidden="true"
+              className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300"
+            >
+              <Compass size={21} />
+            </span>
+            <span className="w-full text-center leading-tight">Choisir</span>
           </Link>
           <Link
             href="/BonheurScore"
-            className="px-1 py-2 rounded-lg font-semibold bg-white hover:bg-cyan-200 dark:bg-cyan-800 shadow dark:hover:bg-cyan-700 transition-all duration-100 hover:scale-105 flex items-center justify-center"
+            className="relative flex min-h-24 flex-col items-center justify-center gap-1.5 overflow-hidden rounded-xl border border-slate-200 bg-white p-2 text-center font-semibold leading-tight text-slate-900 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-fuchsia-500 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-fuchsia-400 dark:focus-visible:outline-cyan-300 motion-reduce:transform-none motion-reduce:transition-none"
           >
-            Voir
-            <br />
-            mes reviews
+            <span
+              aria-hidden="true"
+              className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-fuchsia-500 to-pink-600"
+            />
+            <span
+              aria-hidden="true"
+              className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-fuchsia-100 text-fuchsia-800 dark:bg-fuchsia-950 dark:text-fuchsia-300"
+            >
+              <Trophy size={21} />
+            </span>
+            <span className="w-full text-center leading-tight">Voir mes reviews</span>
           </Link>
           <Link
             href="/codes-promo"
-            className="px-1 py-2 rounded-lg font-semibold bg-white hover:bg-cyan-200 dark:bg-cyan-800 shadow dark:hover:bg-cyan-700 transition-all duration-100 hover:scale-105 flex items-center justify-center"
+            className="relative flex min-h-24 flex-col items-center justify-center gap-1.5 overflow-hidden rounded-xl border border-slate-200 bg-white p-2 text-center font-semibold leading-tight text-slate-900 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-sky-500 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-sky-400 dark:focus-visible:outline-cyan-300 motion-reduce:transform-none motion-reduce:transition-none"
           >
-            Profiter
-            <br />
-            (codes promo)
+            <span
+              aria-hidden="true"
+              className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-sky-500 to-blue-600"
+            />
+            <span
+              aria-hidden="true"
+              className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300"
+            >
+              <Tags size={21} />
+            </span>
+            <span className="w-full text-center leading-tight tracking-tight">
+              Profiter (codes promo)
+            </span>
           </Link>
-
           <Link
             href="/debuter-gyroroue"
-            className="px-1 py-2 rounded-lg font-semibold bg-white hover:bg-cyan-200 dark:bg-cyan-800 shadow dark:hover:bg-cyan-700 transition-all duration-100 hover:scale-105 flex items-center justify-center"
+            className="relative flex min-h-24 flex-col items-center justify-center gap-1.5 overflow-hidden rounded-xl border border-slate-200 bg-white p-2 text-center font-semibold leading-tight text-slate-900 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-emerald-500 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-emerald-400 dark:focus-visible:outline-cyan-300 motion-reduce:transform-none motion-reduce:transition-none"
           >
-            Découvrir <br />
-            l&apos;essentiel
+            <span
+              aria-hidden="true"
+              className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-emerald-500 to-teal-600"
+            />
+            <span
+              aria-hidden="true"
+              className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300"
+            >
+              <ShieldCheck size={21} />
+            </span>
+            <span className="w-full text-center leading-tight">
+              Découvrir l&apos;essentiel
+            </span>
           </Link>
           <Link
             href="/guide-utile-gyroroue"
-            className="px-1 py-2 rounded-lg font-semibold bg-white hover:bg-cyan-200 dark:bg-cyan-800 shadow dark:hover:bg-cyan-700 transition-all duration-100 hover:scale-105 flex items-center justify-center"
+            className="relative flex min-h-24 flex-col items-center justify-center gap-1.5 overflow-hidden rounded-xl border border-slate-200 bg-white p-2 text-center font-semibold leading-tight text-slate-900 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-amber-500 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-amber-400 dark:focus-visible:outline-cyan-300 motion-reduce:transform-none motion-reduce:transition-none"
           >
-            Aller
-            <br />
-            plus loin
+            <span
+              aria-hidden="true"
+              className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-amber-500 to-orange-600"
+            />
+            <span
+              aria-hidden="true"
+              className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300"
+            >
+              <Rocket size={21} />
+            </span>
+            <span className="w-full text-center leading-tight">Aller plus loin</span>
           </Link>
-        </div>
+        </nav>
         <Link
           href="/boite-a-idees"
-          className="mx-3 flex items-center justify-center rounded-lg bg-white hover:bg-cyan-200 px-4 py-3 text-center font-semibold transition-colors
-            dark:bg-cyan-800 shadow dark:hover:bg-cyan-700"
+          className="flex min-h-16 items-center justify-center rounded-xl border border-slate-200 bg-white px-4 py-3 text-center font-semibold text-slate-900 shadow-sm transition-colors hover:border-cyan-500 hover:bg-cyan-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-cyan-400 dark:hover:bg-cyan-950 dark:focus-visible:outline-cyan-300"
         >
           💡 Proposer des idées et voter
         </Link>
@@ -154,33 +223,45 @@ export default async function Page() {
       {/*----------------------------------------------*/}
       {/*            DICO + PLAN DU SITE               */}
       {/*----------------------------------------------*/}
-      <section className="mx-auto max-w-2xl px-4 lg:max-w-7xl lg:px-8 text-gray-900 dark:text-white">
-        {/*<FinishSection text={accueil.data.fin} />*/}
-        <p className="mt-3">
-          ➡️ <strong>Un terme trop technique&nbsp;?</strong> <br />
-          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Découvre{' '}
-          <Link
-            href="/le-petit-dico-bonheur"
-            className="link-style font-bold hover:text-cyan-700 dark:hover:text-cyan-200"
-          >
-            Le P&apos;tit Dico du Bonheur
-          </Link>
-          .
-        </p>
-        <p className="mt-3">
-          🔍{' '}
-          <strong>À la recherche d&apos;un thème en particulier&nbsp;?</strong>
-          <br />
-          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Consulte{' '}
-          <Link
-            href="/plan-du-site"
-            target="_blank"
-            className="link-style font-bold hover:text-cyan-700 dark:hover:text-cyan-200"
-          >
-            Le Plan du Site
-          </Link>
-          .
-        </p>
+      <section
+        aria-label="Pour trouver une information"
+        className="mx-auto grid gap-3 px-4 sm:grid-cols-2 lg:px-8"
+      >
+        <div className="flex items-start gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-700 dark:bg-slate-900">
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-cyan-100 text-cyan-800 dark:bg-cyan-950 dark:text-cyan-300">
+            <BookOpenText aria-hidden="true" size={20} />
+          </span>
+          <p className="m-0 text-sm leading-relaxed text-slate-700 dark:text-slate-200">
+            <strong>Un terme trop technique&nbsp;?</strong>
+            <br />
+            Découvre{' '}
+            <Link
+              href="/le-petit-dico-bonheur"
+              className="link-style font-bold hover:text-cyan-700 dark:hover:text-cyan-200"
+            >
+              Le P&apos;tit Dico du Bonheur
+            </Link>
+            .
+          </p>
+        </div>
+        <div className="flex items-start gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-700 dark:bg-slate-900">
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-cyan-100 text-cyan-800 dark:bg-cyan-950 dark:text-cyan-300">
+            <Search aria-hidden="true" size={20} />
+          </span>
+          <p className="m-0 text-sm leading-relaxed text-slate-700 dark:text-slate-200">
+            <strong>À la recherche d&apos;un thème en particulier&nbsp;?</strong>
+            <br />
+            Consulte{' '}
+            <Link
+              href="/plan-du-site"
+              target="_blank"
+              className="link-style font-bold hover:text-cyan-700 dark:hover:text-cyan-200"
+            >
+              Le Plan du Site
+            </Link>
+            .
+          </p>
+        </div>
       </section>
 
       <Quote_Accueil_block_CTA />
@@ -188,8 +269,8 @@ export default async function Page() {
       {/*----------------------------------------------*/}
       {/*            English content                   */}
       {/*----------------------------------------------*/}
-      <section lang="English">
-        <div className="bg-white dark:bg-cyan-900/40 border border-gray-100 dark:border-cyan-800 p-4 rounded-2xl shadow-lg text-center max-w-lg mx-auto md:max-w-2xl lg:max-w-4xl">
+      <section lang="en">
+        <div className="mx-auto max-w-4xl rounded-2xl border border-slate-200 bg-white p-5 text-center shadow-sm dark:border-slate-700 dark:bg-slate-900 sm:p-6">
           {/* Title */}
           <h2 className="text-center text-medium md:text-lg lg:text-xl font-bold leading-relaxed">
             <strong>Electric Unicycle Reviews</strong> - EUC Tests and
@@ -223,13 +304,13 @@ export default async function Page() {
       {/*               bloc de fin de page            */}
       {/*----------------------------------------------*/}
       <div
-        className="bg-white dark:bg-cyan-900/40 border border-gray-100 dark:border-cyan-800 p-4 rounded-2xl shadow-lg text-center max-w-lg mx-auto md:max-w-2xl lg:max-w-4xl"
+        className="mx-auto max-w-4xl scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 text-center shadow-sm dark:border-slate-700 dark:bg-slate-900 sm:p-6"
         id="projet"
       >
-        <h4 className="text-center font-medium mb-0">
+        <h2 className="mb-0 text-center text-lg font-semibold">
           Ce site est entièrement gratuit.
-        </h4>
-        <p className="mt-2 text-xs sm:text-small">
+        </h2>
+        <p className="mt-2 text-sm leading-relaxed">
           Ce site web est dédié à la{' '}
           <strong className="text-cyan-700 dark:text-cyan-200">gyroroue</strong>
           , aussi appelée{' '}
@@ -243,7 +324,7 @@ export default async function Page() {
           . En anglais, elle est souvent désignée par l&apos;acronyme EUC, qui
           signifie <i>Electric Unicycle</i>.
         </p>
-        <p className="mt-2 text-xs sm:text-small">
+        <p className="mt-2 text-sm leading-relaxed">
           Il ne contient{' '}
           <strong className="text-cyan-700 dark:text-cyan-200">
             aucune publicité

@@ -21,7 +21,7 @@ export default function Page() {
       <header className="mx-auto max-w-5xl text-left">
         <div className="w-full items-center gap-2 md:gap-10 grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(220px,0.65fr)] ">
           <div>
-            <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-cyan-700 dark:text-cyan-300">
+            <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-cyan-800 dark:text-cyan-300">
               Participe à la vie de la chaîne
             </p>
             <h1>Boîte à idées</h1>

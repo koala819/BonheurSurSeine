@@ -75,7 +75,11 @@ export default function Page() {
   return (
     <div className="px-2 py-10 sm:px-4 md:px-6 lg:px-8">
       <div className="scroll-mt-24" tabIndex={-1}>
-        <TitrePageHeader eyebrow="Guide pratique" title="Aller plus loin" />
+        <TitrePageHeader
+          eyebrow="Guide pratique"
+          eyebrowColor="amber"
+          title="Aller plus loin"
+        />
       </div>
       <GuideNavigation
         themes={themes}

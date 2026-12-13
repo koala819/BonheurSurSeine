@@ -1,7 +1,7 @@
 'use client'
 
 import { RichText } from 'prismic-reactjs'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 import Image from 'next/image'
 
@@ -9,9 +9,60 @@ import { createClient } from '@/prismicio'
 
 //import { KeyTextField } from '@prismicio/types'
 
+function normalizeSearch(text: string) {
+  return text
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLocaleLowerCase('fr')
+    .replace(/\s+/g, ' ')
+}
+
+function highlightText(text: string, search: string) {
+  if (!search) return text
+
+  let normalized = ''
+  let offset = 0
+  const starts: number[] = []
+  const ends: number[] = []
+
+  for (const character of text) {
+    const end = offset + character.length
+    const part = normalizeSearch(character)
+    if (!part || (part === ' ' && normalized.endsWith(' '))) {
+      if (ends.length) ends[ends.length - 1] = end
+    } else {
+      normalized += part
+      for (let index = 0; index < part.length; index++) {
+        starts.push(offset)
+        ends.push(end)
+      }
+    }
+    offset = end
+  }
+
+  const parts: React.ReactNode[] = []
+  let position = 0
+  let match = normalized.indexOf(search)
+  while (match !== -1) {
+    const start = starts[match]
+    const end = ends[match + search.length - 1]
+    parts.push(text.slice(position, start))
+    parts.push(
+      <mark key={start} className="bg-yellow-200 text-black">
+        {text.slice(start, end)}
+      </mark>,
+    )
+    position = end
+    match = normalized.indexOf(search, match + search.length)
+  }
+  parts.push(text.slice(position))
+  return parts
+}
+
 const Practical_Dico = () => {
   const [activeLetter, setActiveLetter] = useState('A')
   const [searchTerm, setSearchTerm] = useState('')
+  const searchInput = useRef<HTMLInputElement>(null)
   const [glossary, setGlossary] = useState<
     Record<string, { mot: string; definition: string; definition_new: any }[]>
   >({})
@@ -52,6 +103,7 @@ const Practical_Dico = () => {
 
   // Liste de tous les mots
   const allWords = Object.values(glossary).flat()
+  const search = normalizeSearch(searchTerm).trim()
 
   const handleLetterClick = (letter: string) => {
     setActiveLetter(letter)
@@ -74,40 +126,24 @@ const Practical_Dico = () => {
         typeof entry.mot === 'string',
     )
     .filter((entry) => {
-      const mot = entry.mot.toLowerCase()
+      const mot = normalizeSearch(entry.mot)
       const definitionText = Array.isArray(entry.definition_new)
-        ? entry.definition_new
-            .map((block) =>
-              typeof block.text === 'string' ? block.text.toLowerCase() : '',
-            )
-            .join(' ')
+        ? normalizeSearch(
+            entry.definition_new
+              .map((block) => (typeof block.text === 'string' ? block.text : ''))
+              .join(' '),
+          )
         : ''
-      const search = searchTerm.toLowerCase()
       return mot.includes(search) || definitionText.includes(search)
     })
 
   // Sélection des mots à afficher
   const wordsToDisplay = (
-    searchTerm === '' ? glossary[activeLetter] || [] : filteredWords
+    search === '' ? glossary[activeLetter] || [] : filteredWords
   )
     .slice() // on copie pour ne pas modifier l'original.
     .sort((a, b) => a.mot.localeCompare(b.mot)) // on trie par ordre alphabétique.
 
-  // Mise en JAUNE des mots affichés lors d'une recherche
-  // highlightText pour le champs MOT
-  const highlightText = (text: string, term: string) => {
-    if (!term) return text
-    const parts = text.split(new RegExp(`(${term})`, 'gi'))
-    return parts.map((part, i) =>
-      part.toLowerCase() === term.toLowerCase() ? (
-        <mark key={i} className="bg-yellow-200 text-black">
-          {part}
-        </mark>
-      ) : (
-        part
-      ),
-    )
-  }
   // highlightRichText pour le champs DEFINITION_NEW
   const highlightRichText = (richText: any[], term: string) => {
     if (!term) return <RichText render={richText} />
@@ -119,18 +155,9 @@ const Practical_Dico = () => {
             block.type === 'heading1' ||
             block.type.startsWith('heading')
           ) {
-            const parts = block.text.split(new RegExp(`(${term})`, 'gi'))
             return (
               <p key={i} className="mb-2">
-                {parts.map((part: string, j: number) =>
-                  part.toLowerCase() === term.toLowerCase() ? (
-                    <mark key={j} className="bg-yellow-200 text-black">
-                      {part}
-                    </mark>
-                  ) : (
-                    part
-                  ),
-                )}
+                {highlightText(block.text, term)}
               </p>
             )
           }
@@ -157,8 +184,10 @@ const Practical_Dico = () => {
   return (
     <section className="mx-auto my-8 w-full max-w-5xl space-y-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between max-w-4xl mx-auto">
-        <label className="relative block w-full sm:max-w-xl">
-          <span className="sr-only">Rechercher un mot ou une définition</span>
+        <div className="relative w-full sm:max-w-xl">
+          <label htmlFor="dico-recherche" className="sr-only">
+            Rechercher un mot ou une définition
+          </label>
           <svg
             aria-hidden="true"
             className="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400"
@@ -171,13 +200,28 @@ const Practical_Dico = () => {
             <path d="m16 16 4.5 4.5" strokeLinecap="round" />
           </svg>
           <input
+            id="dico-recherche"
+            ref={searchInput}
             type="search"
             value={searchTerm}
             onChange={handleSearchChange}
             placeholder="Rechercher un mot ou une définition…"
-            className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-11 pr-4 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-cyan-600 focus:ring-4 focus:ring-cyan-600/10 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:focus:border-cyan-400"
+            className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-11 pr-24 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-cyan-600 focus:ring-4 focus:ring-cyan-600/10 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:focus:border-cyan-400 [&::-webkit-search-cancel-button]:hidden"
           />
-        </label>
+          {searchTerm && (
+            <button
+              type="button"
+              onClick={() => {
+                setSearchTerm('')
+                searchInput.current?.focus()
+              }}
+              className="absolute right-1 top-1/2 min-h-11 -translate-y-1/2 rounded-lg px-3 text-sm font-semibold text-cyan-700 hover:text-cyan-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-600 dark:text-cyan-300 dark:hover:text-cyan-100"
+            >
+              Effacer
+              <span className="sr-only"> la recherche</span>
+            </button>
+          )}
+        </div>
         <p className="m-0 text-sm text-slate-500 dark:text-slate-400 text-center">
           <strong className="font-semibold text-slate-800 dark:text-slate-200">
             {totalWords}
@@ -193,7 +237,7 @@ const Practical_Dico = () => {
       >
         <div className="flex flex-wrap justify-center gap-1.5">
           {alphabet.map((letter) => {
-            const isActive = !searchTerm && activeLetter === letter
+            const isActive = !search && activeLetter === letter
 
             return (
               <button
@@ -222,8 +266,8 @@ const Practical_Dico = () => {
         aria-live="polite"
         className="m-0 text-sm text-slate-500 dark:text-slate-400"
       >
-        {searchTerm
-          ? `${wordsToDisplay.length} résultat${wordsToDisplay.length > 1 ? 's' : ''} pour « ${searchTerm} »`
+        {search
+          ? `${wordsToDisplay.length} résultat${wordsToDisplay.length > 1 ? 's' : ''} pour « ${searchTerm.trim().replace(/\s+/g, ' ')} »`
           : `${wordsToDisplay.length} mot${wordsToDisplay.length > 1 ? 's' : ''} pour la lettre ${activeLetter}`}
       </p>
 
@@ -260,11 +304,11 @@ const Practical_Dico = () => {
                      hover:bg-cyan-50/50 dark:hover:bg-slate-800/60"
                   >
                     <td className="px-4 py-3 align-top font-semibold text-base text-slate-900 dark:text-slate-100">
-                      {highlightText(entry.mot, searchTerm)}
+                      {highlightText(entry.mot, search)}
                     </td>
                     <td className="px-4 py-3 align-top text-slate-700 dark:text-slate-200">
                       {entry.definition_new ? (
-                        highlightRichText(entry.definition_new, searchTerm)
+                        highlightRichText(entry.definition_new, search)
                       ) : (
                         <span>Pas de définition.</span>
                       )}
@@ -302,11 +346,11 @@ const Practical_Dico = () => {
               className="overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900"
             >
               <h2 className="m-0 border-b border-slate-100 px-3 py-2.5 text-sm font-bold text-slate-900 dark:border-slate-700  dark:text-slate-100 bg-cyan-200/50 text-left dark:bg-cyan-800">
-                {highlightText(entry.mot, searchTerm)}
+                {highlightText(entry.mot, search)}
               </h2>
               <div className="break-words px-3 py-3 text-sm leading-relaxed text-slate-700 dark:text-slate-200">
                 {entry.definition_new ? (
-                  highlightRichText(entry.definition_new, searchTerm)
+                  highlightRichText(entry.definition_new, search)
                 ) : (
                   <span>Pas de définition.</span>
                 )}

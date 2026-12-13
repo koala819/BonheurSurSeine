@@ -21,7 +21,11 @@ const Page = () => {
   return (
     <>
       <div className="py-10 px-2 sm:px-4 md:px-6 lg:px-8">
-        <TitrePageHeader eyebrow="Guide d’achat" title="Choisir sa gyroroue" />
+        <TitrePageHeader
+          eyebrow="Guide d’achat"
+          eyebrowColor="indigo"
+          title="Choisir sa gyroroue"
+        />
         <p className="mx-auto max-w-5xl text-left"></p>
         <Choice />
 

@@ -22,6 +22,7 @@ export default function Page() {
       {/***********************************************************************/}
       <TitrePageHeader
         eyebrow="savoir utile"
+        eyebrowColor="cyan"
         title="Le p'tit Dico du Bonheur"
       />
 
@@ -48,7 +49,7 @@ export default function Page() {
             <Image
               src={image_idées}
               alt="Image_dico"
-              className="rounded-lg cursor-pointer w-80 sm:w-80"
+              className="rounded-lg w-80 sm:w-80"
               priority
             />
           </aside>

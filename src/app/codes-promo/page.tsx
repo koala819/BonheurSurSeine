@@ -29,6 +29,7 @@ export default async function Page() {
     <div className="py-10 px-2 sm:px-4 md:px-6 lg:px-8">
       <TitrePageHeader
         eyebrow="Codes promo & offres partenaires"
+        eyebrowColor="sky"
         title="Profite d’offres exclusives !"
       />
 
