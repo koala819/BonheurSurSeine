@@ -11,12 +11,12 @@ import type { Metadata } from 'next'
 import { TitrePageHeader } from '@/src/components/molecules/TitrePages'
 
 import GuideNavigation from './GuideNavigation'
-import Infographies from './contenu/SavoirUtile_0Infographies'
-import Battery from './contenu/SavoirUtile_1Batterie'
-import Pneu from './contenu/SavoirUtile_2Pneu'
-import Suspension from './contenu/SavoirUtile_3Suspension'
-import Navi from './contenu/SavoirUtile_4Navi'
-import Vrac from './contenu/SavoirUtile_5Vrac'
+import Infographies from './contenu/GuideUtile_0Infographies'
+import Battery from './contenu/GuideUtile_1Batterie'
+import Pneu from './contenu/GuideUtile_2Pneu'
+import Suspension from './contenu/GuideUtile_3Suspension'
+import Navi from './contenu/GuideUtile_4Navi'
+import Vrac from './contenu/GuideUtile_5Vrac'
 
 export const metadata: Metadata = {
   title: 'Gyroroue – Comment fonctionne une monoroue électrique ?',

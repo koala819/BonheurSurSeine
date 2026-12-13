@@ -78,16 +78,8 @@ const Suspension = () => {
       </div>
 
       {/*-------------------------- Tableau -------------------------------*/}
-      <p className="mt-2 text-sm text-gray-600 dark:text-gray-300 sm:hidden">
-        Fais défiler le tableau horizontalement pour voir toutes les colonnes.
-      </p>
-      <div
-        className="overflow-x-auto mt-3 mb-3 md:mx-2"
-        role="region"
-        aria-label="Tableau des usages de la suspension"
-        tabIndex={0}
-      >
-        <table className="w-full min-w-[32rem] border-collapse rounded-lg overflow-hidden shadow-md dark:shadow-neutral-900">
+      <div className="overflow-x-auto mt-3 mb-3 lg:mx-2">
+        <table className="w-full border-collapse rounded-lg overflow-hidden shadow-md dark:shadow-neutral-900">
           <thead>
             <tr className="border-b border-gray-200 dark:border-gray-800 text-white text-base bg-taupe-500 dark:bg-taupe-900 ">
               <th className="py-2 px-2 text-left">Situation</th>
