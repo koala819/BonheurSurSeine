@@ -21,7 +21,6 @@ export default function Page() {
     <div className="py-10 px-2 sm:px-4 md:px-6 lg:px-8">
       <TitrePageHeader
         eyebrow="Guides & conseils"
-        eyebrowColor="cyan"
         title="Tout savoir sur la gyroroue"
       />
       <p className="mx-auto max-w-5xl text-left">
@@ -38,7 +37,7 @@ export default function Page() {
 
       <div className="my-6"></div>
 
-      <div className="rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 via-orange-50 to-amber-100 p-5 text-amber-950 shadow-sm dark:border-amber-800 dark:from-amber-950 dark:via-orange-950 dark:to-amber-900 dark:text-amber-100 sm:p-6">
+      <div className="rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-200 via-yellow-100 to-yellow-200/80 p-5 text-amber-950 shadow-sm dark:border-amber-800 dark:from-amber-950 dark:via-orange-950 dark:to-amber-900 dark:text-amber-100 sm:p-6">
         <h3 className="mb-1 mt-0 text-xl font-bold">
           ❤️ Enjoy, et n&apos;hésite pas{' '}
           <Link

@@ -113,15 +113,15 @@ export default async function Page() {
         >
           <Link
             href="/apprendre-gyroroue"
-            className="relative flex min-h-24 flex-col items-center justify-center gap-1.5 overflow-hidden rounded-xl border border-slate-200 bg-white p-2 text-center font-semibold leading-tight text-slate-900 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-cyan-500 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-cyan-400 dark:focus-visible:outline-cyan-300 motion-reduce:transform-none motion-reduce:transition-none"
+            className="relative flex min-h-24 flex-col items-center justify-center gap-1.5 overflow-hidden rounded-xl border border-slate-200 bg-white p-2 text-center font-semibold leading-tight text-slate-900 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-blue-500 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-blue-400 dark:focus-visible:outline-blue-300 motion-reduce:transform-none motion-reduce:transition-none"
           >
             <span
               aria-hidden="true"
-              className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-cyan-500 to-sky-600"
+              className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-500 to-blue-600"
             />
             <span
               aria-hidden="true"
-              className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-cyan-100 text-cyan-800 dark:bg-cyan-950 dark:text-cyan-300"
+              className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300"
             >
               <GraduationCap size={21} />
             </span>
@@ -129,11 +129,11 @@ export default async function Page() {
           </Link>
           <Link
             href="/choisir-gyroroue"
-            className="relative flex min-h-24 flex-col items-center justify-center gap-1.5 overflow-hidden rounded-xl border border-slate-200 bg-white p-2 text-center font-semibold leading-tight text-slate-900 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-indigo-500 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-indigo-400 dark:focus-visible:outline-cyan-300 motion-reduce:transform-none motion-reduce:transition-none"
+            className="relative flex min-h-24 flex-col items-center justify-center gap-1.5 overflow-hidden rounded-xl border border-slate-200 bg-white p-2 text-center font-semibold leading-tight text-slate-900 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-indigo-500 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-indigo-400 dark:focus-visible:outline-indigo-300 motion-reduce:transform-none motion-reduce:transition-none"
           >
             <span
               aria-hidden="true"
-              className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-indigo-500 to-blue-600"
+              className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-indigo-500 to-indigo-700"
             />
             <span
               aria-hidden="true"
@@ -145,31 +145,33 @@ export default async function Page() {
           </Link>
           <Link
             href="/BonheurScore"
-            className="relative flex min-h-24 flex-col items-center justify-center gap-1.5 overflow-hidden rounded-xl border border-slate-200 bg-white p-2 text-center font-semibold leading-tight text-slate-900 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-fuchsia-500 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-fuchsia-400 dark:focus-visible:outline-cyan-300 motion-reduce:transform-none motion-reduce:transition-none"
+            className="relative flex min-h-24 flex-col items-center justify-center gap-1.5 overflow-hidden rounded-xl border border-slate-200 bg-white p-2 text-center font-semibold leading-tight text-slate-900 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-cyan-500 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-cyan-400 dark:focus-visible:outline-cyan-300 motion-reduce:transform-none motion-reduce:transition-none"
           >
             <span
               aria-hidden="true"
-              className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-fuchsia-500 to-pink-600"
+              className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-cyan-500 to-cyan-700"
             />
             <span
               aria-hidden="true"
-              className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-fuchsia-100 text-fuchsia-800 dark:bg-fuchsia-950 dark:text-fuchsia-300"
+              className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-cyan-100 text-cyan-800 dark:bg-cyan-950 dark:text-cyan-300"
             >
               <Trophy size={21} />
             </span>
-            <span className="w-full text-center leading-tight">Voir mes reviews</span>
+            <span className="w-full text-center leading-tight">
+              Voir mes reviews
+            </span>
           </Link>
           <Link
             href="/codes-promo"
-            className="relative flex min-h-24 flex-col items-center justify-center gap-1.5 overflow-hidden rounded-xl border border-slate-200 bg-white p-2 text-center font-semibold leading-tight text-slate-900 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-sky-500 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-sky-400 dark:focus-visible:outline-cyan-300 motion-reduce:transform-none motion-reduce:transition-none"
+            className="relative flex min-h-24 flex-col items-center justify-center gap-1.5 overflow-hidden rounded-xl border border-slate-200 bg-white p-2 text-center font-semibold leading-tight text-slate-900 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-lime-500 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-lime-400 dark:focus-visible:outline-lime-300 motion-reduce:transform-none motion-reduce:transition-none"
           >
             <span
               aria-hidden="true"
-              className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-sky-500 to-blue-600"
+              className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-lime-500 to-lime-700"
             />
             <span
               aria-hidden="true"
-              className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300"
+              className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-lime-100 text-lime-800 dark:bg-lime-950 dark:text-lime-300"
             >
               <Tags size={21} />
             </span>
@@ -209,7 +211,9 @@ export default async function Page() {
             >
               <Rocket size={21} />
             </span>
-            <span className="w-full text-center leading-tight">Aller plus loin</span>
+            <span className="w-full text-center leading-tight">
+              Aller plus loin
+            </span>
           </Link>
         </nav>
         <Link
@@ -249,7 +253,9 @@ export default async function Page() {
             <Search aria-hidden="true" size={20} />
           </span>
           <p className="m-0 text-sm leading-relaxed text-slate-700 dark:text-slate-200">
-            <strong>À la recherche d&apos;un thème en particulier&nbsp;?</strong>
+            <strong>
+              À la recherche d&apos;un thème en particulier&nbsp;?
+            </strong>
             <br />
             Consulte{' '}
             <Link

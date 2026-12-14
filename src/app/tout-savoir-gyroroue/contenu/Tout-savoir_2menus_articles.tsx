@@ -7,17 +7,17 @@ const guides = [
     href: '/apprendre-gyroroue',
     icon: GraduationCap,
     iconStyle:
-      'bg-cyan-100 text-cyan-800 dark:bg-cyan-950/70 dark:text-cyan-300',
-    accent: 'from-cyan-500 to-sky-600',
-    hoverGlow: 'group-hover:bg-cyan-100/80 dark:group-hover:bg-cyan-700/60',
+      'bg-blue-100 text-blue-800 dark:bg-blue-950/70 dark:text-blue-300',
+    accent: 'from-blue-500 to-sky-600',
+    hoverGlow: 'group-hover:bg-blue-100/80 dark:group-hover:bg-blue-700/60',
     title: 'Apprendre',
-    titleStyle: 'group-hover:text-cyan-700 dark:group-hover:text-cyan-300',
+    titleStyle: 'group-hover:text-blue-700 dark:group-hover:text-blue-300',
     sstitre: 'Maîtriser les bases',
     description:
       'Une méthode pas à pas pour apprivoiser ta roue et rouler en confiance…',
     cta: 'Démarre ton apprentissage',
     pgmStyle:
-      'hover:bg-cyan-50 hover:text-cyan-700 hover:border-cyan-200 dark:hover:bg-cyan-950 dark:hover:text-cyan-500 dark:hover:border-cyan-800/60',
+      'hover:bg-blue-50 hover:text-blue-700 hover:border-blue-200 dark:hover:bg-blue-950 dark:hover:text-blue-500 dark:hover:border-blue-800/60',
     sections: [
       { label: 'Les bases', href: '/apprendre-gyroroue#cestquoi' },
       { label: 'Mes formations', href: '/apprendre-gyroroue#mes_formations' },
@@ -67,16 +67,16 @@ const guides = [
     icon: Compass,
     iconStyle:
       'bg-indigo-100 text-indigo-800 dark:bg-indigo-950/70 dark:text-indigo-300',
-    accent: 'from-indigo-500 to-blue-600',
+    accent: 'from-indigo-500 to-indigo-700',
     hoverGlow: 'group-hover:bg-indigo-100/80 dark:group-hover:bg-indigo-700/60',
     title: 'Bien choisir',
-    titleStyle: 'group-hover:text-indigo-700 dark:group-hover:text-indigo-400',
+    titleStyle: 'group-hover:text-indigo-800 dark:group-hover:text-indigo-300',
     sstitre: 'Guide d’achat',
     description:
       'Analyse tes besoins et compare les marques pour sélectionner la bonne roue…',
     cta: 'Choisis ta future roue',
     pgmStyle:
-      'hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-200 dark:hover:bg-indigo-950 dark:hover:text-indigo-500 dark:hover:border-indigo-800/60',
+      'hover:bg-indigo-50 hover:text-indigo-800 hover:border-indigo-200 dark:hover:bg-indigo-950 dark:hover:text-indigo-300 dark:hover:border-indigo-800/60',
     sections: [
       { label: 'Le marché', href: '/choisir-gyroroue#marche' },
       { label: 'Les marques', href: '/choisir-gyroroue#marques' },
