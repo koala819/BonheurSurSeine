@@ -29,22 +29,24 @@ export default async function Page() {
     <div className="py-10 px-2 sm:px-4 md:px-6 lg:px-8">
       <TitrePageHeader
         eyebrow="Codes promo & offres partenaires"
-        eyebrowColor="sky"
+        eyebrowColor="lime"
         title="Profite d’offres exclusives !"
       />
 
       <p className="mx-auto max-w-5xl text-left">
         Retrouve ici tous les{' '}
-        <strong className="dark:text-brown-300">codes promo exclusifs</strong>{' '}
+        <strong className="text-lime-600 dark:text-lime-300">
+          codes promo exclusifs
+        </strong>{' '}
         négociés avec les partenaires de la chaîne Bonheur sur Seine.
         <br />
         Parfait pour acheter sereinement sa gyroroue, s&apos;équiper en
         accessoires de mobilité électrique et{' '}
-        <strong className="dark:text-brown-300">
+        <strong className="text-lime-600 dark:text-lime-300">
           profiter de réductions
         </strong>{' '}
         dans des boutiques spécialisées{' '}
-        <strong className="dark:text-brown-300">
+        <strong className="text-lime-600 dark:text-lime-300">
           tout en soutenant la chaîne&nbsp;!
         </strong>
         &nbsp;😁

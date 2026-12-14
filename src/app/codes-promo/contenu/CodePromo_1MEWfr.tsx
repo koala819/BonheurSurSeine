@@ -12,10 +12,11 @@ const MYEWFR = () => {
   return (
     <div
       className="rounded-2xl py-2 px-1 shadow-md flex flex-col items-center justify-center text-center
-      bg-gradient-to-r from-green-100 to-sky-200 text-gray-900
-      dark:from-green-800 dark:to-sky-800 dark:text-white
+      bg-gradient-to-r from-[#a7f3d0] via-[#a5f3fc] to-[#bae6fd] dark:from-[#044e34] dark:via-[#0e5652] dark:to-[#064563]text-gray-900 dark:text-white
       border border-gray-200 dark:border-gray-600
-     hover:border-sky-700    dark:hover:border-sky-600
+     hover:border-lime-500    dark:hover:border-lime-700
+     shadow-gray-400 hover:shadow-lime-800/50
+     dark:shadow-neutral-900 dark:hover:shadow-lime-800/50
        hover:-translate-y-[1px] "
     >
       {/* LOGO */}
@@ -40,7 +41,7 @@ const MYEWFR = () => {
           <Link
             href="https://myewheel.com/fr/about-us-fr/"
             target="_blank"
-            className="link-style font-bold hover:text-yellow-600 dark:hover:text-yellow-400"
+            className="link-style font-bold hover:text-lime-600 dark:hover:text-lime-400"
           >
             La boutique où je travaille et qui m&apos;offre les moyens de me
             consacrer à&nbsp;100% à la&nbsp;communauté&nbsp;!
@@ -57,7 +58,7 @@ const MYEWFR = () => {
         <Link
           href="https://myewheel.com/fr/electric-unicycles-fr/"
           target="_blank"
-          className="inline-flex items-center gap-1 font-semibold px-1 py-1 rounded-lg shadow text-white bg-pink-600 hover:bg-pink-800 transition dark:bg-white dark:text-pink-600 dark:hover:bg-pink-200"
+          className="inline-flex items-center gap-1 font-semibold px-1 py-1 rounded-lg shadow text-white bg-pink-600 hover:bg-pink-800 transition-transform dark:bg-white dark:text-pink-600 dark:hover:bg-pink-200"
         >
           <MdLoyalty className="h-10 w-10 flex-shrink-0 text-white dark:text-pink-600" />
 

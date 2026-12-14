@@ -30,97 +30,103 @@ export default function CardPromo({
   }, [theme, logo_mode_sombre, logo])
 
   return (
-    <section
-      className="relative h-full bg-slate-300 dark:bg-slate-700
-      rounded-2xl py-2 flex flex-col w-full max-w-[400px] lg:max-w-[350px] mx-auto
-      border border-gray-200 dark:border-gray-600
-      shadow hover:shadow-md transition-shadow duration-300
-     shadow-gray-400 hover:shadow-gray-400
-     dark:shadow-neutral-900 dark:hover:shadow-neutral-950
-     hover:border-sky-700    dark:hover:border-sky-600
-       hover:-translate-y-[1px]"
-    >
+    <section className="relative mx-auto flex h-full w-full max-w-[400px] flex-col rounded-2xl border border-lime-600/25 border-t-4 border-t-lime-600 bg-gradient-to-b from-lime-50/80 to-white py-2 shadow-md shadow-slate-900/10 transition-all duration-300 hover:-translate-y-[1px] hover:border-lime-500 hover:shadow-lg hover:shadow-lime-700/15 dark:border-lime-500/20 dark:border-t-4 dark:border-t-lime-700 dark:from-slate-900 dark:to-slate-900/95 dark:shadow-black/30 dark:hover:border-lime-400/60 dark:hover:shadow-lime-500/10 lg:max-w-[350px]">
       {/* PARTIE IMAGE */}
-      <div className="flex justify-center mb-0">
-        <div
-          className="relative overflow-hidden rounded-xl
-          shadow-md shadow-gray-400 dark:shadow-neutral-900
-          bg-slate-50 dark:bg-slate-800
-          aspect-[16/9] w-[150px] lg:w-[200px]
-          flex items-center
-           hover:shadow-lg"
-        >
+      <div className="mb-0 flex justify-center px-3 pt-1">
+        <div className="relative flex aspect-[16/9] w-[150px] items-center overflow-hidden rounded-xl border border-slate-200/80 bg-slate-50 shadow-sm transition-shadow hover:shadow-md dark:border-slate-700/70 dark:bg-slate-800 lg:w-[200px]">
           <Link
             href={website}
             target="_blank"
-            className="relative w-full h-full block"
+            rel="noopener noreferrer"
+            className="relative block h-full w-full"
           >
             <Image
-              alt={alt || 'logo de mon partenaire'}
+              alt={alt || `logo de ${name}`}
               src={imageSrc}
               fill
               priority
               sizes="(max-width: 1024px) 150px, 200px"
-              className="object-contain object-center rounded-xl"
+              className="rounded-xl object-contain object-center"
             />
           </Link>
         </div>
       </div>
+
       {/* PARTIE DESCRIPTION */}
-      <div className="mt-0 pl-2 mb-1">
-        <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-200 mb-0">
+      <div className="mb-1 mt-1 px-3">
+        <h2 className="mb-1 text-lg font-semibold text-slate-900 dark:text-slate-100">
           <Link
             href={website}
             target="_blank"
-            className="flex items-center mb-0 mt-3 mr-4 group cursor-pointer text-gray-800 dark:text-gray-300"
+            rel="noopener noreferrer"
+            className="group inline-flex cursor-pointer items-center transition-colors group-hover:text-cyan-700 dark:group-hover:text-cyan-300"
           >
             {name}
           </Link>
         </h2>
-        <p className="text-md text-gray-800 dark:text-gray-300">
+        <p className="text-[0.9375rem] text-slate-700 dark:text-slate-300">
           {description}
         </p>
       </div>
+
       {/* PARTIE REDUCTION */}
-      <div className="flex flex-wrap md:flex-nowrap space-y-0 mt-auto items-center">
+      <div className="mt-auto flex flex-wrap items-center px-2 pt-0 md:flex-nowrap">
         {/* Icône toujours visible */}
-        <aside className="w-3/12 flex justify-center items-center">
+        <aside className="flex w-2/12 items-center justify-center">
           <Link
             href={website}
             target="_blank"
-            className="flex items-center mb-1 mt-1 mr-2 group cursor-pointer text-gray-800 dark:text-gray-300"
+            rel="noopener noreferrer"
+            aria-label={`Voir l'offre partenaire ${name}`}
+            className="group flex cursor-pointer items-center text-slate-700 transition-colors hover:text-cyan-700 dark:text-slate-100 dark:hover:text-cyan-300"
           >
-            <MdLoyalty className="h-10 w-10 text-bg-light dark:text-white dark:text-bg-gray-300 mr-0 object-center" />
+            <MdLoyalty className="h-9 w-9 shrink-0" />
           </Link>
         </aside>
+
         {/* Affiche seulement si au moins un champ existe */}
         {(code || montant) && (
-          <aside className="w-9/12">
-            {/* Cas spécifique : si le code est une adresse mail */}
+          <aside className="w-10/12 pr-2 text-sm text-slate-800 dark:text-slate-100">
             {code === 'bonheursurseine@gmail.com' ? (
               <p>
                 Contact e-mail&nbsp;:
                 <br />
-                <Link
+                <a
                   href="mailto:bonheursurseine@gmail.com"
-                  target="_blank"
-                  className="cursor-pointer"
+                  className="inline-block max-w-full cursor-pointer truncate whitespace-nowrap text-[clamp(12px,1.1vw,15px)] font-bold text-lime-700 hover:underline dark:text-lime-400"
+                  title={code}
                 >
-                  <span className="font-bold text-yellow-600 ml-1 text-sm">
-                    {code}
-                  </span>
-                </Link>
+                  {code}
+                </a>
               </p>
             ) : (
               code && (
-                <p>
-                  Code&nbsp;:
-                  <span className="font-bold text-yellow-600 ml-1">{code}</span>
-                  <br />
+                <p className="flex flex-wrap items-baseline gap-x-1">
+                  <span>Code&nbsp;:</span>
+                  <span
+                    className={`whitespace-nowrap font-bold text-lime-700 dark:text-lime-400 ${
+                      code.length > 20
+                        ? 'text-[11px] tracking-tight'
+                        : code.length > 14
+                          ? 'text-sm'
+                          : 'text-base'
+                    }`}
+                  >
+                    {code}
+                  </span>
                 </p>
               )
             )}
-            {montant && <p>Réduction&nbsp;: {montant}</p>}
+            {montant && (
+              <p className="mt-0.5 flex flex-wrap items-baseline gap-x-1 text-slate-700 dark:text-slate-100">
+                <span
+                  className="inline-block leading-snug max-w-full text-[clamp(13px,1.2vw,16px)] font-medium"
+                  title={montant}
+                >
+                  Réduction&nbsp;:&nbsp;{montant}
+                </span>
+              </p>
+            )}
           </aside>
         )}
       </div>
