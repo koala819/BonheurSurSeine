@@ -33,9 +33,15 @@ export default function Page() {
           {/* Colonne de gauche */}
           <aside className="sm:w-2/3 md:w-3/5 space-y-4">
             <p className="text-left">
-              Découvre des <strong>explications simples et concises </strong>de
-              quelques expressions et mots fréquemment utilisés par les wheelers
-              et dans l&apos;univers de la roue électrique.
+              Découvre des{' '}
+              <strong className="text-cyan-700 dark:text-cyan-300">
+                explications{' '}
+              </strong>
+              simples et concises de quelques expressions et{' '}
+              <strong className="text-cyan-700 dark:text-cyan-300">
+                mots fréquemment utilisés{' '}
+              </strong>
+              par les wheelers ou dans l&apos;univers de la roue électrique.
             </p>
             <div className="blueBlockDico">
               <b>
