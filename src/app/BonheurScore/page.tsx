@@ -48,7 +48,7 @@ export default async function Page() {
       <div className="py-10 px-2 sm:px-4 md:px-6 lg:px-8">
         <TitrePageHeader
           eyebrow="Tests & Reviews"
-          eyebrowColor="fuchsia"
+          eyebrowColor="sky"
           title="BonheurScore"
         />
         <p className="mx-auto max-w-5xl text-left leading-relaxed text-slate-700 dark:text-slate-300">
@@ -56,8 +56,8 @@ export default async function Page() {
           <Link
             href="https://www.youtube.com/c/BonheursurSeine"
             target="_blank"
-            className="link-style font-bold decoration-fuchsia-300 underline-offset-2 hover:text-fuchsia-600 dark:hover:text-fuchsia-200
-             text-fuchsia-700 dark:text-fuchsia-300"
+            className="underline font-bold decoration-sky-300 underline-offset-2 hover:text-sky-500 dark:hover:text-sky-200
+             text-sky-600 dark:text-sky-300"
           >
             vidéos YouTube
           </Link>

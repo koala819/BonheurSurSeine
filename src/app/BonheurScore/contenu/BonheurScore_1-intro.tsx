@@ -35,9 +35,9 @@ export function BonheurScore1({
   return (
     <section className="mx-auto max-w-5xl space-y-3 pt-3 pb-1">
       <div className="grid gap-3 md:grid-cols-2">
-        <article className="rounded-2xl border border-fuchsia-200 bg-white py-2 px-4 shadow-sm dark:border-slate-700 dark:bg-slate-900">
+        <article className="rounded-2xl border border-sky-200 bg-white py-2 px-4 shadow-sm dark:border-slate-700 dark:bg-slate-900">
           <div className="flex items-center gap-2">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-fuchsia-100 text-fuchsia-800 dark:bg-fuchsia-900/70 dark:text-fuchsia-300">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-100 text-sky-800 dark:bg-sky-900/70 dark:text-sky-300">
               <MessageCircle aria-hidden="true" size={19} />
             </span>
             <h2 className="m-0 text-lg font-bold text-slate-900 dark:text-slate-100">
@@ -46,7 +46,7 @@ export function BonheurScore1({
           </div>
           <p className="mb-0 mt-3 text-sm leading-relaxed text-slate-700 dark:text-slate-100">
             L&apos;objectif de mes tests est de t&apos;aider à trouver{' '}
-            <strong className="font-semibold text-fuchsia-800 dark:text-fuchsia-300">
+            <strong className="font-semibold text-sky-600 dark:text-sky-300">
               la roue qui te conviendra le mieux
             </strong>
             , selon tes envies et ton usage. Tu as déjà roulé avec l&apos;un de
@@ -61,19 +61,19 @@ export function BonheurScore1({
               className="mt-2 px-4 py-2 text-white text-sm font-semibold rounded-lg
               transition-colors items-center
               focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2
-              focus-visible:outline-fuchsia-700
-                bg-fuchsia-600/90 hover:bg-fuchsia-700/90
-                dark:bg-fuchsia-800 dark:hover:bg-fuchsia-700"
+              focus-visible:outline-sky-700
+                bg-sky-700 hover:bg-sky-800
+                dark:bg-sky-800 dark:hover:bg-sky-700"
             >
               ✍️ Donne ton avis <span aria-hidden="true">↗</span>
             </button>
           </Link>
         </article>
 
-        <article className="rounded-2xl border border-fuchsia-200 bg-white py-2 px-4 shadow-sm dark:border-slate-700 dark:bg-slate-900">
+        <article className="rounded-2xl border border-sky-200 bg-white py-2 px-4 shadow-sm dark:border-slate-700 dark:bg-slate-900">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-fuchsia-100 text-fuchsia-800 dark:bg-fuchsia-900/70 dark:text-fuchsia-300">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-100 text-sky-800 dark:bg-sky-900/70 dark:text-sky-300">
                 <CalendarDays aria-hidden="true" size={19} />
               </span>
               <h2 className="m-0 text-lg font-bold text-slate-900 dark:text-slate-100">
@@ -81,7 +81,7 @@ export function BonheurScore1({
               </h2>
             </div>
             <dl className="m-0 flex items-center gap-x-3 text-right">
-              <div className="px-1 rounded-md text-right border border-fuchsia-200 bg-fuchsia-50 dark:bg-fuchsia-900/40 dark:border-slate-700">
+              <div className="px-1 rounded-md text-right border border-sky-200 bg-sky-50 dark:bg-sky-900/40 dark:border-slate-700">
                 <dt className="text-[10px] font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
                   Modèles testés
                 </dt>
@@ -90,7 +90,7 @@ export function BonheurScore1({
                 </dd>
               </div>
               {latestDate && (
-                <div className="px-1 rounded-md text-right border border-fuchsia-200 bg-fuchsia-50 dark:bg-fuchsia-900/40 dark:border-slate-700">
+                <div className="px-1 rounded-md text-right border border-sky-200 bg-sky-50 dark:bg-sky-900/40 dark:border-slate-700">
                   <dt className="text-[10px] font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
                     Dernier ajout
                   </dt>
@@ -119,8 +119,8 @@ export function BonheurScore1({
             🆙 Ce comparatif s&apos;enrichie au fil de mes essais. Pour
             découvrir toutes les roues que je teste,{' '}
             <Link
-              className="font-semibold decoration-fuchsia-300 underline-offset-2 hover:text-fuchsia-600 dark:hover:text-fuchsia-200
-             text-fuchsia-800 dark:text-fuchsia-300"
+              className="font-semibold decoration-sky-300 underline-offset-2 hover:text-sky-600 dark:hover:text-sky-200
+             text-sky-700 dark:text-sky-300"
               href="/game-euc"
             >
               reviens régulièrement
@@ -135,7 +135,7 @@ export function BonheurScore1({
       <Accordion
         className="px-0"
         itemClasses={{
-          base: 'overflow-hidden rounded-2xl border border-fuchsia-200/90 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-sm group hover:-translate-y-[1px] hover:border-fuchsia-300 hover:bg-fuchsia-50/80 hover:shadow-md dark:hover:border-fuchsia-800 dark:hover:bg-fuchsia-950/40',
+          base: 'overflow-hidden rounded-2xl border border-sky-200/90 transition-transform duration-100 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-sm group hover:-translate-y-[1px] hover:border-sky-300 hover:bg-sky-50/80 hover:shadow-md dark:hover:border-sky-800 dark:hover:bg-slate-950/30',
           trigger: 'pl-4 pr-3 py-3 transition-colors',
           titleWrapper: 'text-left',
           indicator:
@@ -170,7 +170,7 @@ export function BonheurScore1({
           }
           title={
             <span className="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-slate-100">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-fuchsia-100 text-fuchsia-800 dark:bg-fuchsia-900/70 dark:text-fuchsia-300">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-100 text-sky-800 dark:bg-sky-900/70 dark:text-sky-300">
                 <CornerDownRight aria-hidden="true" size={19} />
               </span>
               À propos du BonheurScore
@@ -181,15 +181,15 @@ export function BonheurScore1({
             <div className="text-sm leading-relaxed text-slate-800 dark:text-slate-100">
               <p className="mb-3 mt-0">
                 Les notes du BonheurScore reflètent uniquement{' '}
-                <strong className="font-semibold text-fuchsia-800 dark:text-fuchsia-300">
+                <strong className="font-semibold text-sky-600 dark:text-sky-300">
                   ma vision
                 </strong>
                 ,{' '}
-                <strong className="font-semibold text-fuchsia-800 dark:text-fuchsia-300">
+                <strong className="font-semibold text-sky-600 dark:text-sky-300">
                   mon usage
                 </strong>{' '}
                 et{' '}
-                <strong className="font-semibold text-fuchsia-800 dark:text-fuchsia-300">
+                <strong className="font-semibold text-sky-600 dark:text-sky-300">
                   ma sensibilité
                 </strong>
                 . Je réalise mes tests terrain avec rigueur, centrés sur
@@ -199,14 +199,14 @@ export function BonheurScore1({
                 <li>
                   Mes notes ne sont pas une vérité en soi : elles illustrent du
                   mieux possible{' '}
-                  <strong className="font-semibold text-fuchsia-800 dark:text-fuchsia-300">
+                  <strong className="font-semibold text-sky-600 dark:text-sky-300">
                     mon avis et mes ressentis
                   </strong>
                   .
                 </li>
                 <li>
                   Dans toutes mes vidéos, je donne{' '}
-                  <strong className="font-semibold text-fuchsia-800 dark:text-fuchsia-300">
+                  <strong className="font-semibold text-sky-600 dark:text-sky-300">
                     librement mon avis
                   </strong>
                   , et j&apos;identifie au mieux les usages pour lesquels la
@@ -240,14 +240,14 @@ export function BonheurScore1({
 
       {/*--------------------------------------------------*/}
       {/*------------------REMERCIEMENTS-------------------*/}
-      <div className="rounded-xl border-t-2 border-fuchsia-300 bg-slate-50 px-4 py-3 text-center dark:border-fuchsia-900 dark:bg-slate-900">
+      <div className="rounded-xl border-t-2 border-sky-300 bg-slate-50 px-4 py-3 text-center dark:border-sky-900 dark:bg-slate-900">
         <p className="mb-1 mt-0 text-xs italic leading-relaxed text-slate-700 dark:text-slate-300">
           Je remercie chaleureusement tous mes contributeurs et partenaires
           (ponctuels ou réguliers, passés, présents ou futurs). Grâce à ton
           soutien, je peux vivre cette belle aventure et réaliser ces tests avec
           enthousiasme et passion. (
           <a
-            className="italic underline underline-offset-2 hover:text-fuchsia-800 dark:hover:text-fuchsia-300"
+            className="italic underline underline-offset-2 hover:text-sky-800 dark:hover:text-sky-300"
             href="https://fr.tipeee.com/bonheur-sur-seine"
             target="_blank"
             rel="noopener noreferrer"

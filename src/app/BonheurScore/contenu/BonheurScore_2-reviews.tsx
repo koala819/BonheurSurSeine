@@ -486,7 +486,7 @@ export function BonheurScore2({
                         </div>
                         <span
                           aria-hidden="true"
-                          className="pointer-events-none absolute -bottom-2.5 -right-2.5 z-10 block h-8 w-8 overflow-hidden rounded-full border-2 border-white bg-white shadow-sm dark:border-slate-800"
+                          className="pointer-events-none absolute -bottom-1.5 -right-2.5 z-10 block h-8 w-8 overflow-hidden rounded-full border-2 border-white bg-white shadow-sm dark:border-slate-800"
                         >
                           <Image
                             alt=""
