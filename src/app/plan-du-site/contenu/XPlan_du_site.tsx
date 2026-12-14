@@ -173,7 +173,10 @@ const sections = [
         label: '🛣️ Se déplacer - applis GPS & cartes',
         href: '/guide-utile-gyroroue#guide-chemin-titre',
       },
-      { label: '😉 Savoir en vrac', href: '/guide-utile-gyroroue#guide-vrac-titre' },
+      {
+        label: '😉 Savoir en vrac',
+        href: '/guide-utile-gyroroue#guide-vrac-titre',
+      },
       {
         label: "💸 Achat/Vente d'occasion",
         href: '/guide-utile-gyroroue#guide-vrac-occaz',
@@ -242,7 +245,7 @@ export default function Page() {
           type="search"
           name="query"
           placeholder="🔍 Rechercher sur tout le site via Google..."
-          className="w-full border rounded-lg px-4 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-green-300 dark:bg-gray-900 dark:border-gray-700 dark:text-white"
+          className="w-full border rounded-lg px-4 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-cyan-300 dark:bg-gray-900 dark:border-gray-700 dark:text-white"
         />
       </form>
 
@@ -259,7 +262,7 @@ export default function Page() {
                   <Link
                     href={it.href}
                     target="_blank"
-                    className="text-green-700 hover:underline dark:text-green-600"
+                    className="text-cyan-700 hover:underline dark:text-cyan-300/80"
                   >
                     {it.label}
                   </Link>

@@ -15,8 +15,12 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <div className="py-10 px-2 sm:px-4 md:px-6 lg:px-8">
-      <TitrePageHeader eyebrow="Navigation" title="Plan du site" />
-      <p className="mx-auto max-w-5xl text-gray-500">
+      <TitrePageHeader
+        eyebrow="Navigation"
+        eyebrowColor="cyan"
+        title="Plan du site"
+      />
+      <p className="mx-auto max-w-5xl text-gray-700 dark:text-gray-300">
         Navigation, recherche & accès rapides à toutes les rubriques du site
         Bonheur Sur Seine.
       </p>
@@ -27,7 +31,7 @@ export default function Page() {
 
       {/* 🧑‍💻 À propos */}
       <section
-        className="max-w-6xl mx-auto bg-green-50 border border-green-100 rounded-2xl p-6 md:p-8 shadow-sm dark:bg-green-950/40 dark:border-green-800"
+        className="max-w-6xl mx-auto bg-cyan-50 border border-cyan-100 rounded-2xl p-6 md:p-8 shadow-sm dark:bg-cyan-950/40 dark:border-cyan-800"
         id="projet"
       >
         <h2 className="text-2xl font-semibold mb-2">🧑‍💻 À propos</h2>
