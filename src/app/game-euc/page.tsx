@@ -25,19 +25,23 @@ export default function GamePage() {
       </p>
       {/***********************************************************************/}
 
-      <div className="bg-gray-700 rounded-lg p-6">
+      <div className="bg-slate-400 dark:bg-slate-900 rounded-lg p-6">
         <div className="mb-4">
-          <p
-            className="mt-4 space-y-6 rounded-lg bg-yellow-500 p-4 shadow-md transition-shadow dark:bg-yellow-800 md:ml-2 md:mr-2 md:mt-0
-           font-semibold ml-8 mr-8 text-center"
-          >
-            <span className="text-large"> 😁Bravo&nbsp;!😁 </span>
-            <br />
-            🎁<i>Tu as trouvé le petit contenu bonus de mon site&nbsp;!</i> 🎁
-            <br />
-            <span className="text-sm font-light italic">
-              (Page non optimisée pour les mobiles et écrans tactiles)
+          <p className="mx-auto mt-4 rounded-2xl border border-blue-300/80 bg-gradient-to-br from-sky-100 via-blue-50 to-indigo-100/90 p-5 text-center font-semibold text-slate-900 shadow-md shadow-blue-950/10 transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-400 hover:shadow-lg dark:border-sky-400/30 dark:bg-gradient-to-br dark:from-slate-900 dark:via-blue-950/90 dark:to-indigo-950/80 dark:text-slate-100 dark:shadow-black/35 md:mx-2 md:mt-0">
+            <span className="mb-1 text-xl font-extrabold tracking-wide text-yellow-600 dark:text-yellow-300">
+              😁 Bravo&nbsp;! 😁
             </span>
+            <br />
+            🎁
+            <span className="mt-1 text-base font-medium italic text-slate-800 dark:text-slate-100">
+              Tu as trouvé le petit contenu bonus de mon site&nbsp;!
+            </span>{' '}
+            🎁
+            <br />(
+            <span className="mt-2 text-sm font-normal italic text-slate-600 dark:text-slate-400">
+              Page non optimisée pour les mobiles et écrans tactiles
+            </span>
+            )
           </p>
         </div>
 
@@ -56,7 +60,7 @@ export default function GamePage() {
           </i>
           &nbsp;◀️
         </p>
-        <div className="blueBlock ml-8 mr-8 text-small mt-2">
+        <div className="mx-auto mt-2 rounded-lg bg-slate-200 p-4 text-small text-slate-900 shadow-md transition-shadow dark:bg-slate-800 dark:text-slate-100">
           😁 «&nbsp;
           <i>
             L&apos;abus de ce jeu n&apos;est pas dangereux pour la santé, à
@@ -78,7 +82,7 @@ export default function GamePage() {
           &nbsp;».
         </div>
       </div>
-      <div className="bg-white dark:bg-cyan-800 p-4 rounded-lg shadow-md hover:shadow-lg transition-shadow dark:shadow-slate-600  max-w-lg mx-auto md:max-w-2xl lg:max-w-4xl">
+      <div className="bg-white/90 dark:bg-slate-900 p-4 rounded-lg shadow-md hover:shadow-lg transition-shadow dark:shadow-slate-600  max-w-lg mx-auto md:max-w-2xl lg:max-w-4xl">
         <Notifeucgame />
       </div>
     </div>

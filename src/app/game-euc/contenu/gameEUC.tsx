@@ -1,450 +1,414 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 
 import ImageGameOver from '@/public/game/GameOver.png'
 
+type Cactus = {
+  id: number
+  left: number
+}
+
 export default function RexEUC() {
   const router = useRouter()
   const dinoRef = useRef<HTMLDivElement>(null)
-  const [cactusList, setCactusList] = useState<{ id: number; left: number }[]>(
-    [],
-  )
-  const cactusIdRef = useRef(0)
   const bonusRef = useRef<HTMLDivElement>(null)
-
-  const [isJumping, setIsJumping] = useState(false) // État de saut
-  const [isGameOver, setIsGameOver] = useState(false) // Game over ?
-  const [isStarted, setIsStarted] = useState(false) // Le jeu a-t-il commencé ?
-  const [score, setScore] = useState(0) // Score courant
-  const [highScore, setHighScore] = useState(0) // Meilleur score
-  const [lives, setLives] = useState(1) // Nombre de vies restantes
-  const [bonusCount, setBonusCount] = useState(0) // Compteur de bonus collectés
-  const cactusRefs = useRef<{ [key: number]: HTMLDivElement | null }>({}) // Références aux cactus à l'écran
-  const recentlyHitCactus = useRef<Set<number>>(new Set())
-  const [bonusTop, setBonusTop] = useState(56) // Position verticale du bonus (pas d aléatoire)
-  const [showLifeGain, setShowLifeGain] = useState(false) // Affiche le "+1 ❤️"
-  const [showLifePerte, setShowLifePerte] = useState(false) // Affiche le "-1 💀"
-  const [showBonus, setShowBonus] = useState(true) // Faut-il afficher le bonus ?
-  const jumpAllowed = useRef(true) // Pour éviter les sauts multiples.
-
-  /*const getCactusSpeed = () => {
-    if (score > 500) return 4.45
-    if (score > 450) return 4.5
-    if (score > 400) return 4.55
-    if (score > 350) return 4.6
-    if (score > 300) return 4.65
-    if (score > 280) return 4.7
-    if (score > 260) return 4.75
-    if (score > 240) return 4.8
-    if (score > 220) return 4.85
-    if (score > 200) return 4.9
-    if (score > 180) return 4.95
-    if (score > 160) return 5.0
-    if (score > 140) return 5.05
-    if (score > 120) return 5.1
-    if (score > 100) return 5.15
-    return 5.2
-  }*/
-  const getCactusSpeed = () => Math.max(3, 5.2 - score * 0.002) // 5.2 = durée en secondes
-
+  const cactusRefs = useRef<Record<number, HTMLDivElement | null>>({})
   const jumpSound = useRef<HTMLAudioElement>(null)
   const gameOverSound = useRef<HTMLAudioElement>(null)
   const bonusSound = useRef<HTMLAudioElement>(null)
   const enterSound = useRef<HTMLAudioElement>(null)
   const lifeSound = useRef<HTMLAudioElement>(null)
   const collisionSound = useRef<HTMLAudioElement>(null)
+  const jumpTimeout = useRef<ReturnType<typeof setTimeout>>(null)
+  const jumpCooldownTimeout = useRef<ReturnType<typeof setTimeout>>(null)
+  const recentlyHitCactus = useRef<Set<number>>(new Set())
+  const livesRef = useRef(1)
+  const scoreRef = useRef(0)
+  const cactusIdRef = useRef(0)
+  const timeoutRefs = useRef<Set<ReturnType<typeof setTimeout>>>(new Set())
 
-  //-------------------------------------------------------------------//
-  // SON DE DEMARRAGE LORS DU CHARGEMENT DE LA PAGE
-  useEffect(() => {
-    enterSound.current?.play()
-  }, [])
+  const [cactusList, setCactusList] = useState<Cactus[]>([])
+  const [isJumping, setIsJumping] = useState(false)
+  const [isGameOver, setIsGameOver] = useState(false)
+  const [isStarted, setIsStarted] = useState(false)
+  const [score, setScore] = useState(0)
+  const [highScore, setHighScore] = useState(0)
+  const [lives, setLives] = useState(1)
+  const [bonusCount, setBonusCount] = useState(0)
+  const [bonusLeft, setBonusLeft] = useState(100)
+  const [bonusTop, setBonusTop] = useState(54)
+  const [showBonus, setShowBonus] = useState(true)
+  const [bonusCollected, setBonusCollected] = useState(false)
+  const [showLifeGain, setShowLifeGain] = useState(false)
+  const [showLifePerte, setShowLifePerte] = useState(false)
 
-  //-------------------------------------------------------------------//
-  // Gestion du Saut avec blocage anti-maintien de la barre espace
+  const jumpAllowed = useRef(true)
   const jumpCooldown = useRef(false)
 
-  const handleJump = () => {
-    if (!isJumping && !jumpCooldown.current) {
-      jumpSound.current?.play()
-      setIsJumping(true)
-      jumpCooldown.current = true
-      // Animation de saut : 400ms
-      setTimeout(() => {
-        setIsJumping(false)
-      }, 380)
-      // Cooldown d'entrée : 200ms
-      setTimeout(() => {
-        jumpCooldown.current = false
-      }, 200)
-    }
-  }
-  // Gestion Barre espace = ancienne version : le jeu était lançable avec.
-  {
-    /*  useEffect(() => {
-    const startHandler = (e: KeyboardEvent) => {
-      if (e.code === 'Space') {
-        e.preventDefault()
+  const registerTimeout = useCallback((callback: () => void, delay: number) => {
+    const timeout = setTimeout(() => {
+      timeoutRefs.current.delete(timeout)
+      callback()
+    }, delay)
+    timeoutRefs.current.add(timeout)
+    return timeout
+  }, [])
 
-        if (isGameOver) {
-          setIsGameOver(false)
-          setIsStarted(true)
-          setScore(0)
-          setLives(1)
-          setBonusCount(0)
-          jumpAllowed.current = false
-        } else if (!isStarted) {
-          setIsStarted(true)
-          jumpAllowed.current = false
-        } else if (!isJumping && jumpAllowed.current) {
-          handleJump()
-          jumpAllowed.current = false // bloque tant que touche pas relâchée
-        }
-      }
-    }
-    const keyUpHandler = (e: KeyboardEvent) => {
-      if (e.code === 'Space') {
-        jumpAllowed.current = true
-      }
-    }
-    window.addEventListener('keydown', startHandler)
-    window.addEventListener('keyup', keyUpHandler)
-    return () => {
-      window.removeEventListener('keydown', startHandler)
-      window.removeEventListener('keyup', keyUpHandler)
-    }
-  }, [isStarted, isGameOver, isJumping])*/
-  }
-
-  // Gestion Barre espace (écriture libre hors jeu)
   useEffect(() => {
-    const keyDownHandler = (e: KeyboardEvent) => {
-      if (e.code !== 'Space') return
-      // ✅ laisser l'espace fonctionner hors jeu
-      if (!isStarted || isGameOver) return
-      // ❌ bloquer le scroll / comportement navigateur uniquement en jeu
-      e.preventDefault()
-      if (!isJumping && jumpAllowed.current) {
+    const activeTimeouts = timeoutRefs.current
+
+    enterSound.current?.play().catch(() => undefined)
+
+    const savedHighScore = Number.parseInt(
+      localStorage.getItem('highScore') ?? '0',
+      10,
+    )
+    if (Number.isFinite(savedHighScore)) {
+      setHighScore(savedHighScore)
+    }
+
+    return () => {
+      activeTimeouts.forEach(clearTimeout)
+      activeTimeouts.clear()
+      if (jumpTimeout.current) clearTimeout(jumpTimeout.current)
+      if (jumpCooldownTimeout.current) clearTimeout(jumpCooldownTimeout.current)
+    }
+  }, [])
+
+  const startGame = useCallback(() => {
+    cactusIdRef.current = 0
+    recentlyHitCactus.current.clear()
+    livesRef.current = 1
+    scoreRef.current = 0
+    setCactusList([])
+    setIsJumping(false)
+    setIsGameOver(false)
+    setIsStarted(true)
+    setScore(0)
+    setLives(1)
+    setBonusCount(0)
+    setBonusLeft(100)
+    setBonusTop(54)
+    setShowBonus(true)
+    setBonusCollected(false)
+    setShowLifeGain(false)
+    setShowLifePerte(false)
+  }, [])
+
+  const endGame = useCallback(() => {
+    setIsGameOver(true)
+    setIsStarted(false)
+    gameOverSound.current?.play().catch(() => undefined)
+    setHighScore((previousHighScore) => {
+      const newHighScore = Math.max(previousHighScore, scoreRef.current)
+      localStorage.setItem('highScore', newHighScore.toString())
+      return newHighScore
+    })
+  }, [])
+
+  const handleJump = useCallback(() => {
+    if (
+      !isStarted ||
+      isGameOver ||
+      isJumping ||
+      jumpCooldown.current ||
+      !jumpAllowed.current
+    ) {
+      return
+    }
+
+    jumpSound.current?.play().catch(() => undefined)
+    setIsJumping(true)
+    jumpCooldown.current = true
+
+    if (jumpTimeout.current) clearTimeout(jumpTimeout.current)
+    jumpTimeout.current = registerTimeout(() => setIsJumping(false), 380)
+
+    if (jumpCooldownTimeout.current) clearTimeout(jumpCooldownTimeout.current)
+    jumpCooldownTimeout.current = registerTimeout(() => {
+      jumpCooldown.current = false
+    }, 200)
+  }, [isGameOver, isJumping, isStarted, registerTimeout])
+
+  useEffect(() => {
+    const keyDownHandler = (event: KeyboardEvent) => {
+      if (event.code !== 'Space' && event.code !== 'Enter') return
+
+      if (!isStarted || isGameOver) {
+        event.preventDefault()
+        startGame()
+        return
+      }
+
+      event.preventDefault()
+      if (jumpAllowed.current) {
         handleJump()
         jumpAllowed.current = false
       }
     }
 
-    const keyUpHandler = (e: KeyboardEvent) => {
-      if (e.code === 'Space') {
+    const keyUpHandler = (event: KeyboardEvent) => {
+      if (event.code === 'Space' || event.code === 'Enter') {
         jumpAllowed.current = true
       }
     }
 
     window.addEventListener('keydown', keyDownHandler)
     window.addEventListener('keyup', keyUpHandler)
-
     return () => {
       window.removeEventListener('keydown', keyDownHandler)
       window.removeEventListener('keyup', keyUpHandler)
     }
-  }, [isStarted, isGameOver, isJumping])
+  }, [handleJump, isGameOver, isStarted, startGame])
 
-  // Gestion du toucher écran (saut)
-  useEffect(() => {
-    const touchHandler = (e: TouchEvent) => {
-      // ❌ hors jeu → comportement normal
-      if (!isStarted || isGameOver) return
-      // ❌ bloque le scroll uniquement pendant le jeu
-      e.preventDefault()
-      if (!isJumping && jumpAllowed.current) {
-        handleJump()
-        jumpAllowed.current = false
-      }
-    }
-
-    const touchEndHandler = () => {
-      jumpAllowed.current = true
-    }
-
-    // passive: false obligatoire pour preventDefault
-    window.addEventListener('touchstart', touchHandler, { passive: false })
-    window.addEventListener('touchend', touchEndHandler)
-
-    return () => {
-      window.removeEventListener('touchstart', touchHandler)
-      window.removeEventListener('touchend', touchEndHandler)
-    }
-  }, [isStarted, isGameOver, isJumping])
-
-  //-------------------------------------------------------------------//
-  // Création des castus = chaque cactus a un id unique
-  const addCactus = () => {
-    cactusIdRef.current += 1
-    const id = cactusIdRef.current
-    setCactusList((prev) => [...prev, { id, left: 100 }])
-    // Supprime le cactus après 10 secondes
-    setTimeout(() => {
-      setCactusList((prev) => {
-        delete cactusRefs.current[id] // 🔧 important pour éviter les collisions fantômes
-        return prev.filter((c) => c.id !== id)
-      })
-    }, 10000)
-  }
-  // Boucle de génération de cactus : tous les 0.9sec à 3sec
   useEffect(() => {
     if (!isStarted || isGameOver) return
-    let isCancelled = false
+
+    let cancelled = false
     const spawnLoop = () => {
-      if (isCancelled) return
-      addCactus()
-      const nextDelay = 900 + Math.random() * 1500
-      setTimeout(spawnLoop, nextDelay)
+      if (cancelled) return
+
+      cactusIdRef.current += 1
+      const id = cactusIdRef.current
+      setCactusList((previous) => [...previous, { id, left: 100 }])
+
+      const difficultyDelay = Math.max(650, 1900 - scoreRef.current * 4)
+      const nextDelay = difficultyDelay * (0.75 + Math.random() * 0.5)
+      registerTimeout(spawnLoop, nextDelay)
     }
-    spawnLoop()
+
+    registerTimeout(spawnLoop, 450)
     return () => {
-      isCancelled = true
+      cancelled = true
     }
-  }, [isStarted, isGameOver])
+  }, [isGameOver, isStarted, registerTimeout])
 
-  //Mouvement des cactus
   useEffect(() => {
     if (!isStarted || isGameOver) return
+
     const interval = setInterval(() => {
-      setCactusList(
-        (prev) =>
-          prev
-            .map((cactus) => ({
-              ...cactus,
-              left: cactus.left - 1.5, // ajuste la vitesse selon la difficulté
-            }))
-            .filter((cactus) => cactus.left > -10), // supprime hors écran
+      setCactusList((previous) =>
+        previous
+          .map((cactus) => {
+            const speed = 1.55 + Math.min(scoreRef.current * 0.006, 1.75)
+            return { ...cactus, left: cactus.left - speed }
+          })
+          .filter((cactus) => cactus.left > -10),
       )
-    }, 50) //Déplace les cactus vers la gauche toutes les 50 ms.
+
+      setBonusLeft((previous) => {
+        if (!showBonus || bonusCollected) return previous
+        const nextLeft =
+          previous - (1 + Math.min(scoreRef.current * 0.003, 0.8))
+        if (nextLeft < -10) {
+          setShowBonus(false)
+          registerTimeout(() => {
+            setBonusTop(54 + Math.random() * 2)
+            setBonusLeft(100)
+            setBonusCollected(false)
+            setShowBonus(true)
+          }, 2000)
+          return -10
+        }
+        return nextLeft
+      })
+    }, 50)
+
     return () => clearInterval(interval)
-  }, [isStarted, isGameOver, score])
+  }, [bonusCollected, isGameOver, isStarted, registerTimeout, showBonus])
 
-  //-------------------------------------------------------------------//
-  //Création des BONUS
-  useEffect(() => {
-    if (isStarted && !isGameOver) {
-      const interval = setInterval(() => {
-        setBonusTop(54 + Math.random() * 2)
-        setShowBonus(true)
-      }, 6000) // revient toutes les 8s (ou ce que tu veux)
-      return () => clearInterval(interval)
-    }
-  }, [isStarted, isGameOver])
-
-  //-------------------------------------------------------------------//
-  // AUGMENTATION DU SCORE et HIGHSCORE
   useEffect(() => {
     if (!isStarted || isGameOver) return
-    const interval = setInterval(() => setScore((s) => s + 1), 250)
-    return () => clearInterval(interval)
-  }, [isStarted, isGameOver])
-  useEffect(() => {
-    const savedHighScore = localStorage.getItem('highScore')
-    if (savedHighScore) setHighScore(parseInt(savedHighScore))
-  }, [])
 
-  //-------------------------------------------------------------------//
-  // Détection des collisions CACTUS ET BONUS
+    const interval = setInterval(() => {
+      setScore((previous) => {
+        const nextScore = previous + 1
+        scoreRef.current = nextScore
+        return nextScore
+      })
+    }, 250)
+    return () => clearInterval(interval)
+  }, [isGameOver, isStarted])
+
   useEffect(() => {
     if (!isStarted || isGameOver) return
+
     const interval = setInterval(() => {
       const dino = dinoRef.current
-      const bonus = bonusRef.current
+      if (!dino) return
 
-      // Collision CACTUS
-      if (dino && cactusList.length > 0) {
-        const dinoRect = dino.getBoundingClientRect()
-        cactusList.forEach((cactus) => {
-          if (recentlyHitCactus.current.has(cactus.id)) return
-          const cactusEl = cactusRefs.current[cactus.id] as HTMLElement
-          if (!cactusEl) return
-          const cactusRect = cactusEl.getBoundingClientRect()
-          const overlap = !(
-            dinoRect.right - 10 < cactusRect.left + 10 ||
-            dinoRect.left + 10 > cactusRect.right - 10 ||
-            dinoRect.bottom - 5 < cactusRect.top + 10 ||
-            dinoRect.top + 10 > cactusRect.bottom - 5
-          )
+      const dinoRect = dino.getBoundingClientRect()
 
-          // Perte vie, sinon GameOver
-          if (overlap) {
-            collisionSound.current?.play()
-            setShowLifePerte(true)
-            setTimeout(() => setShowLifePerte(false), 5000) //meme durée que l'animation ping
-            recentlyHitCactus.current.add(cactus.id)
-            setTimeout(() => {
-              recentlyHitCactus.current.delete(cactus.id)
-            }, 1500)
-            if (lives > 1) {
-              setLives((l) => l - 1)
-            } else {
-              gameOverSound.current?.play()
-              setIsGameOver(true)
-              setHighScore((prev) => {
-                const newHigh = Math.max(prev, score)
-                localStorage.setItem('highScore', newHigh.toString())
-                return newHigh
-              })
-            }
-          }
-        })
-      }
+      cactusList.forEach((cactus) => {
+        if (recentlyHitCactus.current.has(cactus.id)) return
 
-      // Collision BONUS
-      if (dino && bonus) {
-        const dinoRect = dino.getBoundingClientRect()
-        const bonusRect = bonus.getBoundingClientRect()
+        const cactusElement = cactusRefs.current[cactus.id]
+        if (!cactusElement) return
+
+        const cactusRect = cactusElement.getBoundingClientRect()
         const overlap = !(
-          dinoRect.right < bonusRect.left ||
-          dinoRect.left > bonusRect.right ||
-          dinoRect.bottom < bonusRect.top ||
-          dinoRect.top > bonusRect.bottom
+          dinoRect.right - 10 < cactusRect.left + 10 ||
+          dinoRect.left + 10 > cactusRect.right - 10 ||
+          dinoRect.bottom - 5 < cactusRect.top + 10 ||
+          dinoRect.top + 10 > cactusRect.bottom - 5
         )
-        // Collecte du BONUS = +4bonus et 1 vie
-        if (overlap && !bonus.classList.contains('collected')) {
-          // Empêche nouvelle collision
-          bonus.classList.add('collected')
-          // Déclenche l'animation de collecte
-          bonus.classList.add('collected-animation')
-          void bonus.offsetWidth // force le reflow
 
-          // Joue le son et traite le gain
-          bonusSound.current?.play()
-          setBonusCount((b) => {
-            const newCount = b + 1
-            if (newCount >= 4) {
-              setLives((l) => l + 1)
-              lifeSound.current?.play()
-              setShowLifeGain(true)
-              setTimeout(() => setShowLifeGain(false), 5000) //meme durée sur animation-ping
-              return 0
-            }
-            return newCount
-          })
-          // Nettoyage après l'animation
-          setTimeout(() => {
-            bonus.classList.remove('collected-animation')
-            bonus.classList.remove('collected')
-          }, 2500) // doit correspondre à la durée de l'animation CSS
+        if (!overlap) return
+
+        collisionSound.current?.play().catch(() => undefined)
+        recentlyHitCactus.current.add(cactus.id)
+        registerTimeout(() => recentlyHitCactus.current.delete(cactus.id), 1500)
+
+        setShowLifePerte(true)
+        registerTimeout(() => setShowLifePerte(false), 1500)
+
+        if (livesRef.current > 1) {
+          livesRef.current -= 1
+          setLives(livesRef.current)
+        } else {
+          livesRef.current = 0
+          setLives(0)
+          endGame()
         }
-      }
-    }, 50)
-    return () => clearInterval(interval)
-  }, [isStarted, isGameOver, lives, score, cactusList])
+      })
 
-  //-------------------------------------------------------------------//
-  //MISE EN PLACE DES ELEMENTS
+      if (!showBonus || bonusCollected || !bonusRef.current) return
+
+      const bonusRect = bonusRef.current.getBoundingClientRect()
+      const overlap = !(
+        dinoRect.right < bonusRect.left ||
+        dinoRect.left > bonusRect.right ||
+        dinoRect.bottom < bonusRect.top ||
+        dinoRect.top > bonusRect.bottom
+      )
+
+      if (!overlap) return
+
+      setBonusCollected(true)
+      bonusSound.current?.play().catch(() => undefined)
+      setBonusCount((previous) => {
+        const newCount = previous + 1
+        if (newCount >= 4) {
+          livesRef.current += 1
+          setLives(livesRef.current)
+          lifeSound.current?.play().catch(() => undefined)
+          setShowLifeGain(true)
+          registerTimeout(() => setShowLifeGain(false), 1500)
+          return 0
+        }
+        return newCount
+      })
+      registerTimeout(() => {
+        setBonusCollected(false)
+        setShowBonus(false)
+        setBonusLeft(100)
+        setBonusTop(54 + Math.random() * 2)
+        registerTimeout(() => setShowBonus(true), 3000)
+      }, 600)
+    }, 50)
+
+    return () => clearInterval(interval)
+  }, [
+    bonusCollected,
+    cactusList,
+    endGame,
+    isGameOver,
+    isStarted,
+    registerTimeout,
+    showBonus,
+  ])
+
+  const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    if ((event.target as HTMLElement).closest('button')) return
+
+    if (!isStarted || isGameOver) {
+      startGame()
+      return
+    }
+
+    event.preventDefault()
+    handleJump()
+  }
+
   return (
-    /* BACKGROUND */
     <div
-      className="relative w-full max-w-md h-80 bg-white border shadow overflow-hidden mx-auto"
+      className="relative mx-auto h-80 w-full max-w-md overflow-hidden border bg-white shadow"
       style={{
         backgroundImage: 'url("/game/background-day.png")',
+        touchAction: 'manipulation',
       }}
-      /*onClick={() => {
-        if (isGameOver) {
-          setIsGameOver(false)
-          setIsStarted(true)
-          setScore(0)
-          setLives(1)
-          setBonusCount(0)
-        } else if (!isStarted) {
-          setIsStarted(true)
-        } else {
-          handleJump()
-        }
-      }}
-      onTouchStart={() => {
-        if (isGameOver) {
-          setIsGameOver(false)
-          setIsStarted(true)
-          setScore(0)
-          setLives(1)
-          setBonusCount(0)
-        } else if (!isStarted) {
-          setIsStarted(true)
-        } else {
-          handleJump()
-        }
-      }}*/
+      onPointerDown={handlePointerDown}
+      role="application"
+      aria-label="Jeu de gyroroue"
     >
       {!isStarted && !isGameOver && (
-        <div className="absolute inset-0 flex items-center justify-center text-gray-700 text-xl z-10 bg-white/80">
+        <div className="absolute inset-0 z-10 flex items-center justify-center bg-white/80 text-xl text-gray-700">
           <button
-            onClick={() => {
-              setIsGameOver(false)
-              setIsStarted(true)
-              setScore(0)
-              setLives(1)
-              setBonusCount(0)
-            }}
-            className="px-4 py-2 bg-gray-600 text-white rounded hover:bg-yellow-600"
+            onClick={startGame}
+            className="rounded bg-gray-600 px-4 py-2 text-white hover:bg-yellow-600"
           >
             Démarrer
           </button>
-          <p className="absolute bottom-1 items-center text-xs font-bold text-black">
-            Appuie sur Espace pour sauter
+          <p className="absolute bottom-1 text-xs font-bold text-black">
+            Appuie sur Espace ou Entrée pour sauter
           </p>
         </div>
       )}
+
       {isGameOver && (
-        <div className="absolute inset-0 z-10 bg-white/90 flex flex-col items-center justify-center space-y-4">
-          <Image src={ImageGameOver} alt="Game Over" className="w-40 h-auto" />
+        <div className="absolute inset-0 z-10 flex flex-col items-center justify-center space-y-4 bg-white/90">
+          <Image src={ImageGameOver} alt="Game Over" className="h-auto w-40" />
           <div className="flex space-x-4">
             <button
-              onClick={() => {
-                setIsGameOver(false)
-                setIsStarted(true)
-                setScore(0)
-                setLives(1)
-                setBonusCount(0)
-              }}
-              className="px-4 py-2 bg-teal-600 text-white rounded hover:bg-yellow-600"
+              onClick={startGame}
+              className="rounded bg-teal-700 px-4 py-2 text-white hover:bg-teal-600"
             >
-              Jouer
+              Rejouer
             </button>
             <button
               onClick={() => router.push('/mille-merci')}
-              className="px-4 py-2 bg-gray-600 text-white rounded hover:bg-yellow-600"
+              className="rounded bg-gray-600 px-4 py-2 text-white hover:bg-rose-700"
             >
               Quitter
             </button>
-            <p className="absolute bottom-1 items-center text-xs font-bold text-black">
-              Appuie sur Espace pour sauter
-            </p>
           </div>
+          <p className="absolute bottom-1 text-xs font-bold text-black">
+            Appuie sur Espace ou Entrée pour rejouer
+          </p>
         </div>
       )}
+
       {showLifeGain && (
-        <div className="absolute top-10 left-1/2 transform -translate-x-1/2 text-red-600 text-xl font-bold animate-pingVIEMORT">
+        <div className="absolute left-1/2 top-10 -translate-x-1/2 text-xl font-bold text-red-600 animate-pingVIEMORT">
           +1 ❤️
         </div>
       )}
       {showLifePerte && (
-        <div className="absolute top-10 left-1/2 transform -translate-x-1/2 text-black text-xl font-bold animate-pingVIEMORT">
+        <div className="absolute left-1/2 top-10 -translate-x-1/2 text-xl font-bold text-black animate-pingVIEMORT">
           -1 💀
         </div>
       )}
 
-      {/* AFFICHAGE LIGNE DU HAUT : SCORE ET VIE */}
-      <div className="absolute top-1 left-2 text-sm font-bold text-black">
+      <div className="absolute left-2 top-1 text-sm font-bold text-black">
         Score: {score} | Record: {highScore}
       </div>
-      <div className="absolute top-1 right-2 text-sm font-bold text-black">
+      <div className="absolute right-2 top-1 text-sm font-bold text-black">
         Vies: {lives}
       </div>
-      <div className="absolute top-6 right-2 text-sm font-bold text-yellow-600">
+      <div className="absolute right-2 top-6 text-sm font-bold text-yellow-600">
         Bonus: {bonusCount} / 4
       </div>
 
       {/* LE WHEELER / DINO */}
       <div
         ref={dinoRef}
-        className={`absolute left-10 w-12 h-12 bg-no-repeat bg-contain transition-all duration-400 ${isJumping ? 'top-44' : 'top-56'} ${isStarted && !isGameOver ? 'animate-dino' : ''}`}
+        className={`absolute left-10 h-12 w-12 bg-contain bg-no-repeat transition-all duration-400 ${
+          isJumping ? 'top-44' : 'top-56'
+        } ${isStarted && !isGameOver ? 'animate-dino' : ''}`}
         style={{ backgroundImage: 'url("/game/wheelerBsS-sprite.png")' }}
       />
 
@@ -452,13 +416,13 @@ export default function RexEUC() {
       {cactusList.map((cactus) => (
         <div
           key={cactus.id}
-          ref={(el: HTMLDivElement | null) => {
-            cactusRefs.current[cactus.id] = el
+          ref={(element) => {
+            cactusRefs.current[cactus.id] = element
           }}
-          className="absolute bottom-4 w-16 h-16 bg-no-repeat bg-contain"
+          className="absolute bottom-4 h-16 w-16 bg-contain bg-no-repeat"
           style={{
+            left: `${cactus.left}%`,
             backgroundImage: 'url("/game/voiture.png")',
-            animation: `cactusMove ${getCactusSpeed()}s linear forwards`,
           }}
         />
       ))}
@@ -466,28 +430,25 @@ export default function RexEUC() {
       {/* BONUS */}
       {isStarted && !isGameOver && showBonus && (
         <div
-          key={bonusTop}
           ref={bonusRef}
-          className="absolute w-6 h-6 bg-no-repeat bg-contain animate-bonus"
+          className={`absolute h-6 w-6 bg-contain bg-no-repeat ${
+            bonusCollected ? 'collected-animation' : 'animate-bonus'
+          }`}
           style={{
+            left: `${bonusLeft}%`,
             top: `${bonusTop}%`,
             backgroundImage: 'url("/game/bonus.png")',
-          }}
-          onAnimationEnd={(e) => {
-            if (e.animationName === 'BONUSmove') {
-              setShowBonus(false)
-            }
           }}
         />
       )}
 
       {/* LE SOL */}
       <div
-        className="absolute bottom-0 w-full h-12 ground-animate"
+        className="absolute bottom-0 h-12 w-full ground-animate"
         style={{
           backgroundImage: 'url("/game/ground-sprite.png")',
-          backgroundSize: 'cover', // ou 'contain' selon l'effet souhaité
-          backgroundRepeat: 'repeat-x', // Répéter horizontalement si le sol est plus petit que la largeur de l'écran
+          backgroundSize: 'cover',
+          backgroundRepeat: 'repeat-x',
         }}
       />
 

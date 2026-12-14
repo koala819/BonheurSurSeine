@@ -189,20 +189,17 @@ export default function RatingStars2() {
       )}
 
       <Button
-        style={{
-          backgroundColor: '#0ea5e9',
-          color: 'white',
-        }}
-        variant="flat"
+        variant="solid"
+        radius="md"
         onPress={() => sendRating(5)}
-        className="mb-3"
+        className="mb-3 !bg-sky-500 px-5 font-semibold !text-white shadow-sm shadow-sky-950/20 transition-all duration-200 hover:-translate-y-[1px] hover:!bg-sky-600 hover:shadow-md motion-reduce:transform-none motion-reduce:transition-none dark:!bg-sky-500 dark:hover:!bg-sky-400"
       >
         Envoyer
       </Button>
 
       {/* ------------------------------------------------------ */}
       {/* Historique */}
-      <div className="items-center flex flex-col md:flex-row w-full max-w-3xl rounded-lg border-2 border-cyan-500 relative p-3 space-x-1 gap-3 bg-blue-100 dark:bg-slate-700">
+      <div className="items-center flex flex-col md:flex-row w-full max-w-3xl rounded-lg border-2 border-slate-500 relative p-3 space-x-1 gap-3 bg-slate-100 dark:bg-slate-700">
         {/* Slider commentaires */}
         <div className="w-full space-y-0 px-4 mb-4">
           <Slider ref={sliderRef} {...sliderSettings}>
@@ -224,17 +221,14 @@ export default function RatingStars2() {
       {/* ------------------- Bouton ------------------- */}
       <div className="m-1 flex justify-center">
         <Button
-          style={{
-            backgroundColor: '#0ea5e9',
-            color: 'white',
-          }}
-          variant="flat"
+          variant="solid"
+          radius="md"
           onPress={() => setIsModalOpen(true)}
+          className="!bg-sky-500 px-5 font-semibold !text-white shadow-sm shadow-sky-950/20 transition-all duration-200 hover:-translate-y-[1px] hover:!bg-sky-600 hover:shadow-md dark:!bg-sky-500 dark:hover:!bg-sky-400"
         >
           Voir tous les messages ({count})
         </Button>
       </div>
-
       {/* ----Phrase supprimée pour pas attirer l'attention : mise dans mentions légales ---- */}
       {/*<div className="text-left text-gray-500 dark:text-gray-300 text-xs">
         Les propos haineux, discriminatoires ou offensants seront supprimés sans
