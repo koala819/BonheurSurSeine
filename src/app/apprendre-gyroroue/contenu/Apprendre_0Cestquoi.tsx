@@ -62,12 +62,12 @@ const Apprendre0 = () => {
       {/*---------------------------------------------------------*/}
       {/* ----------------- Comment ça fonctionne --------------- */}
       {/*---------------------------------------------------------*/}
-      <div className="apprendre-gyroroue__accordion-wrapper">
+      <div className="mx-2 my-1 rounded-xl bg-gradient-to-br from-indigo-50 via-blue-100 to-sky-100 shadow-md transition-shadow duration-200 ease-out hover:shadow-lg dark:from-slate-900 dark:via-sky-950 dark:to-indigo-950 dark:shadow-sky-950">
         <Accordion
           variant="light"
           className="px-0"
           itemClasses={{
-            base: 'group apprendre-gyroroue__accordion-item',
+            base: 'rounded-xl border border-gray-200 bg-gradient-to-br from-indigo-50 via-sky-100 to-blue-100 transition-[box-shadow,transform,border-color] duration-200 ease-out hover:-translate-y-[1px] hover:border-sky-700 hover:shadow-lg motion-reduce:transform-none motion-reduce:transition-none dark:border-gray-600 dark:from-slate-800 dark:via-sky-900 dark:to-indigo-900 dark:hover:border-sky-600',
           }}
         >
           <AccordionItem
@@ -104,11 +104,11 @@ const Apprendre0 = () => {
                   Sans guidon ni freins mécaniques, la gyroroue se limite à
                   l&apos;essentiel&nbsp;: une roue, un moteur, une batterie et
                   quelques capteurs. <br />
-                  La roue suit naturellement les mouvements et se pilote{' '}
+                  La roue se dirige{' '}
                   <strong className="text-blue-700 dark:text-blue-300">
                     uniquement avec le corps
-                  </strong>
-                  .
+                  </strong>{' '}
+                  et suit naturellement les mouvements du pilote.
                 </p>
                 <ul className="list-none space-y-1 p-0 mb-4">
                   <li className="flex items-start mb-0 ">
@@ -159,6 +159,15 @@ const Apprendre0 = () => {
                     </div>
                   </li>
                 </ul>
+                <p className="mb-3">
+                  Si cela demande un petit temps d&apos;adaptation au début, les
+                  gestes deviennent peu à peu instinctifs&nbsp;: on ne pilote
+                  plus la roue,{' '}
+                  <strong className="text-blue-700 dark:text-blue-300">
+                    on fait corps avec elle
+                  </strong>
+                  .
+                </p>
               </div>
 
               {/* ------------------ Vidéo ------------------ */}
@@ -184,12 +193,12 @@ const Apprendre0 = () => {
       {/*---------------------------------------------------------*/}
       {/* ---------------  Pourquoi ça tient debout ------------- */}
       {/*---------------------------------------------------------*/}
-      <div className="apprendre-gyroroue__accordion-wrapper">
+      <div className="mx-2 my-1 rounded-xl bg-gradient-to-br from-indigo-50 via-blue-100 to-sky-100 shadow-md transition-shadow duration-200 ease-out hover:shadow-lg dark:from-slate-900 dark:via-sky-950 dark:to-indigo-950 dark:shadow-sky-950">
         <Accordion
           variant="light"
           className="px-0"
           itemClasses={{
-            base: 'group apprendre-gyroroue__accordion-item',
+            base: 'rounded-xl border border-gray-200 bg-gradient-to-br from-indigo-50 via-sky-100 to-blue-100 transition-[box-shadow,transform,border-color] duration-200 ease-out hover:-translate-y-[1px] hover:border-sky-700 hover:shadow-lg motion-reduce:transform-none motion-reduce:transition-none dark:border-gray-600 dark:from-slate-800 dark:via-sky-900 dark:to-indigo-900 dark:hover:border-sky-600',
           }}
         >
           <AccordionItem
@@ -253,12 +262,12 @@ const Apprendre0 = () => {
       {/*---------------------------------------------------------*/}
       {/* -----------------  Et c'est compliqué   --------------- */}
       {/*---------------------------------------------------------*/}
-      <div className="apprendre-gyroroue__accordion-wrapper">
+      <div className="mx-2 my-1 rounded-xl bg-gradient-to-br from-indigo-50 via-blue-100 to-sky-100 shadow-md transition-shadow duration-200 ease-out hover:shadow-lg dark:from-slate-900 dark:via-sky-950 dark:to-indigo-950 dark:shadow-sky-950">
         <Accordion
           variant="light"
           className="px-0"
           itemClasses={{
-            base: 'group apprendre-gyroroue__accordion-item',
+            base: 'rounded-xl border border-gray-200 bg-gradient-to-br from-indigo-50 via-sky-100 to-blue-100 transition-[box-shadow,transform,border-color] duration-200 ease-out hover:-translate-y-[1px] hover:border-sky-700 hover:shadow-lg motion-reduce:transform-none motion-reduce:transition-none dark:border-gray-600 dark:from-slate-800 dark:via-sky-900 dark:to-indigo-900 dark:hover:border-sky-600',
           }}
         >
           <AccordionItem

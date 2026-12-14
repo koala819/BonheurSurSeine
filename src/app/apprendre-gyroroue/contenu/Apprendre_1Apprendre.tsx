@@ -106,7 +106,7 @@ const Apprendre1 = () => {
       {/*              BLOC CONSEIL                  */}
       {/*--------------------------------------------*/}
       <div className="my-4" id="conseils">
-        <div className="apprendre-gyroroue__conseils-block my-0 p-4">
+        <div className="rounded-lg border border-sky-200/80 bg-gradient-to-br from-sky-50 via-blue-100 to-cyan-100 p-4 shadow-md shadow-sky-950/5 transition-[box-shadow,transform] duration-200 ease-out hover:shadow-lg motion-reduce:transform-none motion-reduce:transition-none dark:border-slate-700/80 dark:from-slate-900 dark:via-slate-900 dark:to-sky-950/70 dark:shadow-black/35 md:mx-2">
           <h4 className="mt-0 mb-2 text-xl font-bold">
             💡 7 conseils à retenir&nbsp;:
           </h4>
@@ -144,7 +144,10 @@ const Apprendre1 = () => {
                 text: "Avancer et tourner, c'est un début. Mais pour vraiment maîtriser ta roue, il faut aussi savoir freiner, éviter, et rester stable en toutes conditions.",
               },
             ].map(({ title, icon, text }, i) => (
-              <div key={i} className="apprendre-gyroroue__conseil-card">
+              <div
+                key={i}
+                className="flex h-full flex-col rounded-xl border border-blue-200/70 bg-gradient-to-br from-white via-blue-50 to-blue-100 p-4 text-left shadow shadow-blue-950/5 transition-[box-shadow,transform] duration-200 ease-out hover:-translate-y-0.5 hover:border-blue-400/70 hover:shadow-lg hover:shadow-blue-950/10 motion-reduce:transform-none motion-reduce:transition-none dark:border-sky-400/25 dark:from-slate-800/95 dark:via-slate-800 dark:to-blue-950/60 dark:shadow-black/30 dark:hover:border-sky-400/45 dark:hover:shadow-black/50"
+              >
                 <h5 className="text-lg font-semibold mb-2">
                   {icon} {title}
                 </h5>
@@ -154,7 +157,7 @@ const Apprendre1 = () => {
               </div>
             ))}
             {/* -- Tuto : placé DANS la même grid et qui occupe toute la largeur -- */}
-            <div className="apprendre-gyroroue__conseil-card col-span-1 sm:col-span-2 lg:col-span-3">
+            <div className="flex h-full flex-col rounded-xl border border-blue-200/70 bg-gradient-to-br from-white via-blue-50 to-blue-100 p-4 text-left shadow shadow-blue-950/5 transition-[box-shadow,transform] duration-200 ease-out hover:-translate-y-0.5 hover:border-blue-400/70 hover:shadow-lg hover:shadow-blue-950/10 motion-reduce:transform-none motion-reduce:transition-none dark:border-sky-400/25 dark:from-slate-800/95 dark:via-slate-800 dark:to-blue-950/60 dark:shadow-black/30 dark:hover:border-sky-400/45 dark:hover:shadow-black/50 sm:col-span-2 lg:col-span-3">
               <h5 className="text-lg font-semibold mb-2">
                 🎥 Les « Tutos de la semaine »
               </h5>
@@ -168,8 +171,11 @@ const Apprendre1 = () => {
                 >
                   vidéos d&apos;Hirsute (Damien Gaumet)
                 </a>{' '}
-                sont idéales pour progresser (absolument génial qu&apos;on soit{' '}
-                <b>débutant</b> ou <b>confirmé</b>
+                sont idéales pour progresser et se perfectionner (absolument
+                génial qu&apos;on soit{' '}
+                <strong className="text-blue-700 dark:text-blue-300">
+                  débutant ou confirmé
+                </strong>
                 ).
               </p>
             </div>
