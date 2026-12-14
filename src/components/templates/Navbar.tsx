@@ -258,7 +258,7 @@ export function Top() {
         {/* Navigation desktop */}
         <nav
           aria-label="Navigation principale"
-          className="hidden h-full items-center lg:flex lg:gap-1"
+          className="hidden h-full items-center md:flex md:gap-0.5 lg:gap-1"
         >
           {navigationGroups.map((group) => {
             const active = isGroupActive(path, group)
@@ -335,7 +335,7 @@ export function Top() {
             asChild
             variant="outline"
             size="icon"
-            className="hidden border-white/70 bg-white/90 text-sky-900 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-text-link hover:bg-text-link/10 hover:shadow-md focus-visible:ring-text-link dark:border-sky-700 dark:bg-slate-800 dark:text-white dark:hover:border-orange-800 dark:hover:bg-slate-700 lg:inline-flex motion-reduce:transform-none motion-reduce:transition-none"
+            className="hidden border-white/70 bg-white/90 text-sky-900 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-text-link hover:bg-text-link/10 hover:shadow-md focus-visible:ring-text-link dark:border-sky-700 dark:bg-slate-800 dark:text-white dark:hover:border-orange-800 dark:hover:bg-slate-700 md:inline-flex motion-reduce:transform-none motion-reduce:transition-none"
           >
             <Link href="/plan-du-site" aria-label="Recherche" title="Recherche">
               <Search aria-hidden="true" className="h-5 w-5" />
@@ -347,7 +347,7 @@ export function Top() {
             aria-label={isMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
             aria-expanded={isMenuOpen}
             aria-controls="mobile-navigation"
-            className="inline-flex rounded-xl p-2 text-white transition-colors duration-150 hover:bg-white/10 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-text-link dark:focus-visible:outline-orange-600 lg:hidden motion-reduce:transform-none motion-reduce:transition-none"
+            className="inline-flex rounded-xl p-2 text-white transition-colors duration-150 hover:bg-white/10 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-text-link dark:focus-visible:outline-orange-600 md:hidden motion-reduce:transform-none motion-reduce:transition-none"
             onClick={() => {
               setIsMenuOpen((isOpen) => !isOpen)
               setOpenMobileGroup(null)
@@ -379,8 +379,7 @@ export function Top() {
         id="mobile-navigation"
         aria-label="Navigation mobile"
         aria-hidden={!isMenuOpen}
-        inert={!isMenuOpen}
-        className={`absolute left-0 right-0 top-full z-50 max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-white/25 bg-gradient-to-b from-sky-600 to-sky-700 px-4 pb-4 pt-3 shadow-xl shadow-slate-950/20 backdrop-blur-md transition-[opacity,transform] duration-250 ease-out dark:border-white/10 dark:from-sky-950 dark:to-slate-950 dark:shadow-black/40 md:max-h-[calc(100dvh-5rem)] lg:hidden motion-reduce:transition-none ${
+        className={`absolute left-0 right-0 top-full z-50 max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-white/25 bg-gradient-to-b from-sky-600 to-sky-700 px-4 pb-4 pt-3 shadow-xl shadow-slate-950/20 backdrop-blur-md transition-[opacity,transform] duration-250 ease-out dark:border-white/10 dark:from-sky-950 dark:to-slate-950 dark:shadow-black/40 md:hidden motion-reduce:transition-none ${
           isMenuOpen
             ? 'translate-y-0 opacity-100'
             : 'pointer-events-none -translate-y-2 opacity-0'
@@ -422,7 +421,6 @@ export function Top() {
               <div
                 id={menuId}
                 aria-hidden={!expanded}
-                inert={!expanded}
                 className={`grid transition-[grid-template-rows,opacity] duration-250 ease-out motion-reduce:transition-none ${
                   expanded
                     ? 'grid-rows-[1fr] opacity-100'
