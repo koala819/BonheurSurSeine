@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
+import Link from 'next/link'
 
 import image_idées from '@/public/5.boite-a-idées/boite-a-idees-illustration(light).jpg'
 import { BoiteAIdees } from '@/src/app/boite-a-idees/contenu/Boite_à_Idées'
@@ -21,15 +22,30 @@ export default function Page() {
       <header className="mx-auto max-w-5xl text-left">
         <div className="w-full items-center gap-2 md:gap-10 grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(220px,0.65fr)] ">
           <div>
-            <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-cyan-800 dark:text-cyan-300">
+            <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-cyan-700 dark:text-cyan-400">
               Participe à la vie de la chaîne
             </p>
             <h1>Boîte à idées</h1>
             <p className="max-w-2xl">
               Quel sujet aimerais-tu voir en vidéo&nbsp;? <br />
-              Propose ton idée et/ou vote pour les thèmes qui
-              t&apos;intéressent. Les propositions qui obtiennent le plus de
-              votes pourront se transformer en vidéo Bonheur Sur Seine.
+              <strong className="text-cyan-700 dark:text-cyan-400">
+                Propose ton idée
+              </strong>{' '}
+              et/ou{' '}
+              <strong className="text-cyan-700 dark:text-cyan-400">
+                vote pour les thèmes
+              </strong>{' '}
+              qui t&apos;intéressent. Les propositions qui obtiennent le plus de
+              votes pourront se transformer{' '}
+              <Link
+                href="/videos-youtube"
+                target="_blank"
+                className="underline font-bold decoration-cyan-300 underline-offset-2 hover:text-cyan-500 dark:hover:text-cyan-400
+             text-cyan-700 dark:text-cyan-400"
+              >
+                en vidéo Bonheur Sur Seine
+              </Link>
+              .
             </p>
           </div>
           <Image

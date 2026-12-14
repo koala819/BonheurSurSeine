@@ -153,7 +153,7 @@ export function BoiteAIdees() {
       {/*--------------------------------*/}
       {/*   FORMULAIRE DE PROPOSITION    */}
       {/*--------------------------------*/}
-      <div className="w-full max-w-4xl rounded-lg border border-gray-100 bg-white p-4 shadow-md shadow-gray-400 transition-[box-shadow,border-color] duration-300 hover:border-sky-700 hover:shadow-lg dark:border-cyan-800 dark:bg-cyan-900/40 dark:shadow-neutral-900 dark:hover:border-sky-600 dark:hover:shadow-neutral-950">
+      <div className="w-full max-w-4xl rounded-lg border border-gray-100 bg-white p-4 shadow-md shadow-gray-400 transition-[box-shadow,border-color] duration-300 hover:border-cyan-700 hover:shadow-lg dark:border-cyan-800 dark:bg-cyan-900/40 dark:shadow-neutral-900 dark:hover:border-cyan-600 dark:hover:shadow-neutral-950">
         <form
           className="space-y-4 scroll-mt-36"
           onSubmit={submitSuggestion}
