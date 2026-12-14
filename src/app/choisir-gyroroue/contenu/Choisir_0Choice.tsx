@@ -21,22 +21,29 @@ const Choice = () => {
             a ses qualités et ses limites, et excelle dans un usage précis.
           </p>
           <p className="">
-            <strong className="text-blue-800 dark:text-blue-300">
-              L&apos;important, c&apos;est de choisir une roue vraiment adaptée
-              à son utilisation
+            <strong className="text-indigo-800 dark:text-indigo-300">
+              L&apos;important, c&apos;est de choisir une roue <u>vraiment</u>{' '}
+              adaptée à son utilisation
             </strong>
             .
           </p>
           <p className="">
-            Ton choix dépendra de ta situation, de ton <strong>usage</strong>,
-            mais aussi de ta sensibilité, de ton style de conduite et
-            d&apos;autres <strong>critères personnels</strong>.
+            Ton choix dépendra de ta situation, de ton{' '}
+            <strong className="text-indigo-800 dark:text-indigo-300">
+              usage
+            </strong>
+            , mais aussi de ta sensibilité, de ton style de conduite et
+            d&apos;autres{' '}
+            <strong className="text-indigo-800 dark:text-indigo-300">
+              critères personnels
+            </strong>
+            .
           </p>
           <div>
-            <div className="choisir-gyroroue__intro-callout">
+            <div className="mt-4 space-y-1 rounded-2xl bg-gradient-to-br from-indigo-50 via-blue-100 to-indigo-100 p-6 text-center shadow-md transition-[box-shadow,transform] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg motion-reduce:transform-none motion-reduce:transition-none dark:from-indigo-950 dark:via-slate-900 dark:to-blue-950 md:ml-2 md:mr-2 md:mt-0">
               <p>
                 ➡️ J&apos;invite chacun, quand il le peut, à{' '}
-                <strong className="text-blue-800 dark:text-blue-300">
+                <strong className="text-indigo-800 dark:text-indigo-300">
                   tester les roues pour se faire son propre avis
                 </strong>
                 .
