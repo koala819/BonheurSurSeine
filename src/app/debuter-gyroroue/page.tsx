@@ -6,6 +6,7 @@ import {
   ShieldCheck,
   Wrench,
 } from 'lucide-react'
+
 import type { Metadata } from 'next'
 import Image from 'next/image'
 
@@ -91,7 +92,7 @@ export default function Page() {
           <div id="debuter-p6-sommaire" className="scroll-mt-24">
             <TitrePageHeader
               eyebrow="Les premiers pas"
-              eyebrowColor="emerald"
+              eyebrowColor="green"
               title="L’essentiel pour bien démarrer"
             />
             <p className="mx-auto max-w-5xl"></p>
@@ -102,24 +103,24 @@ export default function Page() {
                 <div className="space-y-2 text-gray-800 dark:text-gray-200 leading-relaxed">
                   <p className="">
                     Cette page regroupe de manière synthétique les{' '}
-                    <strong className="text-emerald-800 dark:text-emerald-300">
+                    <strong className="text-green-700 dark:text-green-600">
                       bases indispensables{' '}
                     </strong>
                     pour bien débuter en roue électrique, et t&apos;offrir{' '}
-                    <strong className="text-emerald-800 dark:text-emerald-300">
+                    <strong className="text-green-700 dark:text-green-600">
                       tout ce qu&apos;il faut savoir
                     </strong>{' '}
                     pour commencer la gyroroue sereinement{' '}
-                    <strong className="text-emerald-800 dark:text-emerald-300">
+                    <strong className="text-green-700 dark:text-green-600">
                       en France
                     </strong>
                     .
                   </p>
 
-                  <div className="mt-4 space-y-1 rounded-2xl border border-emerald-100 bg-gradient-to-br from-emerald-50 via-white to-teal-50 p-4 text-left shadow-md transition-[box-shadow,border-color] duration-200 hover:border-emerald-200 hover:shadow-lg dark:border-emerald-800/60 dark:from-emerald-950/90 dark:via-slate-900 dark:to-teal-950/70 md:ml-2 md:mr-2 md:mt-0">
+                  <div className="mt-4 space-y-1 rounded-2xl border border-emerald-100 bg-gradient-to-br from-green-100 via-emerald-50 to-teal-50 p-4 text-left shadow-md transition-[box-shadow,border-color] duration-200 hover:border-emerald-200 hover:shadow-lg dark:border-emerald-800/60 dark:from-teal-950/90 dark:via-green-950 dark:to-emerald-950 md:ml-2 md:mr-2 md:mt-0">
                     <p>
                       ➡️{' '}
-                      <strong className="text-emerald-800 dark:text-emerald-300">
+                      <strong className="text-green-700 dark:text-green-600">
                         6 thèmes{' '}
                         <i>
                           <u>incontournables</u>
@@ -127,7 +128,7 @@ export default function Page() {
                       </strong>{' '}
                       à lire attentivement pour éviter les erreurs des débutants
                       : prise en main, réglages, équipements, sécurité,
-                      l&apos;assurance...
+                      assurance...
                     </p>
                   </div>
                 </div>
@@ -144,8 +145,8 @@ export default function Page() {
                     placeholder="blur"
                   />
                   <div
-                    className="absolute bottom-2 left-1/2 -translate-x-1/2 bg-gradient-to-br from-emerald-800 via-emerald-700 to-teal-700
-              dark:from-emerald-900 dark:via-slate-800 dark:to-teal-900 text-white px-2 py-2 rounded-xl shadow-md max-w-lg text-center min-w-max text-xs sm:text-sm font-bold"
+                    className="absolute bottom-2 left-1/2 -translate-x-1/2 bg-gradient-to-br from-green-700 via-emerald-700 to-teal-700
+              dark:from-teal-900 dark:via-green-900 dark:to-emerald-900 text-white px-2 py-2 rounded-xl shadow-md max-w-lg text-center min-w-max text-xs sm:text-sm font-bold"
                   >
                     🩵 &laquo;&nbsp;Le Bonheur de rouler… c&apos;est se mettre
                     <br />
@@ -155,7 +156,7 @@ export default function Page() {
                 </div>
               </div>
               <div className="max-w-6xl mx-auto">
-                <p className="mx-auto mb-3 mt-8 text-xs font-extrabold uppercase tracking-[0.08em] text-emerald-700 dark:text-emerald-300">
+                <p className="mx-auto mb-3 mt-8 text-xs font-extrabold uppercase tracking-[0.08em] text-slate-700 dark:text-slate-300">
                   À explorer à ton rythme
                 </p>{' '}
               </div>
@@ -163,7 +164,10 @@ export default function Page() {
           </div>
         }
         conclusion={
-          <div className="mt-4 space-y-1 rounded-2xl border border-emerald-100 bg-gradient-to-br from-emerald-50 via-white to-teal-50 p-4 text-left shadow-md transition-[box-shadow,border-color] duration-200 hover:border-emerald-200 hover:shadow-lg dark:border-emerald-800/60 dark:from-emerald-950/90 dark:via-slate-900 dark:to-teal-950/70">
+          <div
+            key="conclusion"
+            className="mt-4 space-y-1 rounded-2xl border border-emerald-100 bg-gradient-to-br from-emerald-50 via-white to-teal-50 p-4 text-left shadow-md transition-[box-shadow,border-color] duration-200 hover:border-emerald-200 hover:shadow-lg dark:border-emerald-800/60 dark:from-emerald-950/90 dark:via-slate-900 dark:to-teal-950/70"
+          >
             <h3>
               🥰 Et si tu croises un autre passionné,{' '}
               <strong>n&apos;oublie pas de le saluer&nbsp;!</strong>
