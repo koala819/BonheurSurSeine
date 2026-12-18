@@ -59,7 +59,7 @@ const Bonsens = () => {
           Respecte{' '}
           <a
             href="#code"
-            className="link-style font-bold text-teal-800 dark:text-teal-400"
+            className="underline font-bold text-teal-800 dark:text-teal-400 hover:text-teal-700 dark:hover:text-teal-300"
           >
             <i>le code de la route</i>
           </a>{' '}
@@ -107,7 +107,7 @@ const Bonsens = () => {
           <strong>«&nbsp;d&apos;homéostasie du risque&nbsp;»</strong> (cf.{' '}
           <Link
             href="/le-petit-dico-bonheur"
-            className="link-style hover:text-cyan-700 dark:hover:text-cyan-200"
+            className="underline hover:text-teal-700 dark:hover:text-teal-300"
           >
             Le P&apos;tit Dico du Bonheur
           </Link>
@@ -146,7 +146,14 @@ const Bonsens = () => {
               <strong className="text-teal-800 dark:text-teal-400">
                 vivement recommandé{' '}
               </strong>
-              (sans pourtant être obligatoire).
+              (sans pourtant être obligatoire, cf.{' '}
+              <a
+                href="#code"
+                className="underline font-semibold text-teal-800 dark:text-teal-400 hover:text-teal-700 dark:hover:text-teal-300"
+              >
+                le code de la route
+              </a>
+              ).
             </li>
             <li className="">
               <strong className="text-teal-800 dark:text-teal-400">
@@ -173,7 +180,7 @@ const Bonsens = () => {
               (cf.{' '}
               <a
                 href="#code"
-                className="link-style font-semibold text-teal-800 dark:text-teal-400"
+                className="underline font-semibold text-teal-800 dark:text-teal-400 hover:text-teal-700 dark:hover:text-teal-300"
               >
                 le code de la route
               </a>
@@ -192,7 +199,7 @@ const Bonsens = () => {
               lorsque la visibilité est insuffisante (cf.{' '}
               <a
                 href="#code"
-                className="link-style font-semibold text-teal-800 dark:text-teal-400"
+                className="underline font-semibold text-teal-800 dark:text-teal-400 hover:text-teal-700 dark:hover:text-teal-300"
               >
                 le code de la route
               </a>
@@ -252,7 +259,7 @@ const Bonsens = () => {
           (cf.{' '}
           <Link
             href="/le-petit-dico-bonheur"
-            className="link-style hover:text-cyan-700 dark:hover:text-cyan-200"
+            className="underline hover:text-teal-700 dark:hover:text-teal-300"
           >
             Le P&apos;tit Dico du Bonheur
           </Link>
@@ -281,7 +288,7 @@ const Bonsens = () => {
           href={'https://www.patreon.com/c/BonheursurSeine'}
           passHref
           target="_blank"
-          className="link-style"
+          className="underline hover:text-teal-700 dark:hover:text-teal-300"
         >
           Bonheur Sur Seine
         </Link>{' '}
@@ -290,7 +297,7 @@ const Bonsens = () => {
           href={'https://linktr.ee/fabien.wheel'}
           passHref
           target="_blank"
-          className="link-style"
+          className="underline hover:text-teal-700 dark:hover:text-teal-300"
         >
           Fabien.Wheel
         </Link>

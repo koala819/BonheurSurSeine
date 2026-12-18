@@ -28,17 +28,17 @@ const colors: Record<
   Record<'accent' | 'icon' | 'banner' | 'hover', string>
 > = {
   deballage: {
-    accent: 'from-blue-500 to-cyan-400',
-    icon: 'bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300',
+    accent: 'from-green-500 to-green-400',
+    icon: 'bg-green-200 text-green-900 dark:bg-green-900 dark:text-green-300',
     banner:
-      'from-blue-50 via-sky-50 to-cyan-100 dark:from-slate-900 dark:via-blue-950 dark:to-cyan-950',
-    hover: 'hover:border-blue-500 dark:hover:border-blue-500',
+      'from-green-100 via-teal-100 to-green-200 dark:from-slate-900 dark:via-green-950 dark:to-green-950',
+    hover: 'hover:border-green-500 dark:hover:border-green-500',
   },
   bonsens: {
     accent: 'from-teal-500 to-cyan-400',
     icon: 'bg-teal-100 text-teal-800 dark:bg-teal-950 dark:text-teal-300',
     banner:
-      'from-teal-50 via-cyan-50 to-teal-100 dark:from-slate-900 dark:via-teal-950 dark:to-cyan-950',
+      'from-teal-100 via-cyan-50 to-teal-200/50 dark:from-slate-900 dark:via-teal-950 dark:to-cyan-950',
     hover: 'hover:border-teal-500 dark:hover:border-teal-500',
   },
   assurance: {
@@ -49,11 +49,11 @@ const colors: Record<
     hover: 'hover:border-rose-500 dark:hover:border-rose-500',
   },
   code: {
-    accent: 'from-slate-500 to-sky-500',
-    icon: 'bg-slate-200 text-slate-800 dark:bg-slate-700 dark:text-slate-100',
+    accent: 'from-stone-500 to-taupe-500',
+    icon: 'bg-stone-300 text-stone-800 dark:bg-stone-700 dark:text-stone-100',
     banner:
-      'from-slate-100 via-slate-50 to-sky-100 dark:from-slate-900 dark:via-slate-800 dark:to-sky-950',
-    hover: 'hover:border-slate-500 dark:hover:border-slate-500',
+      'from-taupe-200 via-stone-200 to-stone-200/80 dark:from-stone-900 dark:via-stone-800 dark:to-taupe-900',
+    hover: 'hover:border-stone-500 dark:hover:border-stone-500',
   },
   entretien: {
     accent: 'from-amber-600 to-orange-400',
@@ -63,16 +63,16 @@ const colors: Record<
     hover: 'hover:border-amber-600 dark:hover:border-amber-600',
   },
   asso: {
-    accent: 'from-indigo-500 to-blue-400',
-    icon: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300',
+    accent: 'from-violet-500 to-indigo-400',
+    icon: 'bg-violet-100 text-violet-800 dark:bg-violet-950 dark:text-violet-300',
     banner:
-      'from-indigo-50 via-blue-50 to-indigo-100 dark:from-slate-900 dark:via-indigo-950 dark:to-blue-950',
-    hover: 'hover:border-indigo-500 dark:hover:border-indigo-500',
+      'from-violet-50 via-indigo-50 to-violet-100 dark:from-slate-900 dark:via-violet-950 dark:to-indigo-950',
+    hover: 'hover:border-violet-500 dark:hover:border-violet-500',
   },
 }
 
 const linkStyle =
-  'rounded-lg font-bold text-emerald-800 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 dark:text-emerald-200'
+  'rounded-lg font-bold text-slate-800 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-700 dark:text-slate-200'
 
 export default function Navigation({
   chapters,
@@ -104,30 +104,32 @@ export default function Navigation({
               <li key={id} className="min-w-0">
                 <a
                   href={`#${id}`}
-                  className={`relative flex h-full min-h-24 items-start gap-[0.85rem] overflow-hidden rounded-[0.9rem] border border-slate-300 bg-white p-4 text-slate-900 shadow-sm transition duration-[180ms] hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-50 motion-reduce:transform-none motion-reduce:transition-none sm:min-h-36 sm:flex-col sm:gap-[0.7rem] sm:p-[1.2rem] ${colors[id].hover} ${lastVisited === id ? 'border-emerald-500 dark:border-emerald-500' : ''}`}
+                  className={`group flex h-full min-h-28 overflow-hidden rounded-lg border border-slate-300 bg-white text-slate-900 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-700 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-50 motion-reduce:transition-none ${colors[id].hover} ${lastVisited === id ? 'border-slate-500 dark:border-slate-500' : ''}`}
                 >
                   <span
-                    className={`absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r ${colors[id].accent}`}
-                  />
-                  <span
-                    className={`grid h-[2.8rem] w-[2.8rem] shrink-0 place-items-center rounded-[0.85rem] ${colors[id].icon}`}
+                    className={`grid w-16 shrink-0 place-items-center ${colors[id].icon}`}
                     aria-hidden="true"
                   >
                     {icon}
                   </span>
-                  <span className="flex min-w-0 flex-1 flex-col gap-[0.3rem]">
-                    <strong className="text-[1.3rem] font-[750] leading-[1.3]">
+                  <span className="flex min-w-0 flex-1 flex-col justify-center gap-[0.3rem] p-4">
+                    <strong className="text-lg font-bold leading-[1.3]">
                       {title}
                     </strong>
                     <span className="text-[0.85rem] leading-[1.45] text-slate-600 dark:text-slate-300">
                       {description}
                     </span>
                     {lastVisited === id && (
-                      <span className="text-xs font-bold text-emerald-700 dark:text-emerald-300">
+                      <span className="text-xs font-bold text-slate-700 dark:text-slate-300">
                         Dernier thème consulté
                       </span>
                     )}
                   </span>
+                  <ArrowRight
+                    size={18}
+                    aria-hidden="true"
+                    className="mr-3 self-center text-slate-600 transition-transform group-hover:translate-x-1 dark:text-slate-300 motion-reduce:transition-none motion-reduce:group-hover:transform-none"
+                  />
                 </a>
               </li>
             ))}
@@ -176,7 +178,7 @@ export default function Navigation({
                       }
                     }}
                   >
-                    <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-[0.35rem] rounded-lg text-[0.85rem] font-bold text-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 dark:text-emerald-200 max-[400px]:gap-1 max-[400px]:text-xs [&::-webkit-details-marker]:hidden">
+                    <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-[0.35rem] rounded-lg text-[0.85rem] font-bold text-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-700 dark:text-slate-200 max-[400px]:gap-1 max-[400px]:text-xs [&::-webkit-details-marker]:hidden">
                       Changer de thème
                       <ChevronDown
                         aria-hidden="true"
@@ -198,7 +200,7 @@ export default function Navigation({
                           key={item.id}
                           href={`#${item.id}`}
                           aria-current={item.id === id ? 'location' : undefined}
-                          className="flex min-h-0 items-center justify-end rounded-md py-[0.2rem] pl-[0.45rem] pr-[0.625rem] text-left text-sm font-normal leading-tight text-slate-800 hover:bg-emerald-50 hover:text-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700 aria-[current=location]:bg-emerald-50 aria-[current=location]:text-emerald-800 dark:text-slate-200 dark:hover:bg-emerald-900 dark:hover:text-emerald-100 dark:aria-[current=location]:bg-emerald-900 dark:aria-[current=location]:text-emerald-100"
+                          className="flex min-h-0 items-center justify-end rounded-md py-[0.2rem] pl-[0.45rem] pr-[0.625rem] text-left text-sm font-normal leading-tight text-slate-800 hover:bg-slate-50 hover:text-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-slate-700 aria-[current=location]:bg-slate-50 aria-[current=location]:text-slate-800 dark:text-slate-200 dark:hover:bg-slate-900 dark:hover:text-slate-100 dark:aria-[current=location]:bg-slate-900 dark:aria-[current=location]:text-slate-100"
                         >
                           {item.title}
                         </a>
@@ -263,7 +265,7 @@ export default function Navigation({
                   {shortcuts.return && (
                     <a
                       href="#debuter-p6-themes"
-                      className={`${linkStyle} fixed left-2 top-[4.5rem] z-40 inline-flex min-h-11 items-center gap-1 rounded-lg border border-emerald-200 bg-white px-3 shadow-md dark:border-emerald-800 dark:bg-slate-900 md:top-[5.5rem]`}
+                      className={`${linkStyle} fixed left-2 top-[4.5rem] z-40 inline-flex min-h-11 items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 shadow-md dark:border-slate-800 dark:bg-slate-900 md:top-[5.5rem]`}
                     >
                       <ArrowLeft aria-hidden="true" size={17} /> Tous les thèmes
                     </a>

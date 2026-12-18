@@ -3,8 +3,6 @@ import { FaAndroid, FaApple } from 'react-icons/fa'
 import Image from 'next/image'
 import Link from 'next/link'
 
-import styles from '../page.module.css'
-
 import powerpads from '@/public/3.debuter/Powerpads - Patton Beidou orange.jpg'
 import logo_app_begode from '@/public/3.debuter/marques/logo_app_begode.webp'
 import logo_app_darknessbot from '@/public/3.debuter/marques/logo_app_darknessbot.webp'
@@ -19,7 +17,7 @@ const Deballage = () => {
   return (
     <>
       {/*---------------------------------------------------------------------*/}
-      <div className="mb-6 mt-4 space-y-1 rounded-xl border border-blue-100 bg-gradient-to-br from-blue-50 via-sky-100 to-cyan-100 p-4 shadow-md transition-shadow duration-200 hover:shadow-lg dark:border-slate-700 dark:from-slate-900 dark:via-blue-950 dark:to-cyan-950 md:mt-0">
+      <div className="mb-6 mt-4 space-y-1 rounded-xl border border-green-100 bg-gradient-to-br from-green-50 via-emerald-100 to-teal-100 p-4 shadow-md transition-shadow duration-200 hover:shadow-lg dark:border-green-700 dark:from-green-900 dark:via-emerald-950 dark:to-teal-950 md:mt-0">
         <h4 className="mb-2">🎁 À la réception du carton :</h4>
         <div className="ml-1 space-y-3 pl-6">
           {[
@@ -46,10 +44,10 @@ const Deballage = () => {
           ].map(({ title, text }, i) => (
             <div
               key={i}
-              className="relative after:absolute after:bottom-[-22px] after:left-[-25px] after:top-[10px] after:w-0.5 after:bg-blue-300 after:content-[''] last:after:bottom-2 dark:after:bg-cyan-700"
+              className="relative after:absolute after:bottom-[-22px] after:left-[-25px] after:top-[10px] after:w-0.5 after:bg-green-500 after:content-[''] last:after:bottom-2 dark:after:bg-green-700"
             >
               <span
-                className="absolute left-[-32px] top-1 z-10 h-4 w-4 rounded-full border-2 border-white bg-blue-500 dark:border-slate-900 dark:bg-cyan-400"
+                className="absolute left-[-32px] top-1 z-10 h-4 w-4 rounded-full border-2 border-white bg-green-600 dark:border-black dark:bg-green-400"
                 aria-hidden="true"
               />
               <p className="text-base font-semibold mb-0">{title}</p>
@@ -79,20 +77,30 @@ const Deballage = () => {
           </p>
         </div>
         <p className="mt-3 mb-0">
-          🔒 Voici comment faire <b>pour sortir du mode transport </b>(les
-          étapes varient en fonction du fabricant)&nbsp;:
+          🔒 Voici comment faire{' '}
+          <strong className="text-green-600 dark:text-green-400">
+            pour sortir du mode transport{' '}
+          </strong>
+          (les étapes varient en fonction du fabricant)&nbsp;:
         </p>
         <ul className="compactlist2 mt-0 mb-6 leading-tight">
           <li className="">
-            Généralement, <strong>le plus simple</strong> est de{' '}
-            <strong>brancher le chargeur</strong> et le connecter à la roue.
+            Généralement,{' '}
+            <strong className="text-green-600 dark:text-green-400">
+              le plus simple
+            </strong>{' '}
+            est de{' '}
+            <strong className="text-green-600 dark:text-green-400">
+              brancher le chargeur
+            </strong>{' '}
+            et le connecter à la roue.
           </li>
           <li className="">
             Chez Begode, la manipulation est parfaitement décrite{' '}
             <Link
               href="https://www.youtube.com/watch?v=8HJws4b_Dtw"
               target="_blank"
-              className="link-style"
+              className="underline hover:text-green-700 dark:hover:text-green-300"
             >
               dans cette vidéo
             </Link>{' '}
@@ -103,7 +111,7 @@ const Deballage = () => {
             <Link
               href="https://youtu.be/K2Y33w_8SsE"
               target="_blank"
-              className="link-style"
+              className="underline hover:text-green-700 dark:hover:text-green-300"
             >
               dans cette vidéo
             </Link>{' '}
@@ -124,7 +132,7 @@ const Deballage = () => {
           La plupart des roues électriques sont prévues pour être connectées et
           configurées grâce à un smartphone connecté en Bluetooth.
         </p>
-        <div className={`${styles.applications} mt-0 overflow-x-auto`}>
+        <div className={`min-h-11 min-w-11 mt-0 overflow-x-auto`}>
           <p className="mt-2">
             <strong>Applications Constructeurs</strong>
           </p>
@@ -138,7 +146,7 @@ const Deballage = () => {
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-300 dark:divide-gray-700">
-              <tr className="bg-gray-100 dark:bg-gray-900 divide-x divide-gray-300 dark:divide-gray-700">
+              <tr className="bg-green-50/60 dark:bg-green-950/50 divide-x divide-gray-300 dark:divide-gray-700">
                 <th
                   scope="row"
                   className="min-w-[110px] px-1 py-1 text-left sm:px-2"
@@ -171,7 +179,7 @@ const Deballage = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="Télécharger l'application Android Begode"
-                      className={`${styles.applicationIconLink} text-green-500`}
+                      className={`min-w-0 shrink-0 text-green-500`}
                     >
                       <FaAndroid className="shrink-0" />
                     </a>
@@ -180,7 +188,7 @@ const Deballage = () => {
                         href="https://www.pgyer.com/YdFJXBvo"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`${styles.applicationTextLink} underline leading-tight text-green-500`}
+                        className={`min-h-0 underline leading-tight text-green-500`}
                       >
                         Android
                       </a>
@@ -201,7 +209,7 @@ const Deballage = () => {
                   </div>
                 </td>
               </tr>
-              <tr className="bg-gray-100 dark:bg-gray-900 divide-x divide-gray-300 dark:divide-gray-700">
+              <tr className="bg-green-50/60 dark:bg-green-950/50 divide-x divide-gray-300 dark:divide-gray-700">
                 <th scope="row" className="px-2 py-1 text-left">
                   <div className="flex items-center gap-1">
                     <Image
@@ -235,7 +243,7 @@ const Deballage = () => {
                   </a>
                 </td>
               </tr>
-              <tr className="bg-gray-100 dark:bg-gray-900 divide-x divide-gray-300 dark:divide-gray-700">
+              <tr className="bg-green-50/60 dark:bg-green-950/50 divide-x divide-gray-300 dark:divide-gray-700">
                 <th scope="row" className="px-2 py-1 text-left">
                   <div className="flex items-center gap-1">
                     <Image
@@ -269,7 +277,7 @@ const Deballage = () => {
                   </a>
                 </td>
               </tr>
-              <tr className="bg-gray-100 dark:bg-gray-900 divide-x divide-gray-300 dark:divide-gray-700">
+              <tr className="bg-green-50/60 dark:bg-green-950/50 divide-x divide-gray-300 dark:divide-gray-700">
                 <th scope="row" className="px-2 py-1 text-left">
                   <div className="flex items-center gap-1">
                     <Image
@@ -304,7 +312,7 @@ const Deballage = () => {
                 </td>
               </tr>
 
-              <tr className="bg-gray-100 dark:bg-gray-900 divide-x divide-gray-300 dark:divide-gray-700">
+              <tr className="bg-green-50/60 dark:bg-green-950/50 divide-x divide-gray-300 dark:divide-gray-700">
                 <th scope="row" className="px-2 py-1 text-left">
                   <div className="flex items-center gap-1">
                     <Image
@@ -364,7 +372,7 @@ const Deballage = () => {
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-300 dark:divide-gray-700">
-              <tr className="bg-gray-100 dark:bg-gray-900 divide-x divide-gray-300 dark:divide-gray-700">
+              <tr className="bg-green-50/60 dark:bg-green-950/50 divide-x divide-gray-300 dark:divide-gray-700">
                 <th
                   scope="row"
                   className="min-w-[110px] px-0.5 md:px-2 py-1 text-left"
@@ -403,7 +411,7 @@ const Deballage = () => {
                 </td>
               </tr>
 
-              <tr className="bg-gray-100 dark:bg-gray-900 divide-x divide-gray-300 dark:divide-gray-700">
+              <tr className="bg-green-50/60 dark:bg-green-950/50 divide-x divide-gray-300 dark:divide-gray-700">
                 <th scope="row" className="px-0.5 md:px-2 py-1 text-left">
                   <div className="flex items-center gap-1">
                     <Image
@@ -441,7 +449,7 @@ const Deballage = () => {
                 </td>
               </tr>
 
-              <tr className="bg-gray-100 dark:bg-gray-900 divide-x divide-gray-300 dark:divide-gray-700">
+              <tr className="bg-green-50/60 dark:bg-green-950/50 divide-x divide-gray-300 dark:divide-gray-700">
                 <th scope="row" className="px-0.5 md:px-2 py-1 text-left">
                   <div className="flex items-center gap-1">
                     <Image
@@ -501,7 +509,7 @@ const Deballage = () => {
               sont multipliés (cf.{' '}
               <Link
                 href="/le-petit-dico-bonheur"
-                className="link-style hover:text-cyan-700 dark:hover:text-cyan-200"
+                className="link-style hover:text-green-700 dark:hover:text-green-200"
               >
                 Le P&apos;tit Dico du Bonheur
               </Link>
@@ -519,7 +527,7 @@ const Deballage = () => {
 
             <p className="mb-1">
               La réponse courte est simple&nbsp;:{' '}
-              <strong>
+              <strong className="text-green-600 dark:text-green-400">
                 pas obligatoires mais parfois indispensables&nbsp;!
               </strong>
             </p>
@@ -545,37 +553,57 @@ const Deballage = () => {
         </div>
 
         <p className="ml-4 mb-2">
-          🟢 <strong>Bien positionnés</strong>, les powerpads améliorent le
-          confort et le contrôle. Par effet de levier, ils facilitent la
-          transmission de puissance, rendant accélérations et freinages
-          (notamment d&apos;urgence) plus efficaces. Ils prennent tout leur sens
-          sur des roues puissantes (pour en tirer un maximum de performance) ou
-          lourdes (≈30kg et plus) dont il faut maitriser l&apos;inertie. <br />
+          🟢{' '}
+          <strong className="text-green-600 dark:text-green-400">
+            Bien positionnés
+          </strong>
+          , les powerpads améliorent le confort et le contrôle. Par effet de
+          levier, ils facilitent la transmission de puissance, rendant
+          accélérations et freinages (notamment d&apos;urgence) plus efficaces.
+          Ils prennent tout leur sens sur des roues puissantes (pour en tirer un
+          maximum de performance) ou lourdes (≈30kg et plus) dont il faut
+          maitriser l&apos;inertie. <br />
           Résultat&nbsp;: une conduite plus précise, plus dynamique, plus
           réactive… et souvent moins fatigante et plus sécurisante dans les
           manœuvres délicates.
           <br />
-          🟠 <strong>À l&apos;inverse, </strong>sur une roue relativement légère
-          par rapport au gabarit du wheeler, les powerpads sont superflus (et
-          même <b>dangereux </b>si la roue n&apos;a pas la puissance pour
-          répondre à l&apos;effet de levier généré). Mal positionnés, ils
-          peuvent gêner la liberté de mouvement et nuire aux sensations de
-          pilotage. <br />
+          🟠{' '}
+          <strong className="text-green-600 dark:text-green-400">
+            À l&apos;inverse,{' '}
+          </strong>
+          sur une roue relativement légère par rapport au gabarit du wheeler,
+          les powerpads sont superflus (et même{' '}
+          <strong className="text-green-600 dark:text-green-400">
+            dangereux{' '}
+          </strong>
+          si la roue n&apos;a pas la puissance pour répondre à l&apos;effet de
+          levier généré). Mal positionnés, ils{' '}
+          <strong className="text-green-600 dark:text-green-400">
+            peuvent gêner
+          </strong>{' '}
+          la liberté de mouvement et{' '}
+          <strong className="text-green-600 dark:text-green-400">
+            nuire à l&apos;apprentissage et aux sensations
+          </strong>{' '}
+          de pilotage. <br />
           Sans eux, la roue conserve aussi une allure plus discrète et une
           silhouette plus fine, un point apprécié par certains wheelers urbains.
         </p>
-        <div className="flex flex-col sm:flex-row items-center mb-1 gap-1">
+        <div className="flex flex-col sm:flex-row items-center mb-1 gap-x-3">
           {/* TEXTE */}
           <aside className="flex-1 order-2 sm:order-1">
             <p className="mb-0">
               <strong>En résumé</strong>, inutile de se sentir obligé d&apos;en
-              installer, surtout quand on débute ou que la roue est légère.{' '}
-              <br />
-              <strong>
-                Les powerpads sont un outil au service d&apos;un usage, pas une
-                obligation&nbsp;!
-              </strong>
+              installer, surtout quand on débute ou que la roue est légère.
             </p>
+            <div className="debuter-gyroroue__deballage-powerpads my-2">
+              <p>
+                <strong>
+                  Les powerpads sont un outil au service d&apos;un usage, pas
+                  une obligation&nbsp;!
+                </strong>
+              </p>
+            </div>
           </aside>
           {/* LOGO */}
           <aside className="flex-shrink-0 order-1 sm:order-2">

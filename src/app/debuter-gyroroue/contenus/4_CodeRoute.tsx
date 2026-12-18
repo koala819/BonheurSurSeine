@@ -1,3 +1,5 @@
+import { ExternalLink } from 'lucide-react'
+
 import Image from 'next/image'
 import Link from 'next/link'
 
@@ -10,13 +12,15 @@ const CodeRoute = () => {
     <>
       <p className="mb-4">
         Depuis le 23 octobre 2019, les gyroroues sont officiellement reconnues
-        dans le Code de la Route, classées dans la catégorie{' '}
-        <strong>Engins de Déplacement Personnel à Moteur </strong>(EDPM) qui
-        inclut également les trottinettes&nbsp;:{' '}
+        dans le Code de la Route, classées dans la{' '}
+        <strong className="text-amber-950 dark:text-amber-100/80">
+          catégorie Engins de Déplacement Personnel à Moteur
+        </strong>{' '}
+        (EDPM) qui inclut également les trottinettes&nbsp;:{' '}
         <Link
           href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000039478722/"
           target="_blank"
-          className="link-style"
+          className="link-style-code-de-la-route"
         >
           §6.15 du R311-1
         </Link>{' '}
@@ -24,7 +28,7 @@ const CodeRoute = () => {
         <Link
           href="/3.debuter/CELEX_32013R0168_FR_TXT.pdf"
           target="_blank"
-          className="link-style"
+          className="link-style-code-de-la-route"
         >
           Règlement UE n°168/2013 du Parlement européen et du Conseil du 15
           janvier 2013
@@ -34,7 +38,7 @@ const CodeRoute = () => {
 
       <div className="mb-2 flex flex-col md:flex-row items-center">
         <aside className="md:w-3/5 space-y-4 mr-1">
-          <div className="slateBlockcoderoute mb-1 mr-1">
+          <div className="mb-1 mr-1 mt-4 space-y-6 rounded-lg border-l-4 border-stone-500 bg-gradient-to-r p-4 shadow-md transition-shadow dark:bg-slate-800 md:ml-2 md:mr-2 md:mt-0 from-taupe-200 via-stone-200 to-stone-200/80 dark:from-stone-800 dark:via-stone-700 dark:to-taupe-700">
             <h4 className="my-0">
               ❤️‍🩹 Quand on est sur la route, il ne faut jamais être trop
               pressé&nbsp;!
@@ -42,14 +46,18 @@ const CodeRoute = () => {
           </div>
           <p className="mb-1 mr-3">
             Par conséquent,{' '}
-            <b>TOUTES les règles du Code de la Route s&apos;appliquent</b>{' '}
+            <strong className="text-amber-950 dark:text-amber-100/80">
+              TOUTES les règles du Code de la Route s&apos;appliquent
+            </strong>{' '}
             (alcoolémie, circulation, signalisation, etc.). Et pour circuler{' '}
-            <strong>sur voies publiques</strong>, nul besoin de plaques
-            d&apos;immatriculation (
+            <strong className="text-amber-950 dark:text-amber-100/80">
+              sur voies publiques
+            </strong>
+            , nul besoin de plaques d&apos;immatriculation (
             <Link
               href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000039275482"
               target="_blank"
-              className="link-style"
+              className="link-style-code-de-la-route"
             >
               R317-14-1
             </Link>
@@ -68,30 +76,34 @@ const CodeRoute = () => {
       </div>
 
       <p className="mb-4">
-        Il y a <strong>quelques spécificités à connaître.</strong>
+        Il y a toutefois{' '}
+        <strong className="text-amber-950 dark:text-amber-100/80">
+          quelques points essentiels
+        </strong>{' '}
+        à connaître.
       </p>
       {/*-------------------------------------------*/}
       {/* Section avec 2 capsules de même hauteur */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
         {/* Capsule CIRCULATION */}
-        <div className="bg-gradient-to-br from-slate-100 to-sky-50 dark:from-slate-800 dark:to-slate-900 border border-slate-200 dark:border-slate-700 p-4 rounded-xl flex flex-col">
+        <div className="bg-gradient-to-br from-stone-200 to-stone-100 dark:from-stone-900 dark:to-stone-800 border border-stone-200 dark:border-stone-700 p-4 rounded-xl flex flex-col">
           <h4
             id="code-circulation"
-            className="scroll-mt-24 font-semibold mb-3 text-gray-900 dark:text-gray-200"
+            className="scroll-mt-24 font-semibold mb-3 text-stone-900 dark:text-stone-200"
           >
             🚴‍♂️ CIRCULATION
           </h4>
           <ul className="list-disc space-y-2 list-outside ml-4 text-sm flex-1 text-gray-800 dark:text-gray-100">
             <li className="text-sm">
               Interdiction de circuler sur les{' '}
-              <span className="text-sm font-semibold text-sky-800 dark:text-sky-300">
+              <span className="text-sm font-semibold text-amber-950 dark:text-amber-100/80">
                 trottoirs
               </span>{' '}
               (
               <Link
                 href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048035783/"
                 target="_blank"
-                className="link-style"
+                className="link-style-code-de-la-route"
               >
                 R412-43-1
               </Link>
@@ -99,14 +111,14 @@ const CodeRoute = () => {
             </li>
             <li className="text-sm">
               Obligation d&apos;emprunter les{' '}
-              <span className="text-sm font-semibold text-sky-800 dark:text-sky-300">
+              <span className="text-sm font-semibold text-amber-950 dark:text-amber-100/80">
                 pistes cyclables
               </span>{' '}
               si elles existent (
               <Link
                 href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048035783/"
                 target="_blank"
-                className="link-style"
+                className="link-style-code-de-la-route"
               >
                 R412-43-1
               </Link>
@@ -115,14 +127,14 @@ const CodeRoute = () => {
             <li className="text-sm">
               Interdiction de circuler sur les routes où la vitesse est
               &gt;50km/h et sur les routes{' '}
-              <span className="text-sm font-semibold text-sky-800 dark:text-sky-300">
+              <span className="text-sm font-semibold text-amber-950 dark:text-amber-100/80">
                 hors agglomération
               </span>
               , sauf sur pistes cyclables et voies vertes (
               <Link
                 href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048035783/"
                 target="_blank"
-                className="link-style"
+                className="link-style-code-de-la-route"
               >
                 R412-43-1
               </Link>
@@ -130,14 +142,14 @@ const CodeRoute = () => {
             </li>
             <li className="text-sm">
               Interdiction de tenir un{' '}
-              <span className="text-sm font-semibold text-sky-800 dark:text-sky-300">
+              <span className="text-sm font-semibold text-amber-950 dark:text-amber-100/80">
                 téléphone en main
               </span>{' '}
               (
               <Link
                 href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000041910422/"
                 target="_blank"
-                className="link-style"
+                className="link-style-code-de-la-route"
               >
                 R412-6-1
               </Link>{' '}
@@ -145,7 +157,7 @@ const CodeRoute = () => {
               <Link
                 href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000019277064/"
                 target="_blank"
-                className="link-style"
+                className="link-style-code-de-la-route"
               >
                 R412-6-2
               </Link>
@@ -153,14 +165,14 @@ const CodeRoute = () => {
             </li>
             <li className="text-sm">
               Interdiction de porter des{' '}
-              <span className="text-sm font-semibold text-sky-800 dark:text-sky-300">
+              <span className="text-sm font-semibold text-amber-950 dark:text-amber-100/80">
                 écouteurs ou oreillettes
               </span>{' '}
               (
               <Link
                 href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000041910422"
                 target="_blank"
-                className="link-style"
+                className="link-style-code-de-la-route"
               >
                 R412-6-1
               </Link>
@@ -168,13 +180,13 @@ const CodeRoute = () => {
             </li>
             <li className="text-sm">
               Utilisation possible du{' '}
-              <span className="text-sm font-semibold text-sky-800 dark:text-sky-300">
+              <span className="text-sm font-semibold text-amber-950 dark:text-amber-100/80">
                 panneau M12
               </span>{' '}
               (cf.{' '}
               <Link
                 href="/le-petit-dico-bonheur"
-                className="link-style hover:text-cyan-700 dark:hover:text-cyan-200"
+                className="link-style-code-de-la-route"
               >
                 Le P&apos;tit Dico du Bonheur
               </Link>
@@ -182,21 +194,21 @@ const CodeRoute = () => {
               <Link
                 href="https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000049319384/2024-03-24#LEGIARTI000049319384"
                 target="_blank"
-                className="link-style"
+                className="link-style-code-de-la-route"
               >
                 article 2-1 màj le 15/03/2024
               </Link>
               ).
             </li>
             <li className="text-sm">
-              <span className="text-sm font-semibold text-sky-800 dark:text-sky-300">
+              <span className="text-sm font-semibold text-amber-950 dark:text-amber-100/80">
                 Âge minimum : 14 ans
               </span>{' '}
               (
               <Link
                 href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048035778"
                 target="_blank"
-                className="link-style"
+                className="link-style-code-de-la-route"
               >
                 §I R412-43-3
               </Link>
@@ -206,23 +218,23 @@ const CodeRoute = () => {
         </div>
 
         {/* Capsule ÉQUIPEMENTS */}
-        <div className="bg-gradient-to-br from-slate-100 to-blue-50 dark:from-slate-800 dark:to-slate-900 border border-slate-200 dark:border-slate-700 p-4 rounded-xl flex flex-col">
+        <div className="bg-gradient-to-br from-stone-200 to-stone-100 dark:from-stone-900 dark:to-stone-800 border border-stone-200 dark:border-stone-700 p-4 rounded-xl flex flex-col">
           <h4
             id="code-equipement"
-            className="scroll-mt-24 font-semibold mb-3 text-gray-900 dark:text-gray-200"
+            className="scroll-mt-24 font-semibold mb-3 text-stone-900 dark:text-stone-200"
           >
             🛠️ ÉQUIPEMENT
           </h4>
-          <ul className="list-disc space-y-2 list-outside ml-4 text-sm flex-1 text-gray-800 dark:text-gray-100">
+          <ul className="list-disc space-y-2 list-outside ml-4 text-sm flex-1 text-stone-800 dark:text-stone-100">
             <li className="text-sm">
-              <span className="text-sm font-semibold text-sky-800 dark:text-sky-300">
+              <span className="text-sm font-semibold text-amber-950 dark:text-amber-100/80">
                 Vitesse maximale de 25 km/h
               </span>{' '}
               par construction ou par bridage (
               <Link
                 href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000039478722/"
                 target="_blank"
-                className="link-style"
+                className="link-style-code-de-la-route"
               >
                 §6.15 du R311-1
               </Link>
@@ -230,7 +242,7 @@ const CodeRoute = () => {
               <Link
                 href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042266055"
                 target="_blank"
-                className="link-style"
+                className="link-style-code-de-la-route"
               >
                 R317-23-1
               </Link>{' '}
@@ -238,28 +250,28 @@ const CodeRoute = () => {
               <Link
                 href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000039276031"
                 target="_blank"
-                className="link-style"
+                className="link-style-code-de-la-route"
               >
                 R321-4-2
               </Link>
               ).
             </li>
             <li className="text-sm">
-              <span className="text-sm font-semibold text-sky-800 dark:text-sky-300">
+              <span className="text-sm font-semibold text-amber-950 dark:text-amber-100/80">
                 Sonnette obligatoire
               </span>
               , klaxon électrique non valable (
               <Link
                 href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000039277997"
                 target="_blank"
-                className="link-style"
+                className="link-style-code-de-la-route"
               >
                 R313-33
               </Link>
               ).
             </li>
             <li className="text-sm">
-              <span className="text-sm font-semibold text-sky-800 dark:text-sky-300">
+              <span className="text-sm font-semibold text-amber-950 dark:text-amber-100/80">
                 Feux de position fixes
               </span>{' '}
               et non éblouissants&nbsp;: blanc à l&apos;avant, rouge à
@@ -267,7 +279,7 @@ const CodeRoute = () => {
               <Link
                 href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042266173/"
                 target="_blank"
-                className="link-style"
+                className="link-style-code-de-la-route"
               >
                 §X. R313-4
               </Link>
@@ -275,7 +287,7 @@ const CodeRoute = () => {
               <Link
                 href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042266169/"
                 target="_blank"
-                className="link-style"
+                className="link-style-code-de-la-route"
               >
                 §V. R313-5
               </Link>
@@ -283,7 +295,7 @@ const CodeRoute = () => {
               <Link
                 href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042266141"
                 target="_blank"
-                className="link-style"
+                className="link-style-code-de-la-route"
               >
                 §IIbis. R313-14
               </Link>
@@ -291,14 +303,14 @@ const CodeRoute = () => {
               <Link
                 href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032401362"
                 target="_blank"
-                className="link-style"
+                className="link-style-code-de-la-route"
               >
                 R313-25
               </Link>
               ).
             </li>
             <li className="text-sm">
-              <span className="text-sm font-semibold text-sky-800 dark:text-sky-300">
+              <span className="text-sm font-semibold text-amber-950 dark:text-amber-100/80">
                 Catadioptres
               </span>{' '}
               nécessaires&nbsp;: blanc à l&apos;avant, rouge à l&apos;arrière,
@@ -306,7 +318,7 @@ const CodeRoute = () => {
               <Link
                 href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042266173/"
                 target="_blank"
-                className="link-style"
+                className="link-style-code-de-la-route"
               >
                 V. R313-18
               </Link>
@@ -314,7 +326,7 @@ const CodeRoute = () => {
               <Link
                 href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042266173/"
                 target="_blank"
-                className="link-style"
+                className="link-style-code-de-la-route"
               >
                 III. R313-19
               </Link>
@@ -322,7 +334,7 @@ const CodeRoute = () => {
               <Link
                 href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042266173/"
                 target="_blank"
-                className="link-style"
+                className="link-style-code-de-la-route"
               >
                 IV. R313-20
               </Link>
@@ -330,14 +342,14 @@ const CodeRoute = () => {
             </li>
             <li className="text-sm">
               Interdiction de{' '}
-              <span className="text-sm font-semibold text-sky-800 dark:text-sky-300">
+              <span className="text-sm font-semibold text-amber-950 dark:text-amber-100/80">
                 pousser ou tracter
               </span>{' '}
               une charge ou un véhicule (
               <Link
                 href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000039276191"
                 target="_blank"
-                className="link-style"
+                className="link-style-code-de-la-route"
               >
                 §I R412-43-2
               </Link>
@@ -345,14 +357,14 @@ const CodeRoute = () => {
             </li>
             <li className="text-sm">
               Porter un{' '}
-              <span className="text-sm font-semibold text-sky-800 dark:text-sky-300">
+              <span className="text-sm font-semibold text-amber-950 dark:text-amber-100/80">
                 équipement rétro-réfléchissant
               </span>{' '}
               lorsque la visibilité est insuffisante (
               <Link
                 href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000050678293"
                 target="_blank"
-                className="link-style"
+                className="link-style-code-de-la-route"
               >
                 IV. R412-43-3
               </Link>{' '}
@@ -360,7 +372,7 @@ const CodeRoute = () => {
               <Link
                 href="https://www.legifrance.gouv.fr/loda/id/JORFTEXT000042089061"
                 target="_blank"
-                className="link-style"
+                className="link-style-code-de-la-route"
               >
                 arrêté du 24 juin 2020
               </Link>
@@ -390,7 +402,7 @@ const CodeRoute = () => {
       </div>
 
       {/*-------------------------------------------*/}
-      <div className="bg-gradient-to-br from-slate-100 to-sky-50 dark:from-slate-800 dark:to-slate-900 border border-slate-200 dark:border-slate-700 p-4 rounded-xl flex flex-col">
+      <div className="bg-gradient-to-br from-taupe-100 to-taupe-50 dark:from-taupe-900 dark:to-taupe-800 border border-slate-200 dark:border-taupe-700 p-4 rounded-xl flex flex-col">
         <h4
           id="code-casque"
           className="scroll-mt-24 font-semibold mb-2 text-gray-900 dark:text-gray-200"
@@ -401,7 +413,7 @@ const CodeRoute = () => {
           En règle générale et selon le Code de la route, le port du casque (jet
           ou intégral) n&apos;est pas obligatoire (en agglomération, sur voies
           vertes et pistes cyclables)&nbsp;: il est cependant{' '}
-          <span className="text-sm font-semibold text-sky-800 dark:text-sky-300">
+          <span className="text-sm font-semibold text-amber-950 dark:text-amber-100/80">
             fortement recommandé
           </span>
           .
@@ -411,7 +423,7 @@ const CodeRoute = () => {
           <Link
             href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048035783"
             target="_blank"
-            className="link-style"
+            className="link-style-code-de-la-route"
           >
             R412-43-1 IV
           </Link>
@@ -422,8 +434,11 @@ const CodeRoute = () => {
       {/*-------------------------------------------*/}
       <div className="my-4">
         <p className="space-y-2 text-gray-800 dark:text-gray-100 mt-2 mb-2">
-          <strong>Les protections </strong> sont importantes mais{' '}
-          <strong>
+          <strong className="text-amber-950 dark:text-amber-100/80">
+            Les protections{' '}
+          </strong>{' '}
+          sont importantes mais{' '}
+          <strong className="text-amber-950 dark:text-amber-100/80">
             ne rendent pas invulnérable&nbsp;: la prudence reste la meilleure
             protection
           </strong>
@@ -447,15 +462,15 @@ const CodeRoute = () => {
         </h4>
         <p className="text-gray-800 dark:text-gray-100">
           Depuis 2026, les ports du{' '}
-          <span className="font-bold text-yellow-700 dark:text-yellow-500">
+          <span className="font-bold text-yellow-600 dark:text-yellow-400">
             casque
           </span>{' '}
           et du{' '}
-          <span className="font-bold text-yellow-700 dark:text-yellow-500">
+          <span className="font-bold text-yellow-600 dark:text-yellow-400">
             gilet jaune
           </span>{' '}
           (équipement rétroréfléchissant de jour comme de nuit) sont{' '}
-          <span className="font-bold underline text-yellow-700 dark:text-yellow-500">
+          <span className="font-bold underline text-yellow-600 dark:text-yellow-400">
             obligatoires dans certains départements
           </span>{' '}
           ou certaines communes (par arrêté préfectoral ou municipal), même si
@@ -518,7 +533,7 @@ const CodeRoute = () => {
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             ></iframe>
           </div>
-          <p className="text-xs sm:text-sm italic text-gray-600 dark:text-gray-400 text-center">
+          <p className="text-xs sm:text-sm italic text-gray-700 dark:text-gray-300 text-center">
             Ma vidéo sur le port du casque et le gilet jaune…
           </p>
         </div>
@@ -527,42 +542,50 @@ const CodeRoute = () => {
       {/************************************************ */}
       <p className="mt-6 mb-8">
         Ces dispositions peuvent paraître contraignantes, mais elles sont{' '}
-        <b>
+        <strong className="text-amber-950 dark:text-amber-100/80">
           importantes et efficaces pour ta propre sécurité et celle des autres
-        </b>
+        </strong>
         &nbsp;!
       </p>
 
       {/************************************************ */}
-      <div className="yellowBlockSecuriteRoutiere mb-2">
+      <div className="mb-1 mr-1 mt-4 space-y-6 rounded-lg border-l-4 border-stone-500 bg-gradient-to-r p-4 shadow-md transition-shadow dark:bg-slate-800 md:ml-2 md:mr-2 md:mt-0 from-taupe-200 via-stone-200 to-stone-200/80 dark:from-stone-800 dark:via-stone-700 dark:to-taupe-700">
         <h4 id="code-ressources" className="scroll-mt-24">
           📢 Consulte régulièrement le{' '}
           <Link
             href="https://www.securite-routiere.gouv.fr/reglementation-liee-aux-modes-de-deplacements/reglementation-des-edpm"
             target="_blank"
-            className="link-style hover:text-yellow-800 hover:dark:text-yellow-400"
+            className="link-style-code-de-la-route"
           >
-            site officiel de la Sécurité Routière
+            site officiel de la Sécurité{' '}
+            <span className="whitespace-nowrap [font-size:inherit] [font-weight:inherit]">
+              Routière
+              <ExternalLink
+                aria-hidden="true"
+                className="ml-0.5 inline-block h-3.5 w-3.5 -translate-y-px opacity-75"
+              />
+            </span>
           </Link>
           .
         </h4>
-        <div className="border rounded-lg px-2 pt-2 bg-white hover:bg-gray-50 border-gray-200 dark:bg-slate-600 dark:border-slate-500 transition duration-300 shadow-sm max-w-3xl mx-auto">
+        <div className="mx-auto max-w-3xl rounded-lg border border-stone-300/80 bg-white/95 p-3 shadow-sm transition duration-300 hover:bg-white dark:border-stone-600 dark:bg-stone-800/90 dark:hover:bg-stone-800">
           {/* HEADER */}
-          <div className="flex flex-row items-center justify-between gap-4 mb-1">
+          <div className="mb-2 flex flex-row items-center justify-between gap-4">
             <div className="flex-1">
-              <span className="text-sm font-bold text-blue-600 dark:text-blue-400 uppercase tracking-normal sm:tracking-wide">
+              <span className="text-sm font-bold uppercase tracking-normal text-stone-600 dark:text-stone-200 sm:tracking-wide">
                 Sécurité Routière
               </span>
             </div>
-            <div className="flex-shrink-0 p-0.5 bg-white rounded">
+            <div className="shrink-0 rounded bg-white p-1 shadow-sm">
               <Link
                 href="https://www.securite-routiere.gouv.fr/reglementation-liee-aux-modes-de-deplacements"
                 target="_blank"
+                rel="noopener noreferrer"
               >
                 <Image
                   src={Image_HighwayCode1}
                   alt="Logo Sécurité Routière"
-                  className="object-contain w-[100px] sm:w-[150px] md:w-[180px]"
+                  className="w-[100px] object-contain sm:w-[140px] md:w-[160px]"
                 />
               </Link>
             </div>
@@ -608,7 +631,7 @@ const CodeRoute = () => {
                     className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex
                   items-center justify-center transition duration-300"
                   >
-                    <span className="bg-blue-600 text-white px-3 py-1 rounded-md font-medium shadow text-xs md:text-sm">
+                    <span className="bg-slate-700 text-white px-3 py-1 rounded-md font-medium shadow text-xs md:text-sm">
                       Visiter le site ↗
                     </span>
                   </div>

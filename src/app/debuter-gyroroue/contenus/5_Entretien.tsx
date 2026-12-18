@@ -7,11 +7,11 @@ const Entretien = () => {
   return (
     <>
       <p className="mb-1 text-left">
-        <strong className="text-amber-900 dark:text-brown-300">
+        <strong className="text-amber-900 dark:text-brown-400">
           Comme tout véhicule
         </strong>
         , la gyroroue demande un minimum d&apos;attention et un{' '}
-        <strong className="text-amber-900 dark:text-brown-300">
+        <strong className="text-amber-900 dark:text-brown-400">
           {' '}
           entretien régulier
         </strong>{' '}
@@ -40,14 +40,14 @@ const Entretien = () => {
       <div className="sm:ml-4 md:ml-6">
         <ul className="compactlist2 mb-4">
           <li className="text-left">
-            <strong className="text-amber-900 dark:text-brown-300">
+            <strong className="text-amber-900 dark:text-brown-400">
               Avant chaque trajet&nbsp;:
             </strong>{' '}
             assure-toi rapidement de son bon état général, sois attentif à tout
             bruit suspect, et vérifie l&apos;usure et la pression du pneu.
           </li>
           <li className="text-left">
-            <strong className="text-amber-900 dark:text-brown-300">
+            <strong className="text-amber-900 dark:text-brown-400">
               Des contrôles réguliers&nbsp;:
             </strong>{' '}
             Chaque élément est essentiel. Inspecte la visserie, les pédales,
@@ -65,7 +65,7 @@ const Entretien = () => {
       <div className="sm:ml-4 md:ml-6">
         <p className="mb-0">
           À ce jour, les fabricants utilisent des batteries basées sur la{' '}
-          <strong className="text-amber-900 dark:text-brown-300">
+          <strong className="text-amber-900 dark:text-brown-400">
             technologie lithium-ion, performante mais sensible
           </strong>{' '}
           à certaines conditions d&apos;utilisation. <br />
@@ -97,11 +97,11 @@ const Entretien = () => {
         <ul className="compactlist2 mb-4">
           <li className="text-left">
             Utilise{' '}
-            <strong className="text-amber-900 dark:text-brown-300">
+            <strong className="text-amber-900 dark:text-brown-400">
               uniquement
             </strong>{' '}
             le chargeur d&apos;origine ou{' '}
-            <strong className="text-amber-900 dark:text-brown-300">
+            <strong className="text-amber-900 dark:text-brown-400">
               un modèle compatible{' '}
             </strong>
             avec ta roue (prise, tension et ampérage).
@@ -115,7 +115,7 @@ const Entretien = () => {
             matériaux inflammables.
           </li>
           <li className="text-left">
-            <strong className="text-amber-900 dark:text-brown-300">
+            <strong className="text-amber-900 dark:text-brown-400">
               Batterie chaude ou gonflée&nbsp;? Choc important ou odeur
               suspecte&nbsp;?
             </strong>{' '}
@@ -131,7 +131,8 @@ const Entretien = () => {
           href="https://www.assurance-prevention.fr/usages-dangers-batteries-lithium-ion/"
           target="_blank"
           rel="noopener noreferrer"
-          className="underline"
+          className="underline text-amber-900 dark:text-brown-400
+          hover:text-amber-700 hover:dark:text-brown-300"
         >
           Les usages des batteries lithium-ion
         </a>{' '}
@@ -140,7 +141,8 @@ const Entretien = () => {
           href="https://www.assurance-prevention.fr/risques-incendie-batterie-lithium-ion/"
           target="_blank"
           rel="noopener noreferrer"
-          className="underline"
+          className="underline text-amber-900 dark:text-brown-400
+          hover:text-amber-700 hover:dark:text-brown-300"
         >
           Les risques associés
         </a>

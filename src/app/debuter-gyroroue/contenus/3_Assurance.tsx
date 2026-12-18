@@ -22,7 +22,7 @@ const Assurance = () => {
               <Link
                 href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000025043014"
                 target="_blank"
-                className="link-style"
+                className="underline hover:text-rose-700 dark:hover:text-rose-300"
               >
                 L324-1
               </Link>{' '}
@@ -86,7 +86,7 @@ const Assurance = () => {
             <Link
               href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000025043014"
               target="_blank"
-              className="link-style"
+              className="underline hover:text-rose-700 dark:hover:text-rose-300"
             >
               L324-2
             </Link>
@@ -102,7 +102,7 @@ const Assurance = () => {
             <Link
               href="https://www.service-public.fr/particuliers/actualites/A17230"
               target="_blank"
-              className="link-style"
+              className="underline hover:text-rose-700 dark:hover:text-rose-300"
             >
               <i>pour les véhicules immatriculés</i>
             </Link>{' '}
@@ -110,7 +110,7 @@ const Assurance = () => {
             <Link
               href="https://www.fva-assurance.fr/"
               target="_blank"
-              className="link-style"
+              className="underline hover:text-rose-700 dark:hover:text-rose-300"
             >
               fichier des véhicules assurés
             </Link>
@@ -125,7 +125,7 @@ const Assurance = () => {
             <Link
               href="https://www.service-public.fr/particuliers/vosdroits/F1362"
               target="_blank"
-              className="link-style"
+              className="underline hover:text-rose-700 dark:hover:text-rose-300"
             >
               imprimée sur papier blanc
             </Link>
@@ -133,7 +133,7 @@ const Assurance = () => {
             <Link
               href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006812169"
               target="_blank"
-              className="link-style"
+              className="underline hover:text-rose-700 dark:hover:text-rose-300"
             >
               R211-21-1
             </Link>{' '}
@@ -141,7 +141,7 @@ const Assurance = () => {
             <Link
               href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006812176"
               target="_blank"
-              className="link-style"
+              className="underline hover:text-rose-700 dark:hover:text-rose-300"
             >
               R211-21-5
             </Link>
@@ -153,7 +153,7 @@ const Assurance = () => {
             <Link
               href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048547657"
               target="_blank"
-              className="link-style"
+              className="underline hover:text-rose-700 dark:hover:text-rose-300"
             >
               R211-21-14
             </Link>
@@ -203,7 +203,7 @@ const Assurance = () => {
             <Link
               href="https://www.anumme.fr/2020/02/29/edpm-nvei-que-faire-en-cas-daccident-guide-du-constat-amiable/"
               target="_blank"
-              className="link-style text-sm font-semibold"
+              className="underline text-sm font-semibold hover:text-rose-700 dark:hover:text-rose-300"
             >
               article très complet rédigé par l&apos;ANUMME
             </Link>
@@ -230,7 +230,7 @@ const Assurance = () => {
             <Link
               href="https://ulygo.fr/devis/bonheursurseine"
               target="_blank"
-              className="link-style text-rose-600 dark:text-rose-500  font-semibold"
+              className="underline text-rose-600 dark:text-rose-500  font-semibold hover:text-rose-700 dark:hover:text-rose-300"
             >
               ULYGO
             </Link>{' '}
@@ -238,7 +238,7 @@ const Assurance = () => {
             <Link
               href="https://ulygo.fr/devis/bonheursurseine"
               target="_blank"
-              className="link-style-no-underline font-semibold"
+              className="font-semibold hover:text-rose-700 dark:hover:text-rose-300"
             >
               courtier spécialisé et partenaire de la chaîne
             </Link>

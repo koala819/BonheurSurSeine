@@ -19,8 +19,9 @@ const Associations = () => {
       <div
         className=" mt-4 md:ml-2 md:mr-2 md:mt-0
         p-4 rounded-lg shadow-md transition-shadow space-y-1
-       bg-blue-100 dark:bg-gradient-to-r dark:from-indigo-800 dark:to-indigo-900
-        border-l-4 border-indigo-700 dark:border-indigo-500"
+        bg-gradient-to-r from-violet-100 to-violet-200
+        dark:bg-gradient-to-r dark:from-violet-800 dark:to-violet-900
+        border-l-4 border-violet-700 dark:border-violet-500"
       >
         <h4 className="mt-0 mb-0">
           📢 &laquo;&nbsp;Le bonheur n&apos;est réel que lorsqu&apos;il est
@@ -31,7 +32,7 @@ const Associations = () => {
       {/* Invitation Discord */}
       <section className="mt-6">
         <h4 id="asso-discord" className="scroll-mt-24 font-semibold">
-          🔵 Le salon Discord
+          🟣 Le salon Discord
         </h4>
         <div className="sm:ml-4 md:ml-6">
           <div className="mt-4 text-center">
@@ -57,7 +58,7 @@ const Associations = () => {
               <div className="items-center">
                 <p className="">
                   C&apos;est l&apos;endroit PARFAIT pour{' '}
-                  <strong className="text-blue-800 dark:text-blue-400">
+                  <strong className="text-violet-800 dark:text-violet-400">
                     trouver des wheelers dans ta région
                   </strong>{' '}
                   avec qui tu pourras discuter, partager ton expérience, aller
@@ -67,7 +68,7 @@ const Associations = () => {
                   Alors n&apos;hésite plus&nbsp;!
                   <br />
                   Ce Discord a été{' '}
-                  <strong className="text-blue-800 dark:text-blue-400">
+                  <strong className="text-violet-800 dark:text-violet-400">
                     créé spécialement pour ça
                   </strong>
                   &nbsp;: créer du lien entre passionnés ❤️.
@@ -155,14 +156,15 @@ const Associations = () => {
       {/* ANUMME */}
       <section className="mt-6">
         <h4 id="asso-anumme" className="scroll-mt-24">
-          🔵 L&apos;<span className="small-caps">ANUMME</span>
+          🟣 L&apos;<span className="small-caps">ANUMME</span>
         </h4>
         <div className="sm:ml-4 md:ml-6">
           <div
             className=" mt-4 md:ml-2 md:mr-2 md:mt-0
         p-4 rounded-lg shadow-md transition-shadow space-y-1
-       bg-blue-100 dark:bg-gradient-to-r dark:from-indigo-800 dark:to-indigo-900
-        border-l-4 border-indigo-700 dark:border-indigo-500"
+        bg-gradient-to-r from-violet-100 to-violet-200
+        dark:bg-gradient-to-r dark:from-violet-800 dark:to-violet-900
+        border-l-4 border-violet-700 dark:border-violet-500"
           >
             <h4 className="mt-0 mb-0">
               ℹ️ Leur site est très complet et bourré d&apos;informations
@@ -202,7 +204,7 @@ const Associations = () => {
       {/*--------------------------------------------*/}
       <section className="mt-6">
         <h4 id="asso-carte" className="scroll-mt-24">
-          🔵 Les associations
+          🟣 Les associations
         </h4>
         <div className="sm:ml-4 md:ml-6">
           {/* ------------------ Comment ça marche ------------------ */}
@@ -213,26 +215,26 @@ const Associations = () => {
               </p>
               <ul className="compactlist2 mt-0 mb-2">
                 <li>
-                  <strong className="text-blue-800 dark:text-blue-400">
+                  <strong className="text-violet-800 dark:text-violet-400">
                     Rencontrer
                   </strong>{' '}
                   d&apos;autres passionnés.
                 </li>
                 <li>
-                  <strong className="text-blue-800 dark:text-blue-400">
+                  <strong className="text-violet-800 dark:text-violet-400">
                     Partager
                   </strong>{' '}
                   des expériences autour de cette passion commune.
                 </li>
                 <li>
-                  <strong className="text-blue-800 dark:text-blue-400">
+                  <strong className="text-violet-800 dark:text-violet-400">
                     Découvrir
                   </strong>{' '}
                   d&apos;autres façons de faire de la roue (polowheel,
                   freestyle, randonneurs, racer, off-road, acrobates, etc.).
                 </li>
                 <li>
-                  <strong className="text-blue-800 dark:text-blue-400">
+                  <strong className="text-violet-800 dark:text-violet-400">
                     Participer
                   </strong>{' '}
                   à l&apos;organisation d&apos;événements.
@@ -253,7 +255,7 @@ const Associations = () => {
                   href={'https://leswheelerssarthois.asptt.com/'}
                   passHref
                   target="_blank"
-                  className="link-style"
+                  className="underline hover:text-violet-700 dark:hover:text-violet-300"
                 >
                   Les Wheelers Sarthois
                 </Link>{' '}
