@@ -32,7 +32,7 @@ const themes = [
   {
     id: 'guide-batterie-titre',
     title: 'La batterie',
-    color: 'rose' as const,
+    color: 'purple' as const,
     description: 'Fonctionnement, pourcentage et autonomie.',
     icon: <BatteryCharging key="batterie-icon" size={24} />,
     content: <Battery key="batterie-content" />,
@@ -40,7 +40,7 @@ const themes = [
   {
     id: 'guide-pneu-titre',
     title: 'Le pneu',
-    color: 'blue' as const,
+    color: 'brown' as const,
     description: 'Choix, pression et entretien.',
     icon: <CircleDot key="pneu-icon" size={24} />,
     content: <Pneu key="pneu-content" />,
@@ -56,7 +56,7 @@ const themes = [
   {
     id: 'guide-chemin-titre',
     title: 'Trouver son chemin',
-    color: 'sky' as const,
+    color: 'pink' as const,
     description: 'Applications et cartes pour préparer tes trajets.',
     icon: <Map key="navi-icon" size={24} />,
     content: <Navi key="navi-content" />,
@@ -64,7 +64,7 @@ const themes = [
   {
     id: 'guide-vrac-titre',
     title: 'Savoir en vrac',
-    color: 'violet' as const,
+    color: 'mist' as const,
     description: 'Outils et conseils pratiques à découvrir.',
     icon: <Lightbulb key="vrac-icon" size={24} />,
     content: <Vrac key="vrac-content" />,
@@ -77,7 +77,7 @@ export default function Page() {
       <div className="scroll-mt-24" tabIndex={-1}>
         <TitrePageHeader
           eyebrow="Guide pratique"
-          eyebrowColor="amber"
+          eyebrowColor="orange"
           title="Aller plus loin"
         />
       </div>
@@ -87,14 +87,24 @@ export default function Page() {
           <div className="flex flex-col items-center gap-x-2 gap-y-2 md:flex-row">
             <aside className="space-y-1 md:w-1/2">
               <p className="mb-0 mt-0 text-left">
-                Ce <strong>guide complet</strong> sur la gyroroue contient des{' '}
-                <strong>infos pratiques</strong> et des conseils{' '}
-                <strong>pour bien utiliser ta roue</strong>&nbsp;:
-                fonctionnement, entretien, autonomie, batterie, pneus, sécurité,
-                suspension, applications pratiques et confort de conduite...
+                Ce{' '}
+                <strong className="text-orange-700 dark:text-orange-300/80">
+                  guide complet
+                </strong>{' '}
+                sur la gyroroue contient des{' '}
+                <strong className="text-orange-700 dark:text-orange-300/80">
+                  infos pratiques
+                </strong>{' '}
+                et des conseils{' '}
+                <strong className="text-orange-700 dark:text-orange-300/80">
+                  pour bien utiliser ta roue
+                </strong>
+                &nbsp;: fonctionnement, entretien, autonomie, batterie, pneus,
+                sécurité, suspension, applications pratiques et confort de
+                conduite...
               </p>
             </aside>
-            <aside className="mb-0 mt-0  space-y-1 rounded-lg border-l-4 border-amber-700 bg-gradient-to-br from-[#fffbeb] via-[#fff7ed] to-[#fef3c7] p-4 shadow-md dark:bg-amber-950 dark:from-[#240d02] dark:via-[#4b1d04] dark:to-[#431407] md:mx-2 md:w-1/2">
+            <aside className="mb-0 mt-0 space-y-1 rounded-lg border-l-4 border-orange-500 bg-gradient-to-br from-orange-200/80 via-orange-100 to-orange-50 p-4 shadow-md dark:from-orange-950 dark:via-orange-900 dark:to-orange-800 md:mx-2 md:w-1/2">
               <h4 className="mb-0 mt-0">
                 🎓 Qui a dit &laquo;&nbsp;un wheeler averti en vaut
                 deux&nbsp;&raquo;&nbsp;?
@@ -104,7 +114,7 @@ export default function Page() {
         }
         infographies={<Infographies />}
         conclusion={
-          <div className="rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 via-orange-50 to-amber-100 p-5 text-amber-950 shadow-sm dark:border-amber-800 dark:from-amber-950 dark:via-orange-950 dark:to-amber-900 dark:text-amber-100 sm:p-6">
+          <div className="rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-200 via-yellow-100 to-yellow-200/80 p-5 text-amber-950 shadow-sm dark:border-amber-800 dark:from-amber-950 dark:via-orange-950 dark:to-amber-900 dark:text-amber-100 sm:p-6">
             <h3 className="mb-1 mt-0 text-xl font-bold">
               ❤️ Enjoy, et n&apos;hésite pas{' '}
               <Link

@@ -8,7 +8,11 @@ type NavigationState = {
   focus: boolean
 }
 
-export default function useGuideNavigation() {
+export default function useGuideNavigation({
+  showTravelWithHeader = false,
+}: {
+  showTravelWithHeader?: boolean
+} = {}) {
   const guide = useRef<HTMLDivElement>(null)
   const [navigation, setNavigation] = useState<NavigationState | null>(null)
   const [lastVisited, setLastVisited] = useState<string | null>(null)
@@ -81,14 +85,18 @@ export default function useGuideNavigation() {
         0,
         navbar?.getBoundingClientRect().bottom ?? 0,
       )
-      const articleVisible =
-        article.getBoundingClientRect().bottom > navbarBottom
+      const articleRect = article.getBoundingClientRect()
+      const articleVisible = articleRect.bottom > navbarBottom
       const headerPassed = header.getBoundingClientRect().bottom <= navbarBottom
       const footerBelow =
         footer.getBoundingClientRect().top >= window.innerHeight
       const next = {
         return: articleVisible && headerPassed,
-        travel: articleVisible && headerPassed && footerBelow,
+        travel:
+          articleVisible &&
+          (headerPassed ||
+            (showTravelWithHeader && articleRect.top < window.innerHeight)) &&
+          footerBelow,
       }
       setShortcuts((previous) =>
         previous.return === next.return && previous.travel === next.travel
@@ -107,7 +115,7 @@ export default function useGuideNavigation() {
       window.removeEventListener('scroll', schedule)
       window.removeEventListener('resize', schedule)
     }
-  }, [navigation])
+  }, [navigation, showTravelWithHeader])
 
   return { guide, navigation, lastVisited, shortcuts }
 }

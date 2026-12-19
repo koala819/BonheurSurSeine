@@ -10,50 +10,50 @@ import useGuideNavigation from '@/src/components/molecules/useGuideNavigation'
 type Theme = {
   id: string
   title: string
-  color: 'rose' | 'blue' | 'olive' | 'sky' | 'violet'
+  color: 'purple' | 'brown' | 'olive' | 'mist' | 'pink'
   description: string
   icon: ReactNode
   content: ReactNode
 }
 
 const linkStyle =
-  'rounded-lg font-semibold text-amber-900 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 dark:text-amber-200'
+  'rounded-lg font-semibold text-slate-800 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-700 dark:text-slate-200'
 
 const colors = {
-  rose: {
-    accent: 'from-rose-500 to-pink-400',
-    icon: 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300',
+  purple: {
+    accent: 'from-purple-500 to-purple-700',
+    icon: 'bg-purple-200 text-purple-800 dark:bg-purple-900 dark:text-purple-300',
     banner:
-      'from-rose-50 via-pink-50 to-rose-100 dark:from-slate-900 dark:via-rose-950 dark:to-pink-950',
-    hover: 'hover:border-rose-500 dark:hover:border-rose-400',
+      'from-purple-100 via-purple-50 to-purple-200 dark:from-slate-900 dark:via-purple-950 dark:to-purple-950',
+    hover: 'hover:border-purple-500 dark:hover:border-purple-400',
   },
-  blue: {
-    accent: 'from-blue-500 to-cyan-400',
-    icon: 'bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300',
+  brown: {
+    accent: 'from-[#783e19] to-brown-500',
+    icon: 'bg-brown-200 text-[#783e19] dark:bg-brown-900 dark:text-brown-300',
     banner:
-      'from-blue-50 via-sky-50 to-cyan-100 dark:from-slate-900 dark:via-blue-950 dark:to-cyan-950',
-    hover: 'hover:border-blue-500 dark:hover:border-blue-400',
+      'from-brown-100 via-brown-50 to-brown-200 dark:from-slate-900 dark:via-[#3a261c] dark:to-[#2b1d17]',
+    hover: 'hover:border-brown-800 dark:hover:border-brown-300',
   },
   olive: {
     accent: 'from-olive-500 to-lime-500',
-    icon: 'bg-olive-100 text-olive-700 dark:bg-olive-900 dark:text-olive-300',
+    icon: 'bg-olive-200 text-olive-700 dark:bg-olive-900 dark:text-olive-300',
     banner:
       'from-olive-50 via-lime-50 to-olive-100 dark:from-slate-900 dark:via-olive-900 dark:to-lime-950',
     hover: 'hover:border-olive-500 dark:hover:border-olive-400',
   },
-  sky: {
-    accent: 'from-sky-500 to-teal-400',
-    icon: 'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300',
+  pink: {
+    accent: 'from-pink-500 to-pink-700',
+    icon: 'bg-pink-200 text-pink-800 dark:bg-pink-900 dark:text-pink-300',
     banner:
-      'from-sky-50 via-cyan-50 to-teal-100 dark:from-slate-900 dark:via-sky-950 dark:to-teal-950',
-    hover: 'hover:border-sky-500 dark:hover:border-sky-400',
+      'from-pink-50 via-white to-pink-100 dark:from-slate-900 dark:via-pink-950 dark:to-pink-900',
+    hover: 'hover:border-pink-500 dark:hover:border-pink-400',
   },
-  violet: {
-    accent: 'from-violet-500 to-indigo-400',
-    icon: 'bg-violet-100 text-violet-800 dark:bg-violet-950 dark:text-violet-300',
+  mist: {
+    accent: 'from-mist-700 to-mist-500',
+    icon: 'bg-mist-200 text-mist-900 dark:bg-mist-700 dark:text-mist-200',
     banner:
-      'from-violet-50 via-indigo-50 to-violet-100 dark:from-slate-900 dark:via-violet-950 dark:to-indigo-950',
-    hover: 'hover:border-violet-500 dark:hover:border-violet-400',
+      'from-mist-300 via-mist-100 to-mist-200 dark:from-mist-950 dark:via-mist-900 dark:to-mist-800',
+    hover: 'hover:border-mist-700 dark:hover:border-mist-300',
   },
 } satisfies Record<
   Theme['color'],
@@ -71,7 +71,9 @@ export default function GuideNavigation({
   infographies: ReactNode
   conclusion: ReactNode
 }) {
-  const { guide, navigation, lastVisited, shortcuts } = useGuideNavigation()
+  const { guide, navigation, lastVisited, shortcuts } = useGuideNavigation({
+    showTravelWithHeader: true,
+  })
 
   return (
     <div ref={guide} className="mx-auto max-w-6xl">
@@ -81,7 +83,7 @@ export default function GuideNavigation({
         <div className="mt-8 flex flex-wrap items-center justify-between gap-2">
           <p
             id="guide-infographies"
-            className="mb-[0.3rem] text-xs font-extrabold uppercase tracking-[0.08em] text-amber-900 dark:text-amber-300 scroll-mt-24"
+            className="mb-[0.3rem] text-xs font-extrabold uppercase tracking-[0.08em] text-orange-700 dark:text-orange-300/80 scroll-mt-24"
           >
             À explorer en images
           </p>
@@ -97,7 +99,7 @@ export default function GuideNavigation({
         <div className="max-w-6xl mx-auto">
           <p
             id="guide-sommaire-tuiles"
-            className="mb-[0.3rem]  text-xs font-extrabold uppercase tracking-[0.08em] text-amber-900 dark:text-amber-300 mt-8 mx-auto scroll-mt-24"
+            className="mb-[0.3rem]  text-xs font-extrabold uppercase tracking-[0.08em] text-orange-700 dark:text-orange-300/80 mt-8 mx-auto scroll-mt-24"
           >
             À explorer à ton rythme
           </p>{' '}
@@ -106,7 +108,7 @@ export default function GuideNavigation({
           Choisis un thème. Un terme technique&nbsp;? Consulte{' '}
           <Link
             href="/le-petit-dico-bonheur"
-            className="font-semibold text-amber-800 underline dark:text-amber-300"
+            className="font-semibold text-slate-800 underline dark:text-slate-300"
           >
             Le P&apos;tit Dico du Bonheur
           </Link>
@@ -122,24 +124,21 @@ export default function GuideNavigation({
                 <li key={id}>
                   <a
                     href={`#${id}`}
-                    className={`relative flex h-full min-h-28 gap-4 overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 text-slate-900 shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 motion-reduce:transform-none motion-reduce:transition-none ${colors[color].hover} ${lastVisited === id ? 'border-amber-500 dark:border-amber-400' : ''}`}
+                    className={`group flex h-full min-h-28 overflow-hidden rounded-lg border border-slate-300 bg-white text-slate-900 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-700 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 motion-reduce:transition-none ${colors[color].hover} ${lastVisited === id ? 'border-slate-500 dark:border-slate-400' : ''}`}
                   >
                     <span
-                      className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${colors[color].accent}`}
-                    />
-                    <span
-                      className={`self-start rounded-xl p-3 ${colors[color].icon}`}
+                      className={`grid w-16 shrink-0 place-items-center ${colors[color].icon}`}
                       aria-hidden="true"
                     >
                       {icon}
                     </span>
-                    <span className="flex flex-1 flex-col gap-1">
+                    <span className="flex min-w-0 flex-1 flex-col justify-center gap-1 p-4">
                       <strong className="text-lg">{title}</strong>
                       <span className="text-sm text-slate-600 dark:text-slate-300">
                         {description}
                       </span>
                       {lastVisited === id && (
-                        <span className="text-xs font-bold text-amber-800 dark:text-amber-300">
+                        <span className="text-xs font-bold text-slate-800 dark:text-slate-300">
                           Dernier thème consulté
                         </span>
                       )}
@@ -147,7 +146,7 @@ export default function GuideNavigation({
                     <ArrowRight
                       size={18}
                       aria-hidden="true"
-                      className="shrink-0 text-amber-700 dark:text-amber-300"
+                      className="mr-3 shrink-0 self-center text-slate-600 transition-transform group-hover:translate-x-1 dark:text-slate-300 motion-reduce:transition-none motion-reduce:group-hover:transform-none"
                     />
                   </a>
                 </li>
@@ -197,7 +196,7 @@ export default function GuideNavigation({
                 >
                   <summary
                     aria-label="Changer de thème"
-                    className="inline-flex min-h-11 cursor-pointer list-none items-center gap-[0.35rem] rounded-lg text-[0.85rem] font-bold text-amber-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 dark:text-amber-200 [&::-webkit-details-marker]:hidden"
+                    className="inline-flex min-h-11 cursor-pointer list-none items-center gap-[0.35rem] rounded-lg text-[0.85rem] font-bold text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-700 dark:text-slate-200 [&::-webkit-details-marker]:hidden"
                   >
                     Changer de thème
                     <ChevronDown
@@ -208,7 +207,7 @@ export default function GuideNavigation({
                   </summary>
                   <nav
                     aria-label="Changer de thème"
-                    className="absolute right-0 top-[80%] z-40 mt-1 grid w-max max-w-[min(80vw,18rem)] rounded-lg border border-amber-200 bg-white p-1 shadow-[0_10px_28px_rgb(15_23_42_/_20%)] dark:border-amber-800 dark:bg-slate-800"
+                    className="absolute right-0 top-[80%] z-40 mt-1 grid w-max max-w-[min(80vw,18rem)] rounded-lg border border-slate-200 bg-white p-1 shadow-[0_10px_28px_rgb(15_23_42_/_20%)] dark:border-slate-800 dark:bg-slate-800"
                     onClick={(event) =>
                       event.currentTarget.parentElement?.removeAttribute('open')
                     }
@@ -220,7 +219,7 @@ export default function GuideNavigation({
                         aria-current={
                           item.id === theme.id ? 'location' : undefined
                         }
-                        className="flex min-h-0 items-center justify-end rounded-md py-[0.2rem] pl-[0.45rem] pr-[0.625rem] text-left text-sm font-normal leading-tight text-slate-800 hover:bg-amber-50 hover:text-amber-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-700 aria-[current=location]:bg-amber-50 aria-[current=location]:text-amber-900 dark:text-slate-200 dark:hover:bg-amber-900 dark:hover:text-amber-100 dark:aria-[current=location]:bg-amber-900 dark:aria-[current=location]:text-amber-100"
+                        className="flex min-h-0 items-center justify-end rounded-md py-[0.2rem] pl-[0.45rem] pr-[0.625rem] text-left text-sm font-normal leading-tight text-slate-800 hover:bg-slate-50 hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-slate-700 aria-[current=location]:bg-slate-50 aria-[current=location]:text-slate-900 dark:text-slate-200 dark:hover:bg-slate-900 dark:hover:text-slate-100 dark:aria-[current=location]:bg-slate-900 dark:aria-[current=location]:text-slate-100"
                       >
                         {item.title}
                       </a>
@@ -276,7 +275,7 @@ export default function GuideNavigation({
                 {shortcuts.return && (
                   <a
                     href="#guide-sommaire-tuiles"
-                    className={`${linkStyle} fixed left-2 top-[4.5rem] z-40 inline-flex min-h-11 items-center gap-1 rounded-lg border border-amber-200 bg-white px-3 shadow-md dark:border-amber-800 dark:bg-slate-900 md:top-[5.5rem]`}
+                    className={`${linkStyle} fixed left-[max(0.5rem,calc((100vw_-_72rem)_/_2_-_10rem))] top-[4.5rem] z-40 inline-flex min-h-11 items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 shadow-md dark:border-slate-500 dark:bg-slate-900 md:top-[5.5rem]`}
                   >
                     <ArrowLeft size={17} aria-hidden="true" /> Tous les thèmes
                   </a>
@@ -285,7 +284,7 @@ export default function GuideNavigation({
                   <a
                     href={`#${previous.id}`}
                     aria-label={`Thème précédent : ${previous.title}`}
-                    className={`${linkStyle} fixed bottom-4 left-2 z-40 inline-flex min-h-11 max-w-[45vw] items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm shadow-lg dark:border-slate-700 dark:bg-slate-900`}
+                    className={`${linkStyle} fixed bottom-4 left-[max(0.5rem,calc((100vw_-_72rem)_/_2_-_10rem))] z-40 inline-flex min-h-11 max-w-[45vw] items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm shadow-lg dark:border-slate-500 dark:bg-slate-900`}
                   >
                     <ArrowLeft size={17} aria-hidden="true" />
                     <span className="sm:hidden">Préc.</span>
@@ -301,7 +300,7 @@ export default function GuideNavigation({
                   <a
                     href={`#${next.id}`}
                     aria-label={`Thème suivant : ${next.title}`}
-                    className={`${linkStyle} fixed bottom-4 right-2 z-40 inline-flex min-h-11 max-w-[45vw] items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-right text-sm shadow-lg dark:border-slate-700 dark:bg-slate-900`}
+                    className={`${linkStyle} fixed bottom-4 right-[max(0.5rem,calc((100vw_-_72rem)_/_2_-_10rem))] z-40 inline-flex min-h-11 max-w-[45vw] items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-right text-sm shadow-lg dark:border-slate-500 dark:bg-slate-900`}
                   >
                     <span className="sm:hidden">Suiv.</span>
                     <span className="hidden sm:block">

@@ -9,33 +9,39 @@ const Pneu = () => {
   return (
     <section className="min-w-0 space-y-4 px-2 py-5 sm:px-6 sm:py-6">
       {/*------------------INTRO----------------------------------------*/}
-      <div className="blueBlock_pneu mb-4">
-        <b className="mb-0 mt-0">
-          💡 Sur une roue électrique, il n&apos;y a qu&apos;une seule roue et
-          donc qu&apos;un seul pneu&nbsp;!
-          <br />
-        </b>
+      <div className="mb-4 mt-4 rounded-lg border-l-4 border-[#783e19] bg-brown-100 p-4 shadow-md transition-shadow dark:border-brown-300 dark:bg-brown-800 md:ml-2 md:mr-2 md:mt-0">
+        <p className="mb-2 font-semibold">
+          💡 Sur une roue électrique, il n&apos;y a{' '}
+          <span className="text-amber-900 dark:text-brown-200">
+            qu&apos;un seul point de contact avec le sol
+          </span>
+          &nbsp;: ton pneu fait tout&nbsp;!
+        </p>
         <p>
-          De lui va dépendre une très grande partie de tes ressentis&nbsp;:{' '}
           <i>
-            sensation de glisse, confort, autonomie, sensibilité au dévers,
-            stabilité, maniabilité…
+            Confort, glisse, autonomie, maniabilité, sensibilité aux
+            dévers&hellip;{' '}
           </i>
           <br />
-          Le type de pneu, son entretien et sa pression sont donc essentiels.
+          Il{' '}
+          <strong className="text-amber-900 dark:text-brown-200">
+            influence énormément tes sensations{' '}
+          </strong>{' '}
+          et le comportement de la machine. D&apos;où l&apos;importance de bien
+          le choisir, le contrôler et le gonfler correctement.
         </p>
       </div>
       <p className="mb-2">
         Le choix du pneu est un paramètre à considérer sérieusement. <br />
-        D&apos;ailleurs, sur certains modèles, les fabricants proposent au choix
-        plusieurs types de pneu.
+        C&apos;est pourquoi, sur certains modèles, les fabricants proposent au
+        choix plusieurs types de pneu.
       </p>
       {/*---------------------------------------------------------------*/}
       {/*------------------TYPES----------------------------------------*/}
 
-      <h4 id="guide-pneu-types" className="mt-6 mb-2 scroll-mt-40">
+      <h3 id="guide-pneu-types" className="mt-6 mb-2 scroll-mt-40">
         ➡️ Les types de pneus&nbsp;?
-      </h4>
+      </h3>
       <p className="mt-2">
         Techniquement, il existe 2 grandes familles de pneus et plusieurs façons
         de lire leur taille&nbsp;:
@@ -45,10 +51,10 @@ const Pneu = () => {
         <div className="grid gap-2 md:gap-4 lg:grid-cols-2 mb-4">
           {/* CONCEPTION TUBETYPE (LOGIQUE VÉLO) */}
           <div
-            className="bg-taupe-50 dark:bg-taupe-900 px-3 py-3 rounded-xl
+            className="bg-brown-50 dark:bg-brown-800 px-3 py-3 rounded-xl
                              shadow-md hover:shadow-lg transition-shadow
                            dark:shadow-neutral-900 dark:hover:shadow-neutral-950
-                             flex flex-col h-full border-t-4 border-taupe-600"
+                             flex flex-col h-full border-t-4 border-[#783e19] dark:border-brown-300"
           >
             <div className="flex items-center justify-between mb-2">
               <h5 className="font-semibold flex items-center gap-1">
@@ -60,23 +66,32 @@ const Pneu = () => {
             </div>
             <div>
               <p className="text-sm flex-grow">
-                Pneus équipés d&apos;une <b>chambre à air</b>&nbsp;: simples,
-                légers et économiques.
+                Pneus équipés d&apos;une{' '}
+                <strong className="text-amber-900 dark:text-brown-200">
+                  chambre à air
+                </strong>
+                &nbsp;: simples, légers et économiques.
                 <br />
                 On les trouve généralement sur les vélos.
                 <br />
                 Leur taille (exprimée en pouces) correspond au{' '}
-                <b>diamètre extérieur du pneu</b> gonflé et à la{' '}
-                <b>largeur du pneu</b>.
+                <strong className="text-amber-900 dark:text-brown-200">
+                  diamètre extérieur du pneu
+                </strong>{' '}
+                gonflé et à la{' '}
+                <strong className="text-amber-900 dark:text-brown-200">
+                  largeur du pneu
+                </strong>
+                .
               </p>
-              <div className="mt-2 text-sm bg-black/5 dark:bg-white/5 p-2 rounded-lg">
-                <span className="font-mono text-xs uppercase tracking-wider block text-taupe-600 dark:text-taupe-400 mb-0.5">
+              <div className="mt-2 text-sm bg-black/5 dark:bg-[#2b1d17] p-2 rounded-lg">
+                <span className="font-mono text-xs uppercase tracking-wider block text-[#783e19] dark:text-brown-300 mb-0.5">
                   Notation type Vélo&nbsp;:
                 </span>
-                <i className="font-semibold text-neutral-800 dark:text-neutral-300">
+                <i className="font-semibold text-neutral-800 dark:text-neutral-200">
                   18&quot;x2.5&quot;
                 </i>
-                <div className="mt-1 pl-2 text-xs border-l-2 border-taupe-400 text-neutral-800 dark:text-neutral-300">
+                <div className="mt-1 pl-2 text-xs border-l-2 border-brown-700 dark:border-brown-300 text-neutral-800 dark:text-neutral-200">
                   • <b>18&quot;</b> : diamètre extérieur total de la roue
                   <br />• <b>2.5&quot;</b> : largeur du pneu
                 </div>
@@ -86,10 +101,10 @@ const Pneu = () => {
 
           {/* CONCEPTION TUBELESS (LOGIQUE SCOOTER / MOTO) */}
           <div
-            className="bg-taupe-50 dark:bg-taupe-900 px-3 py-3 rounded-xl
+            className="bg-brown-50 dark:bg-brown-800 px-3 py-3 rounded-xl
                              shadow-md hover:shadow-lg transition-shadow
                            dark:shadow-neutral-900 dark:hover:shadow-neutral-950
-                             flex flex-col h-full border-t-4 border-taupe-600"
+                             flex flex-col h-full border-t-4 border-[#783e19] dark:border-brown-300"
           >
             <div className="flex items-center justify-between mb-2">
               <h5 className="font-semibold flex items-center gap-1">
@@ -100,37 +115,48 @@ const Pneu = () => {
               </span>
             </div>
             <p className="text-sm flex-grow">
-              Pneus étanches <b>sans chambre à air</b>&nbsp;: plus résistants
-              aux crevaisons mais plus lourds et au montage plus technique.
+              Pneus étanches{' '}
+              <strong className="text-amber-900 dark:text-brown-200">
+                sans chambre à air
+              </strong>
+              &nbsp;: plus résistants aux crevaisons mais plus lourds et au
+              montage plus technique.
               <br /> On les trouve généralement sur les scooters.
               <br />
-              Leur taille correspond à la <b>largeur du pneu</b> et au{' '}
-              <b>diamètre de la jante</b>.
+              Leur taille correspond à la{' '}
+              <strong className="text-amber-900 dark:text-brown-200">
+                largeur du pneu
+              </strong>{' '}
+              et au{' '}
+              <strong className="text-amber-900 dark:text-brown-200">
+                diamètre de la jante
+              </strong>
+              .
             </p>
-            <div className="mt-2 text-sm bg-black/5 dark:bg-white/5 p-2 rounded-lg space-y-2">
+            <div className="mt-2 text-sm bg-black/5 dark:bg-[#2b1d17] p-2 rounded-lg space-y-2">
               <div>
-                <span className="font-mono text-xs uppercase tracking-wider block text-taupe-600 dark:text-taupe-400 mb-0.5">
+                <span className="font-mono text-xs uppercase tracking-wider block text-[#783e19] dark:text-brown-300 mb-0.5">
                   Notation type Scooter&nbsp;:
                 </span>
-                <i className="font-semibold text-neutral-800 dark:text-neutral-300">
+                <i className="font-semibold text-neutral-800 dark:text-neutral-200">
                   2.5&quot;-14&quot;
                 </i>
-                <span className=" text-xs text-neutral-800 dark:text-neutral-300 mb-0.5">
+                <span className=" text-xs text-neutral-800 dark:text-neutral-200 mb-0.5">
                   &nbsp;(en pouces)
                 </span>
-                <div className="mt-1 pl-2 text-xs border-l-2 border-taupe-400 text-neutral-800 dark:text-neutral-300">
+                <div className="mt-1 pl-2 text-xs border-l-2 border-brown-700 dark:border-brown-300 text-neutral-800 dark:text-neutral-200">
                   • <b>2.5&quot;</b> : largeur du pneu
                   <br />• <b>14&quot;</b> : diamètre de la jante
                 </div>
               </div>
               <div className="border-t border-black/10 dark:border-white/10 pt-1">
-                <i className="font-semibold text-neutral-800 dark:text-neutral-300">
+                <i className="font-semibold text-neutral-800 dark:text-neutral-200">
                   80/90-14
                 </i>{' '}
-                <span className=" text-xs text-neutral-800 dark:text-neutral-300 mb-0.5">
+                <span className=" text-xs text-neutral-800 dark:text-neutral-200 mb-0.5">
                   &nbsp;(en millimètres)
                 </span>
-                <div className="mt-1 pl-2 text-xs border-l-2 border-taupe-400 text-neutral-800 dark:text-neutral-300">
+                <div className="mt-1 pl-2 text-xs border-l-2 border-brown-700 dark:border-brown-300 text-neutral-800 dark:text-neutral-200">
                   • <b>80</b> : largeur du pneu (mm)
                   <br />• <b>90</b> : hauteur du flanc (en %) = 90% de 80
                   (≈72mm)
@@ -142,13 +168,12 @@ const Pneu = () => {
         </div>
       </div>
 
-      <p className="mt-4 mb-0">
-        Deux petites particularités dans le monde des gyroroues&nbsp;:
-      </p>
-      <ul className="compactlist2 mb-2">
+      <ul className="compactlist mb-2">
+        Deux particularités dans le monde des gyroroues&nbsp;:
         <li>
-          La valve est très souvent <b>coudée</b>, pour faciliter l&apos;accès
-          et le gonflage.
+          La valve est très souvent{' '}
+          <strong className="text-amber-900 dark:text-brown-200">coudée</strong>{' '}
+          afin de faciliter l&apos;accès et le gonflage.
         </li>
         <li>
           Les tailles des gyroroues (14&quot;, 16&quot;, 18&quot;, 20&quot;,
@@ -168,7 +193,10 @@ const Pneu = () => {
       <p className="mt-4">Il existe 3 grandes catégories&nbsp;:</p>
       <ul className="compactlist2 mb-0">
         <li>
-          <b>Route / Street </b>(slick)&nbsp;: structure et surface lisses.
+          <strong className="text-amber-900 dark:text-brown-200">
+            Route / Street{' '}
+          </strong>
+          (<i>slick</i>)&nbsp;: structure et surface lisses.
           <br />
           Avantages&nbsp;: stabilité, silence, gain d&apos;autonomie si
           correctement gonflé.
@@ -176,15 +204,20 @@ const Pneu = () => {
           Inconvénients&nbsp;: adhérence limitée sur terrain humide ou meuble.
         </li>
         <li>
-          <b>Tout-terrain / Off-road </b>(cramponné)&nbsp;: structure et reliefs
-          marqués.
+          <strong className="text-amber-900 dark:text-brown-200">
+            Tout-terrain / Off-road{' '}
+          </strong>
+          (<i>cramponné</i>)&nbsp;: structure et reliefs marqués.
           <br />
           Avantages&nbsp;: meilleure accroche sur terre, gravier, herbe, boue.
           <br />
           Inconvénients&nbsp;: bruit, vibrations, moins d&apos;autonomie.
         </li>
         <li>
-          <b>Hybride / Mixte </b>(semi-cramponné)&nbsp;: <br />
+          <strong className="text-amber-900 dark:text-brown-200">
+            Hybride / Mixte{' '}
+          </strong>
+          (<i>semi-cramponné</i>)&nbsp;: <br />
           Avantages&nbsp;: très bon compromis pour la ville et les chemins.
           <br />
           Inconvénients&nbsp;: mauvais nulle part, mais aussi excellent nulle
@@ -200,15 +233,19 @@ const Pneu = () => {
         usage.
       </p>
       <p className="mb-6">
-        👉 Le choix du pneu dépend donc de l&apos;usage&nbsp;: inutile
-        d&apos;imposer son choix ou sa préférence aux autres&nbsp;!
+        👉 Le{' '}
+        <strong className="text-amber-900 dark:text-brown-200">
+          choix du pneu dépend donc de l&apos;usage
+        </strong>
+        &nbsp;: inutile d&apos;imposer son choix ou sa préférence aux
+        autres&nbsp;!
       </p>
 
       {/*---------------------------------------------------------------*/}
       {/*------------------ PRESSION -----------------------------------*/}
-      <h4 className="mt-6 mb-2 scroll-mt-40" id="guide-pneu-pression">
+      <h3 className="mt-6 mb-2 scroll-mt-40" id="guide-pneu-pression">
         ➡️ Pression : un réglage clé
-      </h4>
+      </h3>
       <div className="mt-3 mb-3">
         <p className="">
           Les indications sur les pneus ne sont pas toujours simples à lire, et
@@ -221,7 +258,7 @@ const Pneu = () => {
         </p>
         <p className="mt-2">
           La pression du pneu{' '}
-          <strong>
+          <strong className="text-amber-900 dark:text-brown-200">
             dépendra principalement du poids du wheeler et de la taille de la
             roue (14&quot;, 16&quot;, 18&quot;, 20&quot;)
           </strong>
@@ -232,7 +269,7 @@ const Pneu = () => {
           <li>soit en psi (unité anglo-saxonne 14,5psi &asymp; 1bar)</li>
         </ul>
       </div>
-      <div className="pinkBlock_pneu mb-2">
+      <div className="mb-2 mt-0 space-y-0 rounded-lg border-l-4 border-[#783e19] bg-brown-100 p-4 shadow-md transition-shadow dark:border-brown-300 dark:bg-brown-800 md:ml-2 md:mr-2 md:mt-0">
         <b className="mb-0 mt-0">
           ⚠️ Sous-gonfler son pneu (&lt;2 bars), c&apos;est prendre le risque
           d&apos;abîmer la jante…
@@ -250,7 +287,7 @@ const Pneu = () => {
 
       {/*----------------------- repères pratiques -----------------------------*/}
       <div>
-        <p className="font-semibold mt-3">
+        <p className="font-semibold mt-3 text-amber-900 dark:text-brown-200">
           🔍 Quelques repères pratiques&nbsp;:
         </p>
         <ul className="mb-0 list-none pl-5 [&>li]:relative [&>li]:pl-4 [&>li::before]:content-['➤'] [&>li::before]:absolute [&>li::before]:left-0">
@@ -281,35 +318,43 @@ const Pneu = () => {
         aria-label="Tableau des pressions recommandées"
         tabIndex={0}
       >
-        <table className="mx-auto w-full min-w-[32rem] max-w-2xl table-auto border-collapse border border-gray-300 text-sm">
+        <table className="mx-auto w-full min-w-[32rem] max-w-2xl table-auto border-collapse border border-gray-600 dark:border-gray-300 text-sm">
           <thead>
-            <tr className="bg-gray-200 dark:bg-neutral-700">
-              <th className="border border-gray-300 px-3 py-2">Poids</th>
-              <th className="border border-gray-300 px-3 py-2">14-16&quot;</th>
-              <th className="border border-gray-300 px-3 py-2">18&quot;</th>
-              <th className="border border-gray-300 px-3 py-2">20&quot;</th>
+            <tr className="bg-brown-200 dark:bg-brown-700">
+              <th className="border border-gray-600 dark:border-gray-300 px-3 py-2">
+                Poids
+              </th>
+              <th className="border border-gray-600 dark:border-gray-300 px-3 py-2">
+                14-16&quot;
+              </th>
+              <th className="border border-gray-600 dark:border-gray-300 px-3 py-2">
+                18&quot;
+              </th>
+              <th className="border border-gray-600 dark:border-gray-300 px-3 py-2">
+                20&quot;
+              </th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td className="border font-bold border-gray-300 px-2 py-2 bg-gray-200 dark:bg-neutral-700">
+              <td className="border font-bold border-gray-600 dark:border-gray-300 px-2 py-2 bg-brown-200 dark:bg-brown-700">
                 &lt; 70 kg
               </td>
-              <td className="border text-center border-gray-300 px-2 py-2">
+              <td className="border text-center border-gray-600 dark:border-gray-300 px-2 py-2">
                 2.3 &ndash; 2.6 bars
                 <br />
                 <span className="text-xs text-gray-500 dark:text-gray-400">
                   (33 &ndash; 38 psi)
                 </span>
               </td>
-              <td className="border text-center border-gray-300 px-2 py-2">
+              <td className="border text-center border-gray-600 dark:border-gray-300 px-2 py-2">
                 2.0 &ndash; 2.4 bars
                 <br />
                 <span className="text-xs text-gray-500 dark:text-gray-400">
                   (29 &ndash; 35 psi)
                 </span>
               </td>
-              <td className="border text-center border-gray-300 px-2 py-2">
+              <td className="border text-center border-gray-600 dark:border-gray-300 px-2 py-2">
                 1.8 &ndash; 2.2 bars
                 <br />
                 <span className="text-xs text-gray-500 dark:text-gray-400">
@@ -319,24 +364,24 @@ const Pneu = () => {
             </tr>
 
             <tr>
-              <td className="border font-bold border-gray-300 px-2 py-2 bg-gray-200 dark:bg-neutral-700">
+              <td className="border font-bold border-gray-600 dark:border-gray-300 px-2 py-2 bg-brown-200 dark:bg-brown-700">
                 70 &ndash; 90 kg
               </td>
-              <td className="border text-center border-gray-300 px-2 py-2">
+              <td className="border text-center border-gray-600 dark:border-gray-300 px-2 py-2">
                 2.6 &ndash; 3.0 bars
                 <br />
                 <span className="text-xs text-gray-500 dark:text-gray-400">
                   (38 &ndash; 44 psi)
                 </span>
               </td>
-              <td className="border text-center border-gray-300 px-2 py-2">
+              <td className="border text-center border-gray-600 dark:border-gray-300 px-2 py-2">
                 2.3 &ndash; 2.8 bars
                 <br />
                 <span className="text-xs text-gray-500 dark:text-gray-400">
                   (33 &ndash; 41 psi)
                 </span>
               </td>
-              <td className="border text-center border-gray-300 px-2 py-2">
+              <td className="border text-center border-gray-600 dark:border-gray-300 px-2 py-2">
                 2.0 &ndash; 2.5 bars
                 <br />
                 <span className="text-xs text-gray-500 dark:text-gray-400">
@@ -346,24 +391,24 @@ const Pneu = () => {
             </tr>
 
             <tr>
-              <td className="border font-bold border-gray-300 px-2 py-2 bg-gray-200 dark:bg-neutral-700">
+              <td className="border font-bold border-gray-600 dark:border-gray-300 px-2 py-2 bg-brown-200 dark:bg-brown-700">
                 &gt; 90 kg
               </td>
-              <td className="border text-center border-gray-300 px-2 py-2">
+              <td className="border text-center border-gray-600 dark:border-gray-300 px-2 py-2">
                 2.8 &ndash; 3.4 bars
                 <br />
                 <span className="text-xs text-gray-500 dark:text-gray-400">
                   (41 &ndash; 49 psi)
                 </span>
               </td>
-              <td className="border text-center border-gray-300 px-2 py-2">
+              <td className="border text-center border-gray-600 dark:border-gray-300 px-2 py-2">
                 2.6 &ndash; 3.2 bars
                 <br />
                 <span className="text-xs text-gray-500 dark:text-gray-400">
                   (38 &ndash; 46 psi)
                 </span>
               </td>
-              <td className="border text-center border-gray-300 px-2 py-2">
+              <td className="border text-center border-gray-600 dark:border-gray-300 px-2 py-2">
                 2.3 &ndash; 2.8 bars
                 <br />
                 <span className="text-xs text-gray-500 dark:text-gray-400">
@@ -374,23 +419,26 @@ const Pneu = () => {
           </tbody>
         </table>
       </div>
-      <p className="pl-5 font-semibold mt-2">
-        N&apos;hésite pas à tester plusieurs pressions pour trouver ton
-        équilibre&nbsp;!
-      </p>
-      <p className="pl-5 text-gray-600 dark:text-gray-400 text-sm">
-        Ces valeurs sont des repères issus de retours d&apos;expérience. Elles
-        restent indicatives et doivent être ajustées en fonction des éventuelles
-        recommandations des fabricants (en cas de doute, privilégier une
-        pression légèrement plus élevée plutôt que trop faible).
-      </p>
+      <div>
+        <p className="pl-5 font-semibold mt-2 text-amber-900 dark:text-brown-200">
+          N&apos;hésite pas à tester plusieurs pressions pour trouver ton
+          équilibre&nbsp;!
+        </p>
+        <p className="pl-5 text-gray-600 dark:text-gray-400 text-sm">
+          Ces valeurs sont des repères issus de retours d&apos;expérience. Elles{' '}
+          <u>restent indicatives</u> et doivent être ajustées en fonction des
+          éventuelles recommandations des fabricants (en cas de doute,
+          privilégier une pression légèrement plus élevée plutôt que trop
+          faible).
+        </p>
+      </div>
 
       {/*---------------------------------------------------------------*/}
       {/*------------------ENTRETIEN -----------------------------------*/}
-      <h4 id="guide-pneu-changement" className="mt-6 mb-2 scroll-mt-40">
+      <h3 id="guide-pneu-changement" className="mt-6 mb-2 scroll-mt-40">
         ➡️ Entretenir et changer son pneu
-      </h4>
-      <div className="pinkBlock_pneu mb-2">
+      </h3>
+      <div className="mb-2 mt-0 space-y-0 rounded-lg border-l-4 border-[#783e19] bg-brown-100 p-4 shadow-md transition-shadow dark:border-brown-300 dark:bg-brown-800 md:ml-2 md:mr-2 md:mt-0">
         <b className="mb-0 mt-0">
           ⚠️ Un pneu usé = moins d&apos;adhérence + risque de chute.
         </b>

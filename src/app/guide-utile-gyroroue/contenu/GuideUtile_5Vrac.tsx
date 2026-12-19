@@ -62,8 +62,8 @@ const Practical_Vrac = () => {
             >
               le site officiel Service-Public.fr
             </Link>{' '}
-            précise les règles (requis au-delà de 1&nbsp;500€, informations à
-            faire apparaitre, etc.) pour les autres biens.
+            précise les règles pour les autres biens (requis au-delà de
+            1&nbsp;500€, informations à faire apparaitre,...).
           </p>
           <p className="mb-2">
             Un modèle simplifié (.docx) est disponible ❇️

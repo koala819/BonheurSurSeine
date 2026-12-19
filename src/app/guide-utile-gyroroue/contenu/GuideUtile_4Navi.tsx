@@ -43,18 +43,18 @@ const Practical_Vrac = () => {
       {/*--------------------------------------------------------*/}
       <div className="mt-0 mb-0 flex flex-col items-center gap-4 sm:flex-row">
         <aside className="space-y-2 sm:w-1/2 md:w-3/5">
-          <div className="blueBlock mb-3">
-            <h4>
+          <div className="mb-4 mt-4 rounded-lg border-l-4 border-pink-600 bg-pink-100 p-4 shadow-md transition-shadow dark:border-pink-400 dark:bg-pink-900/50 md:ml-2 md:mr-2 md:mt-0">
+            <b className="mb-0 mt-0 text-lg">
               📢 En 2 mots&nbsp;: <br />
               &emsp;&emsp;&laquo;&nbsp;Allons rouler&nbsp;!&nbsp;&raquo;
-            </h4>
+            </b>
           </div>
           <p className="mb-0 ml-3">
             Tout le monde connait{' '}
             <Link
               href="https://maps.google.com/"
               target="_blank"
-              className="link-style"
+              className="underline hover:text-pink-800 dark:hover:text-pink-300"
             >
               Google&nbsp;Maps
             </Link>
@@ -88,7 +88,7 @@ const Practical_Vrac = () => {
         {/* Section avec 2 capsules de même hauteur */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
           {/* Capsule cartographie */}
-          <div className="bg-gray-100 dark:bg-gray-800 p-4 rounded-xl shadow flex flex-col">
+          <div className="bg-gradient-to-br from-pink-100/80 to-pink-50/50 dark:from-pink-950/40 dark:to-pink-950/60 p-4 rounded-xl shadow flex flex-col">
             <h4 className="font-semibold mb-3 text-gray-900 dark:text-gray-200">
               🗺️ Site de cartographie
             </h4>
@@ -97,7 +97,7 @@ const Practical_Vrac = () => {
                 <Link
                   href="https://www.cyclosm.org/"
                   target="_blank"
-                  className="link-style"
+                  className="underline hover:text-pink-800 dark:hover:text-pink-300"
                 >
                   CyclOSM
                 </Link>{' '}
@@ -106,7 +106,7 @@ const Practical_Vrac = () => {
                 <Link
                   href="https://fr.eurovelo.com/#routes-and-countries"
                   target="_blank"
-                  className="link-style"
+                  className="underline hover:text-pink-800 dark:hover:text-pink-300"
                 >
                   Eurovelo
                 </Link>
@@ -115,7 +115,7 @@ const Practical_Vrac = () => {
                 <Link
                   href="https://gmap2xxx.sdesimeur.com/"
                   target="_blank"
-                  className="link-style"
+                  className="underline hover:text-pink-800 dark:hover:text-pink-300"
                 >
                   Gmap2xxx
                 </Link>{' '}
@@ -125,7 +125,7 @@ const Practical_Vrac = () => {
                 <Link
                   href="https://www.opencyclemap.org/"
                   target="_blank"
-                  className="link-style"
+                  className="underline hover:text-pink-800 dark:hover:text-pink-300"
                 >
                   OpenCycleMap
                 </Link>{' '}
@@ -134,7 +134,7 @@ const Practical_Vrac = () => {
                 <Link
                   href="https://www.af3v.org/les-voies-vertes/carte-du-schema-national-des-veloroutes-et-voies-vertes/"
                   target="_blank"
-                  className="link-style"
+                  className="underline hover:text-pink-800 dark:hover:text-pink-300"
                 >
                   Voies vertes
                 </Link>{' '}
@@ -143,7 +143,7 @@ const Practical_Vrac = () => {
             </ul>
           </div>
           {/* Capsule ÉQUIPEMENTS */}
-          <div className="bg-gray-100 dark:bg-gray-800 p-4 rounded-xl shadow flex flex-col">
+          <div className="bg-gradient-to-br from-pink-100/80 to-pink-50/50 dark:from-pink-950/40 dark:to-pink-950/60 p-4 rounded-xl shadow flex flex-col">
             <h4 className="font-semibold mb-3 text-gray-900 dark:text-gray-200">
               📲 Applis de navigation
             </h4>
@@ -152,7 +152,7 @@ const Practical_Vrac = () => {
                 <Link
                   href="https://geovelo.app/fr/"
                   target="_blank"
-                  className="link-style"
+                  className="underline hover:text-pink-800 dark:hover:text-pink-300"
                 >
                   Géovélo
                 </Link>{' '}
@@ -161,7 +161,7 @@ const Practical_Vrac = () => {
                 <Link
                   href="https://www.komoot.com/fr-fr/devices"
                   target="_blank"
-                  className="link-style"
+                  className="underline hover:text-pink-800 dark:hover:text-pink-300"
                 >
                   Komoot
                 </Link>
@@ -170,7 +170,7 @@ const Practical_Vrac = () => {
                 <Link
                   href="https://fr.wikiloc.com/outdoor-navigation-app?ref=home"
                   target="_blank"
-                  className="link-style"
+                  className="underline hover:text-pink-800 dark:hover:text-pink-300"
                 >
                   Wikiloc
                 </Link>
@@ -181,7 +181,7 @@ const Practical_Vrac = () => {
                   href="https://apps.apple.com/fr/app/darknessbot/id1108403878"
                   rel="noopener noreferrer"
                   target="_blank"
-                  className="link-style inline-flex items-center gap-x-1"
+                  className="underline hover:text-pink-800 dark:hover:text-pink-300 inline-flex items-center gap-x-1"
                 >
                   <FaApple />
                 </Link>
@@ -190,7 +190,7 @@ const Practical_Vrac = () => {
                   href="https://play.google.com/store/apps/details?id=com.darknessproduction.darknessbot"
                   rel="noopener noreferrer"
                   target="_blank"
-                  className="link-style inline-flex items-center gap-x-1"
+                  className="underline hover:text-pink-800 dark:hover:text-pink-300 inline-flex items-center gap-x-1"
                 >
                   <FaAndroid />
                 </Link>{' '}
@@ -198,7 +198,7 @@ const Practical_Vrac = () => {
                 <Link
                   href="https://euc.world/"
                   target="_blank"
-                  className="link-style inline-flex items-center gap-x-1"
+                  className="underline hover:text-pink-800 dark:hover:text-pink-300 inline-flex items-center gap-x-1"
                 >
                   <FaAndroid />
                 </Link>
@@ -208,8 +208,11 @@ const Practical_Vrac = () => {
           </div>
         </div>
         <p className="mt-0 mb-4 text-left">
-          <strong>Rappel&nbsp;:</strong> pour être utilisée sur voie publique,
-          la roue doit être <span className="underline">bridée à 25km/h</span>.
+          <strong className="text-pink-800 dark:text-pink-600">
+            Rappel&nbsp;:
+          </strong>{' '}
+          pour être utilisée sur voie publique, la roue doit être{' '}
+          <span className="underline">bridée à 25km/h</span>.
         </p>
       </section>
       {/*--------------------------------------------------------*/}
@@ -230,14 +233,20 @@ const Practical_Vrac = () => {
           </aside>
           <aside className="sm:w-2/3 lg:w-2/3 space-y-3 mb-1 ml-2">
             <p className="">
-              <b>Wikiloc </b>est particulièrement apprécié par certains
-              wheelers. Deux catégories sont utilisées&nbsp;:{' '}
+              <strong className="text-pink-800 dark:text-pink-600">
+                Wikiloc{' '}
+              </strong>
+              est particulièrement apprécié par certains wheelers. Deux
+              catégories sont utilisées&nbsp;:{' '}
               <i>&laquo;&nbsp;Monocycle de montagne&nbsp;&raquo;</i> et{' '}
               <i>&laquo;&nbsp;Segway&nbsp;&raquo;</i>.
             </p>
             <p className="mb-0">
               Voici quelques contributeurs très actifs pour{' '}
-              <strong>découvrir de super parcours</strong>&nbsp;:
+              <strong className="text-pink-800 dark:text-pink-600">
+                découvrir de super parcours
+              </strong>
+              &nbsp;:
             </p>
           </aside>
         </div>
@@ -274,7 +283,7 @@ const Practical_Vrac = () => {
           <aside className="sm:w-1/2 md:w-2/5 lg:w-2/5 flex">
             <p className="">
               La plateforme permet de{' '}
-              <strong>
+              <strong className="text-pink-800 dark:text-pink-600">
                 découvrir, télécharger, suivre, et enregistrer des itinéraires,
               </strong>{' '}
               puis de les documenter (textes, photos, commentaires) et à son
@@ -283,7 +292,9 @@ const Practical_Vrac = () => {
               et ainsi organiser ses propres sorties&nbsp;!
               <br />
               <br />
-              <strong>A toi de jouer&nbsp;!</strong>
+              <strong className="text-pink-800 dark:text-pink-600">
+                A toi de jouer&nbsp;!
+              </strong>
             </p>
           </aside>
           <aside className="sm:w-1/2 md:w-3/5 lg:w-3/5 flex flex-col space-y-0 place-items-center">
@@ -309,12 +320,17 @@ const Practical_Vrac = () => {
         </div>
       </section>
       {/*--------------------------------------------------------*/}
-      <div className="blueBlock mt-3 mb-3">
-        <h4 className="mt-0 mb-2">📢 Offroad, vous avez dit offroad&nbsp;?</h4>
+      <div className="mb-4 mt-4 rounded-lg border-l-4 border-pink-600 bg-pink-100 p-4 shadow-md transition-shadow dark:border-pink-400 dark:bg-pink-900/50 md:ml-2 md:mr-2 md:mt-0">
+        <h4 className="mt-0 mb-2">
+          📢 &laquo;&nbsp;Offroad&nbsp;&raquo;? vous avez dit offroad&nbsp;?
+        </h4>
         <p>
-          Les gyroroues peuvent rouler sur presque toutes les surfaces. Mais
-          attention : le terme <strong>offroad</strong> (ou tout-terrain)
-          recouvre des réalités très différentes.
+          Une monoroue électrique peut rouler sur presque toutes les surfaces.
+          Mais attention : le terme offroad (ou tout-terrain){' '}
+          <strong className="text-pink-800 dark:text-pink-200">
+            recouvre des réalités très différentes
+          </strong>
+          .
         </p>
         <ul className="compactlist2">
           <li>
@@ -332,7 +348,7 @@ const Practical_Vrac = () => {
             <li>
               <Link
                 href="/debuter-gyroroue#bonsens"
-                className="link-style font-bold text-black dark:text-white"
+                className="underline text-pink-800 hover:text-pink-600 dark:text-pink-200 dark:hover:text-pink-100 font-bold  "
               >
                 Fais preuve de <i>bon sens</i>
               </Link>
