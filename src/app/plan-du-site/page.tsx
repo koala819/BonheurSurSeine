@@ -31,7 +31,7 @@ export default function Page() {
 
       {/* 🧑‍💻 À propos */}
       <section
-        className="max-w-6xl mx-auto bg-cyan-50 border border-cyan-100 rounded-2xl p-6 md:p-8 shadow-sm dark:bg-cyan-950/40 dark:border-cyan-800"
+        className="max-w-6xl mx-auto mt-6 bg-cyan-50 border border-cyan-100 rounded-2xl p-6 md:p-8 shadow-sm dark:bg-cyan-950/40 dark:border-cyan-800"
         id="projet"
       >
         <h2 className="text-2xl font-semibold mb-2">🧑‍💻 À propos</h2>

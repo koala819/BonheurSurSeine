@@ -121,20 +121,97 @@ const sections = [
   {
     title: "L'essentiel pour débuter",
     items: [
-      { label: '📦 Le premier déballage', href: '/debuter-gyroroue#deballage' },
-      { label: '📱 Les applications', href: '/debuter-gyroroue#applis' },
-      { label: '🦿 Les powerpads', href: '/debuter-gyroroue#powerpads' },
-      { label: '🧠 Le bon sens du wheeler', href: '/debuter-gyroroue#bonsens' },
-      { label: "🪖 Comment s'équiper ?", href: '/debuter-gyroroue#equipement' },
-      { label: "🛡️ L'assurance", href: '/debuter-gyroroue#assurance' },
-      { label: '🚦 Le code de la route', href: '/debuter-gyroroue#code' },
       {
-        label: '🛠️ Bien entretenir sa gyroroue',
+        label: '📖 6 thèmes incontournables',
+        href: '/debuter-gyroroue#debuter-p6-sommaire',
+      },
+      {
+        label: '📦 Déballage - présentation',
+        href: '/debuter-gyroroue#deballage',
+      },
+      {
+        label: '📱 Déballage - applications mobiles',
+        href: '/debuter-gyroroue#applis',
+      },
+      {
+        label: '🦿 Déballage - powerpads',
+        href: '/debuter-gyroroue#powerpads',
+      },
+      {
+        label: '🧠 Le bon sens - présentation',
+        href: '/debuter-gyroroue#bonsens',
+      },
+      {
+        label: '🧠 Le bon sens - équipement',
+        href: '/debuter-gyroroue#equipement',
+      },
+      {
+        label: "🛡️ L'assurance - présentation",
+        href: '/debuter-gyroroue#assurance',
+      },
+      {
+        label: "🛡️ L'assurance - à retenir",
+        href: '/debuter-gyroroue#assurance-a-retenir',
+      },
+      {
+        label: "🛡️ L'assurance - en cas d'accident ?",
+        href: '/debuter-gyroroue#assurance-accident',
+      },
+      {
+        label: "🛡️ L'assurance - budget",
+        href: '/debuter-gyroroue#assurance-budget',
+      },
+      {
+        label: '🚦 Code de la route - présentation',
+        href: '/debuter-gyroroue#code',
+      },
+      {
+        label: '🚴 Code de la route - circulation',
+        href: '/debuter-gyroroue#code-circulation',
+      },
+      {
+        label: '🛠️ Code de la route - équipement',
+        href: '/debuter-gyroroue#code-equipement',
+      },
+      {
+        label: '🪖 Code de la route - casque',
+        href: '/debuter-gyroroue#code-casque',
+      },
+      {
+        label: '📢 Code de la route - Sécurité Routière',
+        href: '/debuter-gyroroue#code-ressources',
+      },
+      {
+        label: '🛠️ Entretien - présentation',
         href: '/debuter-gyroroue#entretien',
       },
       {
-        label: '🌍 Les groupes & associations',
+        label: '🛠️ Entretien - les bons réflexes',
+        href: '/debuter-gyroroue#entretien-reflexes',
+      },
+      {
+        label: '🔋 Entretien - préserver la batterie',
+        href: '/debuter-gyroroue#entretien-batterie',
+      },
+      {
+        label: '🔋 Entretien - recharger en sécurité',
+        href: '/debuter-gyroroue#entretien-recharge',
+      },
+      {
+        label: '🌍 Les assos - présentation',
         href: '/debuter-gyroroue#asso',
+      },
+      {
+        label: '💬 Les assos - le salon Discord',
+        href: '/debuter-gyroroue#asso-discord',
+      },
+      {
+        label: "🤝 Les assos - l'ANUMME",
+        href: '/debuter-gyroroue#asso-anumme',
+      },
+      {
+        label: '🗺️ Les assos - la carte',
+        href: '/debuter-gyroroue#asso-carte',
       },
     ],
   },
@@ -142,31 +219,59 @@ const sections = [
     title: 'Aller plus loin',
     items: [
       {
-        label: "👁️ Comprendre la roue en 1 coup d'oeil",
+        label: '👁️ À explorer : infographies',
         href: '/guide-utile-gyroroue#guide-infographies',
       },
       {
-        label: '⚡ Batterie - fonctionnement, autonomie',
+        label: '📋 À explorer : tous les thèmes',
+        href: '/guide-utile-gyroroue#guide-sommaire-tuiles',
+      },
+      {
+        label: '⚡ Batterie - présentation',
         href: '/guide-utile-gyroroue#guide-batterie-titre',
+      },
+      {
+        label: '🔋 Batterie - fonctionnement',
+        href: '/guide-utile-gyroroue#guide-batterie-fonction',
       },
       {
         label: '🔋 Batterie - tensions min des cellules',
         href: '/guide-utile-gyroroue#guide-batterie-tension-min',
       },
       {
-        label: '🛞 Pneu - types de pneus',
+        label: '🔋 Batterie - types de cellules',
+        href: '/guide-utile-gyroroue#guide-batterie-cellules',
+      },
+      {
+        label: '🛞 Pneu - présentation',
         href: '/guide-utile-gyroroue#guide-pneu-titre',
       },
       {
-        label: '🌀 Pneu - pression et entretien',
+        label: '🛞 Pneu - types de pneus',
+        href: '/guide-utile-gyroroue#guide-pneu-types',
+      },
+      {
+        label: '🛞 Pneu - pression',
         href: '/guide-utile-gyroroue#guide-pneu-pression',
+      },
+      {
+        label: '🛞 Pneu - entretien et changement',
+        href: '/guide-utile-gyroroue#guide-pneu-changement',
       },
       {
         label: '🦿 Suspension - choix et conseils',
         href: '/guide-utile-gyroroue#guide-suspension-titre',
       },
       {
-        label: '↕️ Suspension - réglages',
+        label: '🦿 Suspension - principaux éléments',
+        href: '/guide-utile-gyroroue#guide-suspension-elements',
+      },
+      {
+        label: '🦿 Suspension - idées reçues',
+        href: '/guide-utile-gyroroue#guide-suspension-erreurs',
+      },
+      {
+        label: '🦿 Suspension - réglages',
         href: '/guide-utile-gyroroue#guide-suspension-reglages',
       },
       {
@@ -174,18 +279,34 @@ const sections = [
         href: '/guide-utile-gyroroue#guide-chemin-titre',
       },
       {
-        label: '😉 Savoir en vrac',
+        label: '😉 Savoir en vrac - présentation',
         href: '/guide-utile-gyroroue#guide-vrac-titre',
       },
       {
         label: "💸 Achat/Vente d'occasion",
         href: '/guide-utile-gyroroue#guide-vrac-occaz',
       },
+      {
+        label: '🔋 Estimer son autonomie',
+        href: '/guide-utile-gyroroue#guide-vrac-eucone',
+      },
+      {
+        label: "💡 Mode d'emploi IQlight V2",
+        href: '/guide-utile-gyroroue#guide-vrac-iqlight',
+      },
+      {
+        label: '🚧 Savoir en vrac - en construction',
+        href: '/guide-utile-gyroroue#guide-vrac-construction',
+      },
     ],
   },
   {
     title: 'Soutenir Bonheur Sur Seine',
     items: [
+      {
+        label: '📖 Présentation du soutien',
+        href: '/mille-merci#accueil',
+      },
       {
         label: '💝 Soutenir le projet',
         href: '/mille-merci#soutien',
@@ -217,6 +338,7 @@ const sections = [
     items: [
       { label: '⚖️ Mentions légales', href: '/mentions' },
       { label: '🗺️ Plan du site', href: '/plan-du-site' },
+      { label: 'ℹ️ À propos du site', href: '/plan-du-site#projet' },
       {
         label: '#️⃣ Plan du site XML (Sitemap)',
         href: '/sitemap.xml',

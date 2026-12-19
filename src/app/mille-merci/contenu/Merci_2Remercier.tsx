@@ -13,7 +13,7 @@ export default function Contact({ friends }: { friends: ContactFriends[] }) {
 
   return (
     <section className="">
-      <section id="copains" className="space-y-2 my-4 scroll-mt-36">
+      <section className="space-y-2 my-4 scroll-mt-36">
         <h2>Remerciements</h2>
         <p className="text-sm">
           <b>Bonheur sur Seine</b>, ce sont des vidéos
