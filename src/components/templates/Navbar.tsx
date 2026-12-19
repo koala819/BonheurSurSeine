@@ -119,6 +119,8 @@ const navigationGroupsMobile: NavigationGroup[] = [
   },
 ]
 
+const guidePaths = new Set(['/debuter-gyroroue', '/guide-utile-gyroroue'])
+
 function splitHref(href: string) {
   const [basePath, hash] = href.split('#')
   return { basePath, hash: hash ? `#${hash}` : '' }
@@ -163,6 +165,25 @@ export function Top() {
   const [visibleSectionId, setVisibleSectionId] = useState<string | null>(null)
   const navRef = useRef<HTMLElement>(null)
   const path = usePathname()
+
+  const navigateToGuidePage = (
+    href: string,
+    event: { preventDefault: () => void },
+  ) => {
+    if (path === href && guidePaths.has(href) && window.location.hash) {
+      event.preventDefault()
+      const oldURL = window.location.href
+      window.history.pushState(null, '', href)
+      // pushState ne déclenche pas hashchange : prévenir le guide et la navbar.
+      window.dispatchEvent(
+        new HashChangeEvent('hashchange', {
+          oldURL,
+          newURL: window.location.href,
+        }),
+      )
+      window.scrollTo({ top: 0, behavior: 'instant' })
+    }
+  }
 
   useEffect(() => {
     setIsMenuOpen(false)
@@ -234,7 +255,20 @@ export function Top() {
       )
     }
 
-    return !currentHash && !visibleSectionId
+    // Une ancre absente du menu laisse la page active ; une section du menu
+    // sélectionnée ou visible prend la priorité sur le lien de la page.
+    const activeSectionInMenu = navigationGroups.some((group) =>
+      group.items?.some((item) => {
+        const section = splitHref(item.href).hash
+        return (
+          isActivePath(path, item.href) &&
+          section !== '' &&
+          (section === currentHash || section.slice(1) === visibleSectionId)
+        )
+      }),
+    )
+
+    return !activeSectionInMenu
   }
 
   useEffect(() => {
@@ -355,6 +389,9 @@ export function Top() {
                             <Link
                               href={item.href}
                               aria-current={itemActive ? 'page' : undefined}
+                              onNavigate={(event) =>
+                                navigateToGuidePage(item.href, event)
+                              }
                               onClick={() => {
                                 if (hash) setCurrentHash(hash)
                               }}
@@ -468,6 +505,9 @@ export function Top() {
                         <Link
                           href={item.href}
                           aria-current={itemActive ? 'page' : undefined}
+                          onNavigate={(event) =>
+                            navigateToGuidePage(item.href, event)
+                          }
                           onClick={() => {
                             if (hash) setCurrentHash(hash)
                             setIsMenuOpen(false)
