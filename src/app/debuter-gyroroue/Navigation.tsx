@@ -5,8 +5,6 @@ import type { ReactNode } from 'react'
 
 import useGuideNavigation from '@/src/components/molecules/useGuideNavigation'
 
-import styles from './page.module.css'
-
 type ChapterId =
   | 'deballage'
   | 'bonsens'
@@ -83,7 +81,9 @@ export default function Navigation({
   introduction: ReactNode
   conclusion: ReactNode
 }) {
-  const { guide, navigation, lastVisited, shortcuts } = useGuideNavigation()
+  const { guide, navigation, lastVisited, shortcuts } = useGuideNavigation({
+    showTravelWithHeader: true,
+  })
 
   return (
     <div
@@ -225,7 +225,17 @@ export default function Navigation({
               </header>
 
               <div className="min-w-0 px-4 pb-6 pt-[0.9rem] sm:px-8 sm:py-4 sm:pb-8">
-                <div className={`${styles.content} min-w-0 leading-[1.65]`}>
+                <div
+                  className="min-w-0 leading-[1.65]
+                    [&>h3]:mb-[0.65rem] [&>h3]:mt-[1.8rem] [&>h3]:scroll-mt-24 [&>h3]:text-[1.15rem] [&>h3]:font-[750] [&>h3]:leading-[1.35]
+                    [&>h4]:mb-[0.65rem] [&>h4]:mt-[1.8rem] [&>h4]:scroll-mt-24 [&>h4]:text-[1.15rem] [&>h4]:font-[750] [&>h4]:leading-[1.35]
+                    [&_table_a]:inline-flex [&_table_a]:items-center
+                    max-[639px]:[&_table_th_img]:h-auto max-[639px]:[&_table_th_img]:w-6 max-[639px]:[&_table_th_img]:shrink-0
+                    max-[400px]:[&_table]:table-fixed
+                    max-[400px]:[&_table_th]:w-[6.75rem] max-[400px]:[&_table_th]:min-w-0 max-[400px]:[&_table_th]:text-xs
+                    max-[400px]:[&_table_td]:px-[0.15rem] max-[400px]:[&_table_td:nth-child(2)]:w-[3.25rem]
+                    max-[400px]:[&_table_th_img]:w-5"
+                >
                   {content}
                 </div>
               </div>
@@ -265,7 +275,7 @@ export default function Navigation({
                   {shortcuts.return && (
                     <a
                       href="#debuter-p6-themes"
-                      className={`${linkStyle} fixed left-2 top-[4.5rem] z-40 inline-flex min-h-11 items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 shadow-md dark:border-slate-800 dark:bg-slate-900 md:top-[5.5rem]`}
+                      className={`${linkStyle} fixed left-[max(0.5rem,calc((100vw_-_72rem)_/_2_-_10rem))] top-[4.5rem] z-40 inline-flex min-h-11 items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 shadow-md dark:border-slate-500 dark:bg-slate-900 md:top-[5.5rem]`}
                     >
                       <ArrowLeft aria-hidden="true" size={17} /> Tous les thèmes
                     </a>
@@ -274,7 +284,7 @@ export default function Navigation({
                     <a
                       href={`#${previous.id}`}
                       aria-label={`Thème précédent : ${previous.title}`}
-                      className={`${linkStyle} fixed bottom-4 left-2 z-40 inline-flex min-h-11 max-w-[45vw] items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm shadow-lg dark:border-slate-700 dark:bg-slate-900`}
+                      className={`${linkStyle} fixed bottom-4 left-[max(0.5rem,calc((100vw_-_72rem)_/_2_-_10rem))] z-40 inline-flex min-h-11 max-w-[45vw] items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm shadow-lg dark:border-slate-500 dark:bg-slate-900`}
                     >
                       <ArrowLeft aria-hidden="true" size={17} />
                       <span className="sm:hidden">Préc.</span>
@@ -290,7 +300,7 @@ export default function Navigation({
                     <a
                       href={`#${next.id}`}
                       aria-label={`Thème suivant : ${next.title}`}
-                      className={`${linkStyle} fixed bottom-4 right-2 z-40 inline-flex min-h-11 max-w-[45vw] items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-right text-sm shadow-lg dark:border-slate-700 dark:bg-slate-900`}
+                      className={`${linkStyle} fixed bottom-4 right-[max(0.5rem,calc((100vw_-_72rem)_/_2_-_10rem))] z-40 inline-flex min-h-11 max-w-[45vw] items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-right text-sm shadow-lg dark:border-slate-500 dark:bg-slate-900`}
                     >
                       <span className="sm:hidden">Suiv.</span>
                       <span className="hidden sm:block">

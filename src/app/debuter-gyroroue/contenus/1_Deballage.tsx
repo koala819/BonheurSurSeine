@@ -614,7 +614,7 @@ const Deballage = () => {
             >
               <Image
                 src={powerpads}
-                alt="Assemblage d'une batterie lithium-ion"
+                alt="Powerpads"
                 className="rounded-lg w-full object-cover shadow-sm
                         min-w-[90px] max-w-[200px]"
                 priority={false}

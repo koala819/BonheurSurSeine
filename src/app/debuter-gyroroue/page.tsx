@@ -156,7 +156,7 @@ export default function Page() {
                 </div>
               </div>
               <div className="max-w-6xl mx-auto">
-                <p className="mx-auto mb-3 mt-8 text-xs font-extrabold uppercase tracking-[0.08em] text-slate-700 dark:text-slate-300">
+                <p className="mx-auto mb-3 mt-8 text-xs font-extrabold uppercase tracking-[0.08em] text-green-700 dark:text-green-600">
                   À explorer à ton rythme
                 </p>{' '}
               </div>
