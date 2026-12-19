@@ -10,7 +10,8 @@ import { usePathname } from 'next/navigation'
 import { Button } from '@/components/ui/button'
 import { ThemeSwitcher } from '@/src/components/util/ThemeSwitcher'
 
-import logo from '@/public/BonheurSurSeine_logo.png'
+import logoAnim from '@/public/BonheurSurSeine_accueil_logo_anim.gif'
+import logoStatic from '@/public/BonheurSurSeine_logo.png'
 
 type NavigationItem = {
   label: string
@@ -21,7 +22,7 @@ type NavigationGroup = {
   id: string
   label: string
   href: string
-  items: NavigationItem[]
+  items?: NavigationItem[]
 }
 
 const navigationGroups: NavigationGroup[] = [
@@ -81,8 +82,50 @@ const navigationGroups: NavigationGroup[] = [
   },
 ]
 
+const navigationGroupsMobile: NavigationGroup[] = [
+  {
+    id: 'bonheurscore',
+    label: 'BonheurScore',
+    href: '/BonheurScore',
+  },
+  {
+    id: 'codes-promo',
+    label: 'Codes Promo',
+    href: '/codes-promo',
+  },
+  {
+    id: 'tout-savoir',
+    label: 'Tout savoir',
+    href: '/tout-savoir-gyroroue',
+    items: [
+      { label: 'Accueil', href: '/tout-savoir-gyroroue' },
+      { label: 'Vidéos YouTube', href: '/videos-youtube' },
+      { label: 'Apprendre la gyroroue', href: '/apprendre-gyroroue' },
+      { label: 'Choisir sa gyroroue', href: '/choisir-gyroroue' },
+      { label: "L'essentiel pour débuter", href: '/debuter-gyroroue' },
+      { label: 'Aller plus loin', href: '/guide-utile-gyroroue' },
+      { label: "Le p'tit Dico du Bonheur", href: '/le-petit-dico-bonheur' },
+    ],
+  },
+  {
+    id: 'boite-a-idees',
+    label: 'Boîte à idées',
+    href: '/boite-a-idees',
+  },
+  {
+    id: 'soutenir',
+    label: 'Soutenir',
+    href: '/mille-merci',
+  },
+]
+
+function splitHref(href: string) {
+  const [basePath, hash] = href.split('#')
+  return { basePath, hash: hash ? `#${hash}` : '' }
+}
+
 function isActivePath(pathname: string, href: string) {
-  const basePath = href.split('#')[0]
+  const { basePath } = splitHref(href)
   if (!basePath) return false
   return pathname === basePath || pathname.startsWith(`${basePath}/`)
 }
@@ -90,13 +133,8 @@ function isActivePath(pathname: string, href: string) {
 function isGroupActive(pathname: string, group: NavigationGroup) {
   return (
     isActivePath(pathname, group.href) ||
-    group.items.some((item) => isActivePath(pathname, item.href))
+    (group.items?.some((item) => isActivePath(pathname, item.href)) ?? false)
   )
-}
-
-function splitHref(href: string) {
-  const [basePath, hash] = href.split('#')
-  return { basePath, hash: hash ? `#${hash}` : '' }
 }
 
 function ConcaveUnderline() {
@@ -121,7 +159,6 @@ function ConcaveUnderline() {
 
 export function Top() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const [openMobileGroup, setOpenMobileGroup] = useState<string | null>(null)
   const [currentHash, setCurrentHash] = useState('')
   const [visibleSectionId, setVisibleSectionId] = useState<string | null>(null)
   const navRef = useRef<HTMLElement>(null)
@@ -129,7 +166,6 @@ export function Top() {
 
   useEffect(() => {
     setIsMenuOpen(false)
-    setOpenMobileGroup(null)
     setCurrentHash(typeof window !== 'undefined' ? window.location.hash : '')
   }, [path])
 
@@ -142,7 +178,7 @@ export function Top() {
   // Détecte quelle section ancrée (#id) est affichée dans la fenêtre
   useEffect(() => {
     const sectionIds = navigationGroups
-      .flatMap((group) => group.items)
+      .flatMap((group) => group.items ?? [])
       .filter((item) => isActivePath(path, item.href))
       .map((item) => splitHref(item.href).hash.replace(/^#/, ''))
       .filter(Boolean)
@@ -210,7 +246,6 @@ export function Top() {
         !navRef.current?.contains(event.target)
       ) {
         setIsMenuOpen(false)
-        setOpenMobileGroup(null)
       }
     }
 
@@ -221,7 +256,6 @@ export function Top() {
         )
         focusTarget?.focus()
         setIsMenuOpen(false)
-        setOpenMobileGroup(null)
       }
     }
 
@@ -243,18 +277,27 @@ export function Top() {
         <Link
           href="/"
           aria-label="Bonheur Sur Seine - Accueil"
-          className="shrink-0 rounded-full ring-2 ring-white/60 shadow-md transition-transform duration-200 ease-out hover:scale-105 hover:ring-text-link dark:hover:ring-orange-600 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-text-link dark:focus-visible:outline-orange-600 motion-reduce:transform-none motion-reduce:transition-none"
+          className="group/logo relative shrink-0 overflow-hidden rounded-full ring-2 ring-white/60 shadow-md transition-transform duration-200 ease-out hover:scale-105 hover:ring-text-link active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-text-link dark:hover:ring-orange-600 dark:focus-visible:outline-orange-600 motion-reduce:transform-none motion-reduce:transition-none"
         >
           <Image
-            src={logo}
+            src={logoStatic}
             alt=""
-            className="h-11 w-11 rounded-full object-contain md:h-12 md:w-12"
+            className="h-11 w-11 rounded-full object-contain transition-opacity duration-150 group-hover/logo:opacity-0 group-focus-visible/logo:opacity-0 md:h-12 md:w-12 motion-reduce:transition-none"
+            width={48}
+            height={48}
+            priority
+          />
+
+          <Image
+            src={logoAnim}
+            alt=""
+            unoptimized
+            className="pointer-events-none absolute inset-0 h-11 w-11 scale-[1.12] rounded-full object-contain opacity-0 transition-opacity duration-150 group-hover/logo:opacity-100 group-focus-visible/logo:opacity-100 md:h-12 md:w-12 motion-reduce:hidden"
             width={48}
             height={48}
           />
         </Link>
 
-        {/**********************************************************/}
         {/* Navigation desktop */}
         <nav
           aria-label="Navigation principale"
@@ -262,7 +305,7 @@ export function Top() {
         >
           {navigationGroups.map((group) => {
             const active = isGroupActive(path, group)
-            const desktopItems = group.items.filter(
+            const desktopItems = (group.items ?? []).filter(
               (item) => item.label !== 'Accueil',
             )
             const menuId = `desktop-${group.id}-menu`
@@ -275,7 +318,7 @@ export function Top() {
                 <Link
                   href={group.href}
                   aria-current={active ? 'page' : undefined}
-                  className="inline-flex items-center gap-1 rounded-xl px-2 py-1.5 text-xs font-semibold whitespace-nowrap text-white transition-colors duration-150 ease-out hover:bg-text-link/10 dark:hover:bg-orange-900/50 lg:px-3 lg:text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-text-link dark:focus-visible:outline-orange-600 motion-reduce:transition-none"
+                  className="inline-flex items-center gap-1 whitespace-nowrap rounded-xl px-2 py-1.5 text-xs font-semibold text-white transition-colors duration-150 ease-out hover:bg-text-link/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-text-link dark:hover:bg-orange-900/50 dark:focus-visible:outline-orange-600 lg:px-3 lg:text-sm motion-reduce:transition-none"
                 >
                   <span className="relative inline-flex flex-col items-center">
                     <span>{group.label}</span>
@@ -288,43 +331,49 @@ export function Top() {
                       </span>
                     )}
                   </span>
-                  <ChevronDown
-                    aria-hidden="true"
-                    className="h-3.5 w-3.5 opacity-85 transition-transform duration-200 ease-out group-hover:rotate-180 group-focus-within:rotate-180 motion-reduce:transition-none"
-                  />
+                  {desktopItems.length > 0 && (
+                    <ChevronDown
+                      aria-hidden="true"
+                      className="h-3.5 w-3.5 opacity-85 transition-transform duration-200 ease-out group-hover:rotate-180 group-focus-within:rotate-180 motion-reduce:transition-none"
+                    />
+                  )}
                 </Link>
 
                 {/* Sous-menu desktop */}
-                <div
-                  id={menuId}
-                  className="pointer-events-none absolute left-0 top-[75%] z-50 -translate-y-1 opacity-0 transition-[opacity,transform] duration-150 ease-out group-focus-within:pointer-events-auto group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100 motion-reduce:transform-none motion-reduce:transition-none shadow-lg"
-                >
-                  <ul className="w-max min-w-44 rounded-lg border border-slate-200/90 bg-white/95 py-1 leading-tight shadow-xl shadow-slate-950/15 backdrop-blur-md dark:border-white/10 dark:bg-nav-dark/95 dark:shadow-black/40">
-                    {desktopItems.map((item) => {
-                      const itemActive = isSubItemActive(item.href)
-                      const { hash } = splitHref(item.href)
+                {desktopItems.length > 0 && (
+                  <div
+                    id={menuId}
+                    className="pointer-events-none absolute left-0 top-[75%] z-50 -translate-y-1 opacity-0 shadow-lg transition-[opacity,transform] duration-150 ease-out group-focus-within:pointer-events-auto group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100 motion-reduce:transform-none motion-reduce:transition-none"
+                  >
+                    <ul className="w-max min-w-44 rounded-lg border border-slate-200/90 bg-white/95 py-1 leading-tight shadow-xl shadow-slate-950/15 backdrop-blur-md dark:border-white/10 dark:bg-nav-dark/95 dark:shadow-black/40">
+                      {desktopItems.map((item) => {
+                        const itemActive = isSubItemActive(item.href)
+                        const { hash } = splitHref(item.href)
 
-                      return (
-                        <li key={`${item.label}-${item.href}`}>
-                          <Link
-                            href={item.href}
-                            aria-current={itemActive ? 'page' : undefined}
-                            onClick={() => {
-                              if (hash) setCurrentHash(hash)
-                            }}
-                            className={`block whitespace-nowrap pl-1 pr-2.5 py-0.5 transition-all duration-150 ease-out hover:translate-x-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-text-link dark:hover:bg-orange-900/30 dark:focus-visible:outline-orange-900/50 motion-reduce:transform-none motion-reduce:transition-none ${
-                              itemActive
-                                ? 'border-l-2 border-text-link hover:bg-text-link/10 font-semibold text-slate-950 dark:border-orange-600 dark:text-orange-400'
-                                : 'text-slate-700 hover:border-text-link hover:bg-text-link/10 hover:text-slate-950 dark:text-slate-200 dark:hover:border-orange-600 dark:hover:bg-orange-900/30 dark:hover:text-white'
-                            }`}
-                          >
-                            <span className="text-[14px]">🔸{item.label}</span>
-                          </Link>
-                        </li>
-                      )
-                    })}
-                  </ul>
-                </div>
+                        return (
+                          <li key={`${item.label}-${item.href}`}>
+                            <Link
+                              href={item.href}
+                              aria-current={itemActive ? 'page' : undefined}
+                              onClick={() => {
+                                if (hash) setCurrentHash(hash)
+                              }}
+                              className={`block whitespace-nowrap py-0.5 pl-1.5 pr-2.5 transition-all duration-150 ease-out hover:translate-x-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-text-link dark:focus-visible:outline-orange-900/50 motion-reduce:transform-none motion-reduce:transition-none ${
+                                itemActive
+                                  ? 'border-l-2 border-text-link font-semibold text-slate-950 hover:bg-text-link/10 dark:border-orange-600 dark:text-orange-400 dark:hover:bg-orange-900/30'
+                                  : 'border-l-2 border-transparent text-slate-700 hover:border-text-link hover:bg-text-link/10 hover:text-slate-950 dark:text-slate-200 dark:hover:border-orange-600 dark:hover:bg-orange-900/30 dark:hover:text-white'
+                              }`}
+                            >
+                              <span className="text-[14px]">
+                                🔸{item.label}
+                              </span>
+                            </Link>
+                          </li>
+                        )
+                      })}
+                    </ul>
+                  </div>
+                )}
               </div>
             )
           })}
@@ -350,7 +399,6 @@ export function Top() {
             className="inline-flex rounded-xl p-2 text-white transition-colors duration-150 hover:bg-white/10 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-text-link dark:focus-visible:outline-orange-600 md:hidden motion-reduce:transform-none motion-reduce:transition-none"
             onClick={() => {
               setIsMenuOpen((isOpen) => !isOpen)
-              setOpenMobileGroup(null)
             }}
           >
             <span aria-hidden="true" className="relative block h-6 w-6">
@@ -373,96 +421,78 @@ export function Top() {
         </div>
       </div>
 
-      {/**********************************************************/}
       {/* Menu mobile */}
       <nav
         id="mobile-navigation"
         aria-label="Navigation mobile"
         aria-hidden={!isMenuOpen}
-        className={`absolute left-0 right-0 top-full z-50 max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-white/25 bg-gradient-to-b from-sky-600 to-sky-700 px-4 pb-4 pt-3 shadow-xl shadow-slate-950/20 backdrop-blur-md transition-[opacity,transform] duration-250 ease-out dark:border-white/10 dark:from-sky-950 dark:to-slate-950 dark:shadow-black/40 md:hidden motion-reduce:transition-none ${
+        inert={!isMenuOpen}
+        className={`absolute left-0 right-0 top-full z-50 max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-white/25 bg-gradient-to-b from-sky-600 to-sky-700 px-4 pb-4 pt-3 shadow-xl shadow-slate-950/20 backdrop-blur-md transition-[opacity,transform] duration-200 ease-out dark:border-white/10 dark:from-sky-950 dark:to-slate-950 dark:shadow-black/40 md:hidden motion-reduce:transition-none ${
           isMenuOpen
             ? 'translate-y-0 opacity-100'
             : 'pointer-events-none -translate-y-2 opacity-0'
         }`}
       >
-        {navigationGroups.map((group) => {
-          const expanded = openMobileGroup === group.id
+        {navigationGroupsMobile.map((group) => {
           const active = isGroupActive(path, group)
-          const menuId = `mobile-${group.id}-menu`
+          const subItems = (group.items ?? []).filter(
+            (item) => item.href !== group.href,
+          )
 
           return (
             <div
               key={group.id}
               className="border-b border-white/15 dark:border-white/10"
             >
-              <button
-                type="button"
-                aria-expanded={expanded}
-                aria-controls={menuId}
-                onClick={() =>
-                  setOpenMobileGroup((curr) =>
-                    curr === group.id ? null : group.id,
-                  )
-                }
-                className={`flex min-h-11 w-full hover:translate-x-0.5 items-center justify-between rounded-xl px-3 text-left font-semibold transition-colors duration-150 hover:bg-text-link/10 focus-visible:outline focus-visible:outline-2 dark:hover:bg-orange-600/20 focus-visible:outline-text-link dark:focus-visible:outline-orange-600 motion-reduce:transition-none ${
+              <Link
+                href={group.href}
+                aria-current={isSubItemActive(group.href) ? 'page' : undefined}
+                onClick={() => setIsMenuOpen(false)}
+                className={`flex min-h-11 w-full items-center justify-between rounded-xl px-3 text-left text-base font-semibold text-white transition-all duration-150 hover:translate-x-0.5 hover:bg-text-link/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-text-link dark:hover:bg-orange-600/20 dark:focus-visible:outline-orange-600 motion-reduce:transform-none motion-reduce:transition-none ${
                   active
-                    ? 'border-l-2 border-text-link text-white dark:border-orange-600'
-                    : 'text-white'
+                    ? 'border-l-2 border-text-link dark:border-orange-600'
+                    : ''
                 }`}
               >
-                <span className="text-base">{group.label}</span>
-                <ChevronDown
-                  aria-hidden="true"
-                  className={`h-5 w-5 transition-transform duration-200 ease-out motion-reduce:transition-none ${
-                    expanded ? 'rotate-180' : ''
-                  }`}
-                />
-              </button>
-              <div
-                id={menuId}
-                aria-hidden={!expanded}
-                className={`grid transition-[grid-template-rows,opacity] duration-250 ease-out motion-reduce:transition-none ${
-                  expanded
-                    ? 'grid-rows-[1fr] opacity-100'
-                    : 'grid-rows-[0fr] opacity-0'
-                }`}
-              >
-                <div className="min-h-0 overflow-hidden">
-                  <ul className="space-y-0.5 pb-2 pl-4 pt-1 leading-snug">
-                    {group.items.map((item) => {
-                      const itemActive = isSubItemActive(item.href)
-                      const { hash } = splitHref(item.href)
+                <span>{group.label}</span>
+              </Link>
 
-                      return (
-                        <li key={`${item.label}-${item.href}`}>
-                          <Link
-                            href={item.href}
-                            aria-current={itemActive ? 'page' : undefined}
-                            onClick={() => {
-                              if (hash) setCurrentHash(hash)
-                              setIsMenuOpen(false)
-                            }}
-                            className={`block px-3 py-1 text-white transition-all duration-150 ease-out hover:translate-x-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-text-link text-base dark:focus-visible:outline-orange-600 motion-reduce:transform-none motion-reduce:transition-none ${
-                              itemActive
-                                ? 'border-l-2 border-text-link hover:bg-text-link/10 font-semibold text-white dark:border-orange-600 dark:hover:bg-orange-600/20'
-                                : 'border-transparent hover:border-text-link hover:bg-text-link/10 dark:hover:border-orange-600 dark:hover:bg-orange-600/20'
-                            }`}
-                          >
-                            ▫️{item.label}
-                          </Link>
-                        </li>
-                      )
-                    })}
-                  </ul>
-                </div>
-              </div>
+              {subItems.length > 0 && (
+                <ul className="space-y-0.5 pb-2 pl-4 leading-snug">
+                  {subItems.map((item) => {
+                    const itemActive = isSubItemActive(item.href)
+                    const { hash } = splitHref(item.href)
+
+                    return (
+                      <li key={`${item.label}-${item.href}`}>
+                        <Link
+                          href={item.href}
+                          aria-current={itemActive ? 'page' : undefined}
+                          onClick={() => {
+                            if (hash) setCurrentHash(hash)
+                            setIsMenuOpen(false)
+                          }}
+                          className={`flex min-h-11 items-center rounded-r-lg border-l-2 px-3 py-1 text-base text-white transition-all duration-150 ease-out hover:translate-x-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-text-link dark:focus-visible:outline-orange-600 motion-reduce:transform-none motion-reduce:transition-none ${
+                            itemActive
+                              ? 'border-text-link font-semibold hover:bg-text-link/10 dark:border-orange-600 dark:hover:bg-orange-600/20'
+                              : 'border-transparent hover:border-text-link hover:bg-text-link/10 dark:hover:border-orange-600 dark:hover:bg-orange-600/20'
+                          }`}
+                        >
+                          ▫️{item.label}
+                        </Link>
+                      </li>
+                    )
+                  })}
+                </ul>
+              )}
             </div>
           )
         })}
+
         <Link
           href="/plan-du-site"
           onClick={() => setIsMenuOpen(false)}
-          className="mt-2 flex min-h-10 items-center gap-2 rounded-xl px-3 text-base font-semibold text-white transition-colors duration-150 hover:bg-text-link/10 dark:hover:bg-orange-600/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-text-link dark:focus-visible:outline-orange-600 motion-reduce:transition-none"
+          className="mt-2 flex min-h-11 items-center gap-2 rounded-xl px-3 text-base font-semibold text-white transition-colors duration-150 hover:bg-text-link/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-text-link dark:hover:bg-orange-600/10 dark:focus-visible:outline-orange-600 motion-reduce:transition-none"
         >
           <Search aria-hidden="true" className="h-5 w-5" />
           Recherche
