@@ -305,7 +305,7 @@ export function Top() {
   return (
     <header
       ref={navRef}
-      className="relative z-40 border-b border-white/25 bg-gradient-to-r from-sky-700 via-nav-light to-sky-600 shadow-md shadow-slate-950/10 transition-colors duration-300 dark:border-white/10 dark:from-slate-950 dark:via-nav-dark dark:to-sky-900 dark:shadow-black/30 motion-reduce:transition-none"
+      className="relative z-40 border-b border-white/25 bg-gradient-to-r from-sky-800 via-sky-700 to-sky-800 shadow-md shadow-slate-950/10 transition-colors duration-300 md:from-sky-800 md:via-nav-light md:to-sky-600 dark:border-white/10 dark:from-slate-950 dark:via-nav-dark dark:to-sky-900 dark:shadow-black/30 dark:md:from-slate-950 dark:md:via-nav-dark dark:md:to-sky-900 motion-reduce:transition-none"
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-3 sm:px-4 md:h-20">
         <Link
@@ -464,7 +464,7 @@ export function Top() {
         aria-label="Navigation mobile"
         aria-hidden={!isMenuOpen}
         inert={!isMenuOpen}
-        className={`absolute left-0 right-0 top-full z-50 max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-white/25 bg-gradient-to-b from-sky-600 to-sky-700 px-4 pb-4 pt-3 shadow-xl shadow-slate-950/20 backdrop-blur-md transition-[opacity,transform] duration-200 ease-out dark:border-white/10 dark:from-sky-950 dark:to-slate-950 dark:shadow-black/40 md:hidden motion-reduce:transition-none ${
+        className={`absolute left-0 right-0 top-full z-50 max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-white/25 bg-gradient-to-r from-sky-800 via-sky-700 to-sky-800 px-4 pb-4 pt-3 shadow-xl shadow-slate-950/20 backdrop-blur-md transition-[opacity,transform] duration-200 ease-out dark:border-white/10 dark:from-slate-950 dark:via-nav-dark dark:to-sky-900 dark:shadow-black/40 md:hidden motion-reduce:transition-none ${
           isMenuOpen
             ? 'translate-y-0 opacity-100'
             : 'pointer-events-none -translate-y-2 opacity-0'
@@ -491,11 +491,11 @@ export function Top() {
                     : ''
                 }`}
               >
-                <span>{group.label}</span>
+                <span className="text-base">{group.label}</span>
               </Link>
 
               {subItems.length > 0 && (
-                <ul className="space-y-0.5 pb-2 pl-4 leading-snug">
+                <ul className="pb-2 pl-4">
                   {subItems.map((item) => {
                     const itemActive = isSubItemActive(item.href)
                     const { hash } = splitHref(item.href)
@@ -512,7 +512,7 @@ export function Top() {
                             if (hash) setCurrentHash(hash)
                             setIsMenuOpen(false)
                           }}
-                          className={`flex min-h-11 items-center rounded-r-lg border-l-2 px-3 py-1 text-base text-white transition-all duration-150 ease-out hover:translate-x-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-text-link dark:focus-visible:outline-orange-600 motion-reduce:transform-none motion-reduce:transition-none ${
+                          className={`flex min-h-10 items-center rounded-r-lg border-l-2 px-3 py-1 text-[0.9375rem] leading-[1.2] text-white transition-all duration-150 ease-out hover:translate-x-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-text-link dark:focus-visible:outline-orange-600 motion-reduce:transform-none motion-reduce:transition-none ${
                             itemActive
                               ? 'border-text-link font-semibold hover:bg-text-link/10 dark:border-orange-600 dark:hover:bg-orange-600/20'
                               : 'border-transparent hover:border-text-link hover:bg-text-link/10 dark:hover:border-orange-600 dark:hover:bg-orange-600/20'
