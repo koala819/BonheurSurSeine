@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 
-import { obtenirEmailsAdministrateurs } from '@/src/lib/administrateurs-notifications'
+import { obtenirEmailsAdministrateurs } from '@/src/lib/select-mail-admin'
 import {
   VOTER_COOKIE,
   ensureVideoSuggestionsDb,

@@ -1,0 +1,16 @@
+### Ajouter une personne
+1. Aller sur Turso, dans la base database-rating
+2. Dans la table `administration_user`, ajouter une ligne avec :
+- `id` : un identifiant unique
+- `name` : le pseudo de la personne
+- `email` : l'adresse e-mail en minuscules
+- `emailVerified` : `1`
+- `role` : `admin`
+- `banned` : `0`
+- `createdAt` et `updatedAt` : date actuelle en millisecondes Unix.
+3. La personne ouvre /espace-bonheur et choisit « Mot de passe oublié » afin de créer son mot de passe.
+
+### Supprimer une personne
+1. Aller sur Turso, dans la base database-rating, 
+2. Dans la table administration_user, remplacer role = admin par role = user
+3. Dans la table administration_session, supprimer les sessions correspondant à id de la personne.

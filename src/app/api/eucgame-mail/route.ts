@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 
-import { obtenirEmailsAdministrateurs } from '@/src/lib/administrateurs-notifications'
+import { obtenirEmailsAdministrateurs } from '@/src/lib/select-mail-admin'
 import nodemailer from 'nodemailer'
 
 export async function POST(req: Request): Promise<Response> {

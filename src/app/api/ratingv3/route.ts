@@ -1,7 +1,7 @@
 import { headers } from 'next/headers'
 import { NextResponse } from 'next/server'
 
-import { obtenirEmailsAdministrateurs } from '@/src/lib/administrateurs-notifications'
+import { obtenirEmailsAdministrateurs } from '@/src/lib/select-mail-admin'
 import client from '@/src/lib/turso'
 import nodemailer from 'nodemailer'
 

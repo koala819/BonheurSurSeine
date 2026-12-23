@@ -116,9 +116,67 @@ Configurer sur l'hébergement `ADMIN_BONHEUR_AUTH_SECRET`, un secret aléatoire
 d'au moins 32 caractères, sans le publier ni le changer après le déploiement.
 Le service d'e-mail doit être configuré pour récupérer un mot de passe oublié.
 
-La création d'un premier administrateur sans compte existant reste une
-opération manuelle de confiance à définir et vérifier avant mise en production ;
-aucune inscription administrateur publique n'est ouverte.
+#### Ajouter un compte administrateur
+
+L'inscription publique est fermée. L'ajout d'un administrateur se fait par une
+personne de confiance dans la base Turso du site (`TURSO_DATABASE_URL`), après
+avoir confirmé avec la personne qu'elle contrôle l'adresse e-mail à ajouter.
+Faire une sauvegarde et vérifier soigneusement qu'il s'agit de la bonne base.
+
+Dans `administration_user`, ajouter une ligne avec :
+
+- `id` : identifiant unique ;
+- `name` : pseudo de la personne ;
+- `email` : adresse e-mail en minuscules ;
+- `emailVerified` : `1` ;
+- `role` : `admin` ;
+- `banned` : `0` ;
+- `createdAt` et `updatedAt` : date actuelle en millisecondes Unix.
+
+`emailVerified = 1` déclare l'adresse vérifiée : ne jamais l'utiliser pour une
+adresse non confirmée. Pour ajouter la ligne depuis la console SQL Turso, on
+peut exécuter une seule fois la requête suivante en remplaçant le pseudo et
+l'adresse :
+
+```sql
+WITH maintenant AS (
+  SELECT CAST(strftime('%s', 'now') AS INTEGER) * 1000 AS date_ms
+)
+INSERT INTO administration_user (
+  id, name, email, emailVerified, createdAt, updatedAt, role, banned
+)
+SELECT
+  lower(hex(randomblob(16))),
+  'Pseudo',
+  'administrateur@example.com',
+  1,
+  date_ms,
+  date_ms,
+  'admin',
+  0
+FROM maintenant;
+```
+
+Ensuite, la personne ouvre `/espace-bonheur/mot-de-passe-oublie`, saisit cette
+même adresse et suit le lien reçu pour choisir son mot de passe. Elle peut alors
+se connecter à `/espace-bonheur`. Ne pas créer manuellement de ligne dans
+`administration_account` ou `administration_verification` : l'authentification
+crée les données nécessaires pendant la réinitialisation. Vérifier que l'envoi
+d'e-mails est opérationnel et que les tables d'authentification, dont
+`administration_limites_reinitialisation`, existent.
+
+#### Retirer les droits d'un administrateur
+
+1. Sauvegarder la base Turso du site et vérifier qu'un autre administrateur
+   conserve l'accès.
+2. Dans `administration_user`, identifier la personne par son adresse e-mail,
+   relever son `id` et remplacer son `role` de `admin` par `user`.
+3. Dans `administration_session`, supprimer les sessions dont `userId`
+   correspond à cet `id`.
+
+Le compte est conservé, mais n'a plus accès à l'administration et ne reçoit
+plus ses nouvelles notifications. Les liens de validation d'idées déjà reçus
+restent utilisables jusqu'à leur expiration ou leur utilisation.
 
 Les pages privées sont exclues du sitemap ; la configuration prévoit les
 en-têtes `noindex`, `no-referrer` et `no-store`. En développement, Next.js
