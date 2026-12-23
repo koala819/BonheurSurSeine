@@ -17,7 +17,6 @@ import Quote_Accueil_block_CTA from '@/src/components/molecules/Block_CallToActi
 import YouTubeSubscribeButton from '@/src/components/molecules/Boutton_abonnement'
 
 import accueil2 from '@/public/BonheurSurSeine_accueil_logo.png'
-import accueil1 from '@/public/BonheurSurSeine_accueil_photo.avif'
 
 export const metadata: Metadata = {
   title: 'Bonheur Sur Seine - Vidéaste et Spécialiste Gyroroues',
@@ -74,7 +73,7 @@ export default async function Page() {
             {/* Image de Derrière */}
             <div className="absolute inset-0 overflow-hidden rounded-2xl shadow-lg">
               <Image
-                src={accueil1}
+                src="/BonheurSurSeine_accueil_photo.avif"
                 alt=""
                 className="object-cover"
                 fill
