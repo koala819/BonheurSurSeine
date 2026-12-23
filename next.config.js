@@ -3,11 +3,6 @@ const nextConfig = {
   env: {
     CLIENT_URL: process.env.CLIENT_URL,
     GA_TRACKING_ID: process.env.GA_TRACKING_ID,
-    MAIL_FROM: process.env.MAIL_FROM,
-    MAIL_HOST: process.env.MAIL_HOST,
-    MAIL_PORT: process.env.MAIL_PORT,
-    MAIL_PWD: process.env.MAIL_PWD,
-    MAIL_USER: process.env.MAIL_USER,
   },
   images: {
     remotePatterns: [
@@ -23,6 +18,19 @@ const nextConfig = {
   },
   pageExtensions: ['js', 'jsx', 'mdx', 'ts', 'tsx'],
   reactStrictMode: true,
+
+  async headers() {
+    return ['/espace-bonheur/:path*'].map(
+      (source) => ({
+        source,
+        headers: [
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+          { key: 'Referrer-Policy', value: 'no-referrer' },
+          { key: 'Cache-Control', value: 'private, no-store' },
+        ],
+      }),
+    )
+  },
 
   async redirects() {
     return [

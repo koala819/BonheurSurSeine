@@ -35,6 +35,7 @@
 /site/.vercel
 
 # typescript
+/*.tsbuildinfo
 /site/*.tsbuildinfo
 /site/next-env.d.ts
 
