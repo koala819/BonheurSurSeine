@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 
+import { obtenirEmailsAdministrateurs } from '@/src/lib/administrateurs-notifications'
 import nodemailer from 'nodemailer'
 
 export async function POST(req: Request): Promise<Response> {
@@ -44,7 +45,7 @@ export async function POST(req: Request): Promise<Response> {
 
   const mailOptions = {
     from: `"Site BsS - Page Mystère" <${email}>`,
-    to: 'bonheursurseine@gmail.com;fabien.wheeler@gmail.com',
+    to: await obtenirEmailsAdministrateurs(),
     subject: `🏆 ${pseudo} a trouvé la page`,
     text: `
 Pseudo : ${pseudo}

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 
+import { obtenirEmailsAdministrateurs } from '@/src/lib/administrateurs-notifications'
 import {
   VOTER_COOKIE,
   ensureVideoSuggestionsDb,
@@ -14,8 +15,6 @@ import nodemailer from 'nodemailer'
 export const dynamic = 'force-dynamic'
 
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 365
-const MODERATOR_EMAILS = 'bonheursurseine@gmail.com,fabien.wheeler@gmail.com'
-
 type MailConfig =
   | {
       ok: true
@@ -319,7 +318,7 @@ export async function POST(request: NextRequest) {
 
     await transporter.sendMail({
       from: `"Site BsS - Boîte à idées" <${mailConfig.email}>`,
-      to: MODERATOR_EMAILS,
+      to: await obtenirEmailsAdministrateurs(),
       subject: `Idées à valider : ${title}`,
       text: `Nouvelle proposition\n\nSujet : ${title}\n\nDescription : ${description}\n\nPour accepter la proposition (lien valable 7 jours), ouvre cette page puis confirme :\n${approvalUrl.toString()}`,
       html: `

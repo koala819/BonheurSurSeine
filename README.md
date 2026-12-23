@@ -107,6 +107,9 @@ publiées non réalisées ; « Réalisées » et « Masquées » sont des listes
 La récupération de mot de passe utilise `MAIL_HOST`, `MAIL_PORT`, `MAIL_USER`,
 `MAIL_PWD` et `MAIL_FROM`. La limitation des demandes repose sur l'adresse IP
 transmise par Vercel ; elle doit être adaptée pour un autre hébergement.
+Les notifications d'avis du site, de messages EUC-Game et de nouvelles idées
+sont envoyées aux comptes de `administration_user` dont le rôle est
+`admin`, l'adresse vérifiée et le compte non banni.
 Ne pas communiquer les secrets ni les enregistrer dans Git.
 
 Configurer sur l'hébergement `ADMIN_BONHEUR_AUTH_SECRET`, un secret aléatoire

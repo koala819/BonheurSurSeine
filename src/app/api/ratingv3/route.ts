@@ -1,6 +1,7 @@
 import { headers } from 'next/headers'
 import { NextResponse } from 'next/server'
 
+import { obtenirEmailsAdministrateurs } from '@/src/lib/administrateurs-notifications'
 import client from '@/src/lib/turso'
 import nodemailer from 'nodemailer'
 
@@ -338,7 +339,7 @@ export async function POST(request: Request) {
 
       await transporter.sendMail({
         from: `"Site BsS - Avis" <${email}>`,
-        to: 'bonheursurseine@gmail.com;fabien.wheeler@gmail.com',
+        to: await obtenirEmailsAdministrateurs(),
         subject: `💬 Nouvel avis (${rating}⭐) : ${safePseudo}`,
         text: `
 Pseudo : ${safePseudo}
