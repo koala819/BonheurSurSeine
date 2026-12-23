@@ -2,7 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import eucone from '@/public/4.guide/EUC.ONE app-logo.png'
-import rudy from '@/public/4.guide/RudyTech logo.avif'
+import rudy from '@/public/4.guide/RudyTech logo.png'
 import vente from '@/public/4.guide/Vente_occasion_bleu.jpeg'
 
 const Practical_Vrac = () => {
