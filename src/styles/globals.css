@@ -283,8 +283,9 @@ html {
     background-position: 0 0;
   }
   to {
-    background-position: -144px 0;
-  } /* adapte selon ton sprite */
+    /* Trois images, quelle que soit la largeur du personnage. */
+    background-position: 150% 0;
+  }
 }
 .animate-dino {
   animation: dinoRun 0.5s steps(3) infinite;
@@ -355,11 +356,9 @@ html {
   }
   100% {
     transform: scale(1) rotateY(1080deg); /* Retour à l'état initial */
-    opacity: 0.7;
+    opacity: 0;
   }
 }
 .collected-animation {
-  left: 14%;
-  top: 60px; /* Ajuste cette valeur pour définir la position verticale */
-  animation: collected-animation 2s ease-in-out;
+  animation: collected-animation ease-out forwards;
 }

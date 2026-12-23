@@ -39,13 +39,15 @@ export default function GamePage() {
             🎁
             <br />(
             <span className="mt-2 text-sm font-normal italic text-slate-600 dark:text-slate-400">
-              Page non optimisée pour les mobiles et écrans tactiles
+              Joue au clavier ou en touchant l’écran
             </span>
             )
           </p>
         </div>
 
-        <RexEUC />
+        <div className="-mx-3 sm:mx-0">
+          <RexEUC />
+        </div>
 
         <p className="mt-4 text-white text-center mb-4">
           ▶️&nbsp;

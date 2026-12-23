@@ -47,6 +47,17 @@ Le site est accessible sur `http://localhost:3000`. Pour lancer Slice Machine :
 pnpm run slicemachine
 ```
 
+### EUC-Game
+
+Le jeu se contrôle au clavier après sélection de la zone de jeu, ou au toucher :
+un nouvel appui en l'air déclenche un double saut, et un appui prolongé permet
+de sauter plus haut et plus loin. Quatre bonus rapportent une vie. Le décor
+comporte des nuages en parallaxe qui s'immobilisent en pause ; les jetons
+apparaissent à différentes hauteurs et flottent pendant leur déplacement.
+La pause s'active avec le bouton, la touche P ou lorsque la fenêtre perd le
+focus ; le son peut être désactivé. Le record reste enregistré localement dans
+le navigateur.
+
 ### Administration
 
 L'espace contributeur et les paiements ne font pas partie du site actif.
