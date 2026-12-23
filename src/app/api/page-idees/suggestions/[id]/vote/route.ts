@@ -39,6 +39,10 @@ export async function POST(
       SELECT id
       FROM boite_a_idees_liste
       WHERE id = ? AND approved = 1
+        AND NOT EXISTS (
+          SELECT 1 FROM boite_a_idees_archives a
+          WHERE a.suggestion_id = boite_a_idees_liste.id
+        )
     `,
     args: [suggestionId],
   })
@@ -50,15 +54,31 @@ export async function POST(
     )
   }
 
+  const voterHash = hashVoterId(voterId)
   const result = await client.execute({
     sql: `
       INSERT OR IGNORE INTO boite_a_idees_vote (suggestion_id, voter_hash)
-      VALUES (?, ?)
+      SELECT s.id, ? FROM boite_a_idees_liste s
+      WHERE s.id = ? AND s.approved = 1
+        AND NOT EXISTS (
+          SELECT 1 FROM boite_a_idees_archives a WHERE a.suggestion_id = s.id
+        )
     `,
-    args: [suggestionId, hashVoterId(voterId)],
+    args: [voterHash, suggestionId],
   })
 
   if (result.rowsAffected === 0) {
+    const voteExistant = await client.execute({
+      sql: `SELECT 1 FROM boite_a_idees_vote
+        WHERE suggestion_id = ? AND voter_hash = ?`,
+      args: [suggestionId, voterHash],
+    })
+    if (voteExistant.rows.length === 0) {
+      return NextResponse.json(
+        { error: 'Cette proposition n’existe pas.' },
+        { status: 404 },
+      )
+    }
     return NextResponse.json(
       { error: 'Tu as déjà voté pour cette proposition.' },
       { status: 409 },

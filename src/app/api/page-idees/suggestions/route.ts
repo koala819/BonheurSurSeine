@@ -39,6 +39,7 @@ type SuggestionRow = {
   created_at: string
   votes: number | bigint | string
   has_voted: number | bigint | string
+  completed: number | bigint | string
 }
 
 function escapeHtml(value: string) {
@@ -121,11 +122,17 @@ export async function GET(request: NextRequest) {
         s.title,
         s.description,
         s.created_at,
+        EXISTS (
+          SELECT 1 FROM boite_a_idees_realisees r WHERE r.suggestion_id = s.id
+        ) AS completed,
         COUNT(v.suggestion_id) AS votes,
         MAX(CASE WHEN v.voter_hash = ? THEN 1 ELSE 0 END) AS has_voted
       FROM boite_a_idees_liste s
       LEFT JOIN boite_a_idees_vote v ON v.suggestion_id = s.id
       WHERE s.approved = 1
+        AND NOT EXISTS (
+          SELECT 1 FROM boite_a_idees_archives a WHERE a.suggestion_id = s.id
+        )
       GROUP BY s.id
       ORDER BY votes DESC, s.created_at DESC
     `,
@@ -140,6 +147,7 @@ export async function GET(request: NextRequest) {
       createdAt: String(row.created_at),
       votes: Number(row.votes),
       hasVoted: Number(row.has_voted) > 0,
+      completed: Number(row.completed) === 1,
     })),
   })
 

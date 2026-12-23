@@ -70,6 +70,9 @@ export async function GET(request: NextRequest) {
       WHERE t.token_hash = ?
         AND t.expires_at > CURRENT_TIMESTAMP
         AND s.approved = 0
+        AND NOT EXISTS (
+          SELECT 1 FROM boite_a_idees_archives a WHERE a.suggestion_id = s.id
+        )
     `,
     args: [hashApprovalToken(token)],
   })
@@ -120,9 +123,14 @@ export async function POST(request: NextRequest) {
 
   const pending = await client.execute({
     sql: `
-      SELECT suggestion_id
-      FROM boite_a_idees_token_validation
-      WHERE token_hash = ? AND expires_at > CURRENT_TIMESTAMP
+      SELECT t.suggestion_id
+      FROM boite_a_idees_token_validation t
+      JOIN boite_a_idees_liste s ON s.id = t.suggestion_id
+      WHERE t.token_hash = ? AND t.expires_at > CURRENT_TIMESTAMP
+        AND s.approved = 0
+        AND NOT EXISTS (
+          SELECT 1 FROM boite_a_idees_archives a WHERE a.suggestion_id = s.id
+        )
     `,
     args: [hashApprovalToken(token)],
   })
@@ -135,10 +143,21 @@ export async function POST(request: NextRequest) {
     )
   }
 
-  await client.execute({
-    sql: 'UPDATE boite_a_idees_liste SET approved = 1 WHERE id = ? AND approved = 0',
+  const modification = await client.execute({
+    sql: `UPDATE boite_a_idees_liste SET approved = 1
+      WHERE id = ? AND approved = 0
+        AND NOT EXISTS (
+          SELECT 1 FROM boite_a_idees_archives a
+          WHERE a.suggestion_id = boite_a_idees_liste.id
+        )`,
     args: [suggestionId],
   })
+  if (modification.rowsAffected !== 1) {
+    return pageResponse(
+      '<h1>Proposition indisponible</h1><p>Cette proposition n’est plus en attente de validation.</p>',
+      410,
+    )
+  }
   await client.execute({
     sql: 'DELETE FROM boite_a_idees_token_validation WHERE suggestion_id = ?',
     args: [suggestionId],

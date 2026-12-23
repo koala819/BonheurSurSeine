@@ -11,6 +11,7 @@ type Suggestion = {
   createdAt: string
   votes: number
   hasVoted: boolean
+  completed: boolean
 }
 
 type SortOrder = 'votes' | 'newest'
@@ -305,6 +306,11 @@ export function BoiteAIdees() {
                     <h3 className="mb-1 text-base font-semibold text-slate-900 dark:text-slate-100">
                       {suggestion.title}
                     </h3>
+                    {suggestion.completed && (
+                      <span className="mb-2 inline-flex rounded-full border border-sky-300 bg-sky-100 px-2.5 py-1 text-xs font-semibold text-sky-900 dark:border-sky-700 dark:bg-sky-950 dark:text-sky-100 md:text-xs">
+                        Réalisée
+                      </span>
+                    )}
                     <p className="text-sm whitespace-pre-wrap text-slate-600 dark:text-slate-300">
                       {suggestion.description}
                     </p>
