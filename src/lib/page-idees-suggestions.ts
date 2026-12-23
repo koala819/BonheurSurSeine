@@ -1,6 +1,5 @@
-import { createHash } from 'node:crypto'
-
 import client from '@/src/lib/turso'
+import { createHash } from 'node:crypto'
 
 export const VOTER_COOKIE = 'bss_video_idea_voter'
 
@@ -21,9 +20,7 @@ async function getSuggestionTableNames() {
       .join(', ')})`,
     args: tableNames,
   })
-  return new Set(
-    result.rows.map((row: { name: unknown }) => String(row.name)),
-  )
+  return new Set(result.rows.map((row: { name: unknown }) => String(row.name)))
 }
 
 async function renameLegacySuggestionTables() {
@@ -75,6 +72,16 @@ export function ensureVideoSuggestionsDb() {
           voter_hash TEXT NOT NULL,
           created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
           PRIMARY KEY (suggestion_id, voter_hash)
+        )
+      `)
+      await client.execute(`
+        CREATE TABLE IF NOT EXISTS boite_a_idees_archives (
+          suggestion_id INTEGER PRIMARY KEY
+        )
+      `)
+      await client.execute(`
+        CREATE TABLE IF NOT EXISTS boite_a_idees_realisees (
+          suggestion_id INTEGER PRIMARY KEY
         )
       `)
       await client.execute(`

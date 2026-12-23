@@ -1,11 +1,9 @@
-import { Analytics } from '@vercel/analytics/react'
-
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
 
 import { ClientNavbar } from '@/src/components/templates/ClientNavbar'
 import { Footer } from '@/src/components/templates/Footer'
-import GoogleAnalytics from '@/src/components/util/GoogleAnalytics'
+import { ClientAnalytics } from '@/src/components/util/ClientAnalytics'
 
 import { Providers } from './providers'
 
@@ -50,9 +48,8 @@ export default function RootLayout({
               mx-auto max-w-7xl"
               >
                 <div className="flex flex-col min-w-0 break-words w-full bg-gray-200 dark:bg-slate-800 rounded-lg border-0">
-                  <GoogleAnalytics />
+                  <ClientAnalytics />
                   {children}
-                  <Analytics />
                 </div>
               </div>
             </main>
