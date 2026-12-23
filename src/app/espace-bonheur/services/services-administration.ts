@@ -8,7 +8,11 @@ import nodemailer from 'nodemailer'
 // Vérification de l'adresse du site et du secret de connexion.
 function configuration() {
   const secret = process.env.ADMIN_BONHEUR_AUTH_SECRET
-  const origine = process.env.CLIENT_URL?.trim()
+  const originePreview =
+    process.env.VERCEL_ENV === 'preview' ? process.env.VERCEL_URL?.trim() : ''
+  const origine = originePreview
+    ? `https://${originePreview}`
+    : process.env.CLIENT_URL?.trim()
   if (!secret || secret.trim().length < 32 || !origine) {
     throw new Error('Configuration de l’administration incomplète.')
   }

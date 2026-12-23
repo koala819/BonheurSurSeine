@@ -29,6 +29,10 @@ Le projet utilise pnpm 10.14.0. Configurer les variables nécessaires dans
 | `YOUTUBE_API_KEY` | Accès à l'API YouTube Data v3 |
 | `BATCH_LISTE_YTBE_SECRET` | Autorisation de la mise à jour planifiée du cache YouTube |
 
+Sur Vercel, l'administration utilise automatiquement `VERCEL_URL` en
+environnement Preview, afin que Better Auth accepte le domaine propre au
+déploiement. En local et en production, elle utilise `CLIENT_URL`.
+
 La tâche `/api/videos-youtube/batch_liste_ytbe` est appelée le vendredi à
 20 h et 21 h UTC ; elle ne met à jour le cache qu'à 22 h, heure de Paris.
 
