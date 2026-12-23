@@ -320,10 +320,10 @@ export async function POST(request: NextRequest) {
     await transporter.sendMail({
       from: `"Site BsS - Boîte à idées" <${mailConfig.email}>`,
       to: MODERATOR_EMAILS,
-      subject: `Proposition à valider : ${title}`,
+      subject: `Idées à valider : ${title}`,
       text: `Nouvelle proposition\n\nSujet : ${title}\n\nDescription : ${description}\n\nPour accepter la proposition (lien valable 7 jours), ouvre cette page puis confirme :\n${approvalUrl.toString()}`,
       html: `
-        <h2>Nouvelle proposition de vidéo</h2>
+        <h2>Boîte à idées / Nouvelle proposition</h2>
         <p><strong>Sujet :</strong> ${safeTitle}</p>
         <p><strong>Description :</strong><br>${safeDescription}</p>
         <p>
