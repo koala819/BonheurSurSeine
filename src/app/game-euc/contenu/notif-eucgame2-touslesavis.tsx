@@ -8,10 +8,9 @@ import {
   ModalFooter,
   ModalHeader,
 } from '@heroui/react'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 type Review = {
-  rating: number
   pseudo: string
   comment: string
   created_at: string
@@ -27,28 +26,45 @@ export default function ModalAvis({ isOpen, onClose }: Props) {
   const [loading, setLoading] = useState(false)
   const [offset, setOffset] = useState(0)
   const [hasMore, setHasMore] = useState(true)
+  const [error, setError] = useState('')
+  const enCoursRef = useRef<AbortController | null>(null)
 
   const LIMIT = 8
 
-  async function loadMore(firstLoad = false) {
-    if (loading) return
+  const loadMore = useCallback(async (currentOffset: number, firstLoad = false) => {
+    if (enCoursRef.current) return
+    const controller = new AbortController()
+    enCoursRef.current = controller
     setLoading(true)
 
-    const res = await fetch(
-      `/api/eucgame-comp/paginated?offset=${firstLoad ? 0 : offset}&limit=${LIMIT}`,
-    )
-    const json = await res.json()
+    setError('')
+    try {
+      const res = await fetch(
+        `/api/eucgame-popup/paginated?offset=${currentOffset}&limit=${LIMIT}`,
+        { signal: controller.signal },
+      )
+      if (!res.ok) throw new Error('Chargement impossible')
+      const json: { items: Review[]; hasMore: boolean } = await res.json()
 
-    if (firstLoad) {
-      setReviews(json.items)
-    } else {
-      setReviews((prev) => [...prev, ...json.items])
+      if (firstLoad) {
+        setReviews(json.items)
+      } else {
+        setReviews((prev) => [...prev, ...json.items])
+      }
+
+      setOffset(currentOffset + LIMIT)
+      setHasMore(json.hasMore)
+    } catch {
+      if (!controller.signal.aborted) {
+        setError('Impossible de charger les messages. Réessaie.')
+      }
+    } finally {
+      if (enCoursRef.current === controller) {
+        enCoursRef.current = null
+        setLoading(false)
+      }
     }
-
-    setOffset((prev) => prev + LIMIT)
-    setHasMore(json.hasMore)
-    setLoading(false)
-  }
+  }, [])
 
   // Reset + première page
   useEffect(() => {
@@ -56,9 +72,13 @@ export default function ModalAvis({ isOpen, onClose }: Props) {
       setOffset(0)
       setReviews([])
       setHasMore(true)
-      loadMore(true)
+      loadMore(0, true)
     }
-  }, [isOpen])
+    return () => {
+      enCoursRef.current?.abort()
+      enCoursRef.current = null
+    }
+  }, [isOpen, loadMore])
 
   return (
     <Modal
@@ -73,44 +93,42 @@ export default function ModalAvis({ isOpen, onClose }: Props) {
         closeButton: 'right-3 left-auto top-1',
       }}
     >
-      <ModalContent className="rounded-xl bg-white p-1">
+      <ModalContent className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-1 text-slate-900 dark:text-slate-100">
         <ModalHeader className="text-lg font-semibold mt-1 -ml-3 mb-1">
-          Avis des utilisateurs
+          Messages des joueurs
         </ModalHeader>
 
         <ModalBody className="space-y-2 max-h-[60vh] overflow-y-auto">
-          {reviews.length === 0 && !loading && (
-            <p className="text-center text-neutral-500">
-              Aucun avis pour le moment…
+          {reviews.length === 0 && !loading && !error && (
+            <p className="text-center text-slate-500 dark:text-slate-400">
+              Aucun message pour le moment…
             </p>
           )}
 
           {reviews.map((review, i) => (
-            <div key={i} className="border-b pb-2">
+            <div key={i} className="border-b border-slate-200 dark:border-slate-700 pb-2">
               <div className="flex items-center gap-2">
-                <span className="font-bold">{review.pseudo}</span>
-                <span className="text-yellow-500">
-                  {'★'.repeat(review.rating)}
-                  {'☆'.repeat(5 - review.rating)}
-                </span>
+                <span className="font-bold text-sm">{review.pseudo}</span>
               </div>
-              <p>{review.comment}</p>
-              <p className="text-xs text-neutral-500 mt-1">
+              <p className="break-words">{review.comment}</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
                 {new Date(review.created_at).toLocaleDateString('fr-FR')}
               </p>
             </div>
           ))}
+
+          {error && <p role="alert" className="text-sm text-red-700 dark:text-red-400">{error}</p>}
 
           {hasMore && (
             <div className="flex justify-center">
               <Button
                 color="primary"
                 variant="flat"
-                onPress={() => loadMore()}
+                onPress={() => loadMore(offset)}
                 isLoading={loading}
                 className="font-semibold text-xs"
               >
-                Voir plus
+                {error ? 'Réessayer' : 'Voir plus'}
               </Button>
             </div>
           )}
@@ -120,7 +138,7 @@ export default function ModalAvis({ isOpen, onClose }: Props) {
           <Button
             variant="ghost"
             onPress={onClose}
-            className="rounded-xl bg-slate-50"
+            className="rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100"
           >
             Fermer
           </Button>

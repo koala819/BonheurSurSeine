@@ -81,6 +81,13 @@ du double curseur et de l'histogramme trimestriel, avec 12 mois par défaut et
 sans pagination. Ils n'affichent ni note ni filtre de note ; la valeur technique
 en base n'intervient pas dans leur filtrage. Leur interface et leur fichier
 `messages-euc-game-filtre.ts` restent indépendants de ceux des avis du site.
+Un message EUC-Game est validé, modéré et enregistré avant l'envoi de la
+notification administrateur, dans une seule requête ; la note technique vaut
+toujours 5. Un échec de notification est journalisé sans supprimer le message
+ni demander au visiteur de le renvoyer. La limitation des envois côté serveur
+est en mémoire : elle est propre à chaque instance et ne constitue pas une
+limite partagée entre instances. La route `/api/eucgame` gère les messages
+récents et leur envoi ; `/api/eucgame-popup/paginated` alimente la liste paginée.
 La boîte à idées charge également toutes les propositions, sans pagination,
 et applique localement ses filtres de statut, de participation (avec ou sans
 votes), de période et sa recherche dans le titre et la description. Le tri

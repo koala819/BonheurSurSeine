@@ -21,7 +21,7 @@ export default function GamePage() {
         title="Bonheur Sur Seine vs. City Wild"
       />
       <p className="mx-auto max-w-5xl">
-        Un petit jeu caché pour les curieux, à découvrir comme bonus du site.
+        Un petit jeu caché pour les curieux...
       </p>
       {/***********************************************************************/}
 

@@ -1,4 +1,3 @@
-// src/app/api/ratings/paginated/route.ts
 import { NextResponse } from 'next/server'
 
 import client from '@/src/lib/turso'
@@ -50,17 +49,20 @@ export async function GET(request: Request) {
   // Page courante
   const pageResult = await client.execute(
     `
-      SELECT rating, pseudo, comment, created_at
+      SELECT pseudo, comment, created_at
       FROM eucgame_avis
       WHERE approved = 1 AND comment IS NOT NULL AND comment != ''
-      ORDER BY created_at DESC
+      ORDER BY created_at DESC, id DESC
       LIMIT ? OFFSET ?
     `,
     [limit, offset],
   )
 
-  const items = (pageResult.rows as any[]).map((r) => ({
-    rating: Number(r.rating),
+  const items = (pageResult.rows as {
+    pseudo: string | null
+    comment: string
+    created_at: string
+  }[]).map((r) => ({
     pseudo: r.pseudo || 'Anonyme',
     comment: r.comment,
     created_at: r.created_at,
