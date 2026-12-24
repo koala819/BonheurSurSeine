@@ -47,6 +47,15 @@ Le site est accessible sur `http://localhost:3000`. Pour lancer Slice Machine :
 pnpm run slicemachine
 ```
 
+### Apparence
+
+Par défaut, le site suit le thème clair ou sombre de l'appareil, y compris
+ses changements. Le bouton de navigation permet de choisir un thème manuel,
+mémorisé pendant 48 heures après le dernier clic. Après ce délai, le prochain
+chargement du site rétablit le thème de l'appareil dans tous les onglets
+ouverts, sans recharger leurs pages. Les anciens choix sans date enregistrée
+expirent au prochain chargement.
+
 ### EUC-Game
 
 Le jeu se contrôle au clavier après sélection de la zone de jeu, ou au toucher :

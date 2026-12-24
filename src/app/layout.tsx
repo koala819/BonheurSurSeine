@@ -1,15 +1,20 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { Inter } from 'next/font/google'
 
 import { ClientNavbar } from '@/src/components/templates/ClientNavbar'
 import { Footer } from '@/src/components/templates/Footer'
 import { ClientAnalytics } from '@/src/components/util/ClientAnalytics'
+import { scriptExpirationTheme } from '@/src/lib/theme-expiration'
 
 import { Providers } from './providers'
 
 import '@/src/styles/globals.css'
 
 const inter = Inter({ subsets: ['latin'] })
+
+export const viewport: Viewport = {
+  colorScheme: 'light dark',
+}
 
 export const metadata: Metadata = {
   title: 'Bonheur Sur Seine',
@@ -34,6 +39,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="fr" suppressHydrationWarning data-scroll-behavior="smooth">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: scriptExpirationTheme }} />
+      </head>
       <body className={`${inter.className}`}>
         <Providers>
           <div className="min-h-screen min-w-screen flex flex-col">

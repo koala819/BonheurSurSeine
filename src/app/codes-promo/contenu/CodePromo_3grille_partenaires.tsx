@@ -19,7 +19,7 @@ export default function CardPromo({
   code,
   montant,
 }: Partner) {
-  const { theme } = useTheme()
+  const { resolvedTheme: theme } = useTheme()
   const [imageSrc, setImageSrc] = useState(logo)
   useEffect(() => {
     if (theme === 'dark' && logo_mode_sombre) {
