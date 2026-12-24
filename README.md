@@ -56,6 +56,12 @@ chargement du site rétablit le thème de l'appareil dans tous les onglets
 ouverts, sans recharger leurs pages. Les anciens choix sans date enregistrée
 expirent au prochain chargement.
 
+### Attestation de vente
+
+Le guide pratique propose une version PDF à consulter et un modèle Word
+modifiable. Maintenir les deux fichiers synchronisés dans `public/4.guide`
+lors de toute modification de l'attestation.
+
 ### EUC-Game
 
 Le jeu se contrôle au clavier après sélection de la zone de jeu, ou au toucher :

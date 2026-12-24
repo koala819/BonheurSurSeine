@@ -15,13 +15,13 @@ const Practical_Vrac = () => {
         <h3 className="mt-2 mb-2 flex items-center gap-2 justify-between">
           ➡️ Modèle d&apos;attestation de vente
           <Link
-            href="/4.guide/BSS-Exemple - Attestation de vente - lettre de cession.docx"
+            href="/4.guide/BSS-Exemple - Attestation de vente - lettre de cession.pdf"
             target="_blank"
             className="link-style"
           >
             <Image
               src={vente}
-              alt="Modèle attestation de vente gyroroue"
+              alt="Consulter le modèle d'attestation de vente en PDF"
               className="p1 border border-black rounded-lg cursor-pointer max-w-[70px] max-h-[40px]"
             />
           </Link>
@@ -66,15 +66,23 @@ const Practical_Vrac = () => {
             1&nbsp;500€, informations à faire apparaitre,...).
           </p>
           <p className="mb-2">
-            Un modèle simplifié (.docx) est disponible ❇️
+            Un modèle simplifié est disponible :{' '}
             <Link
-              href="/4.guide/BSS-Exemple - Attestation de vente - lettre de cession.docx"
+              href="/4.guide/BSS-Exemple - Attestation de vente - lettre de cession.pdf"
               target="_blank"
               className="link-style"
             >
-              &nbsp;<b>ICI</b>&nbsp;
+              <b>Consulter le PDF</b>
+            </Link>{' '}
+            ou{' '}
+            <Link
+              href="/4.guide/BSS-Exemple - Attestation de vente - lettre de cession.docx"
+              download
+              className="link-style"
+            >
+              <b>Télécharger le Word modifiable (.docx)</b>
             </Link>
-            ❇️.
+            .
           </p>
         </div>
       </div>
