@@ -27,12 +27,13 @@ type NavigationGroup = {
 
 const navigationGroups: NavigationGroup[] = [
   {
-    id: 'bonheurscore',
-    label: 'BonheurScore',
+    id: 'videos-tests',
+    label: 'Vidéos & Tests',
     href: '/BonheurScore',
     items: [
-      { label: 'À propos', href: '/BonheurScore' },
-      { label: 'Tests et reviews', href: '/BonheurScore#liste-tests' },
+      { label: 'Le BonheurScore', href: '/BonheurScore' },
+      { label: 'Mes reviews', href: '/BonheurScore#liste-tests' },
+      { label: 'Toutes les vidéos YouTube', href: '/videos-youtube' },
     ],
   },
   {
@@ -53,9 +54,12 @@ const navigationGroups: NavigationGroup[] = [
     href: '/tout-savoir-gyroroue',
     items: [
       { label: 'Accueil', href: '/tout-savoir-gyroroue' },
-      { label: 'Vidéos YouTube', href: '/videos-youtube' },
       { label: 'Apprendre la gyroroue', href: '/apprendre-gyroroue' },
       { label: 'Choisir sa gyroroue', href: '/choisir-gyroroue' },
+      {
+        label: 'Acheter d’occasion',
+        href: '/acheter-gyroroue-occasion',
+      },
       { label: "L'essentiel pour débuter", href: '/debuter-gyroroue' },
       { label: 'Aller plus loin', href: '/guide-utile-gyroroue' },
       { label: "Le p'tit Dico du Bonheur", href: '/le-petit-dico-bonheur' },
@@ -84,9 +88,14 @@ const navigationGroups: NavigationGroup[] = [
 
 const navigationGroupsMobile: NavigationGroup[] = [
   {
-    id: 'bonheurscore',
-    label: 'BonheurScore',
-    href: '/BonheurScore',
+    id: 'videos-tests',
+    label: 'Vidéos & Tests',
+    href: '/videos-youtube',
+    items: [
+      { label: 'Toutes les vidéos YouTube', href: '/videos-youtube' },
+      { label: 'Découvrir le BonheurScore', href: '/BonheurScore' },
+      { label: 'Tests et reviews', href: '/BonheurScore#liste-tests' },
+    ],
   },
   {
     id: 'codes-promo',
@@ -99,9 +108,12 @@ const navigationGroupsMobile: NavigationGroup[] = [
     href: '/tout-savoir-gyroroue',
     items: [
       { label: 'Accueil', href: '/tout-savoir-gyroroue' },
-      { label: 'Vidéos YouTube', href: '/videos-youtube' },
       { label: 'Apprendre la gyroroue', href: '/apprendre-gyroroue' },
       { label: 'Choisir sa gyroroue', href: '/choisir-gyroroue' },
+      {
+        label: 'Acheter d’occasion',
+        href: '/acheter-gyroroue-occasion',
+      },
       { label: "L'essentiel pour débuter", href: '/debuter-gyroroue' },
       { label: 'Aller plus loin', href: '/guide-utile-gyroroue' },
       { label: "Le p'tit Dico du Bonheur", href: '/le-petit-dico-bonheur' },
@@ -473,7 +485,7 @@ export function Top() {
         {navigationGroupsMobile.map((group) => {
           const active = isGroupActive(path, group)
           const subItems = (group.items ?? []).filter(
-            (item) => item.href !== group.href,
+            (item) => item.label !== 'Accueil',
           )
 
           return (
@@ -483,7 +495,12 @@ export function Top() {
             >
               <Link
                 href={group.href}
-                aria-current={isSubItemActive(group.href) ? 'page' : undefined}
+                aria-current={
+                  isSubItemActive(group.href) &&
+                  !subItems.some((item) => item.href === group.href)
+                    ? 'page'
+                    : undefined
+                }
                 onClick={() => setIsMenuOpen(false)}
                 className={`flex min-h-11 w-full items-center justify-between rounded-xl px-3 text-left text-base font-semibold text-white transition-all duration-150 hover:translate-x-0.5 hover:bg-text-link/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-text-link dark:hover:bg-orange-600/20 dark:focus-visible:outline-orange-600 motion-reduce:transform-none motion-reduce:transition-none ${
                   active

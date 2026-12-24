@@ -3,93 +3,18 @@ import Link from 'next/link'
 
 import eucone from '@/public/4.guide/EUC.ONE app-logo.png'
 import rudy from '@/public/4.guide/RudyTech logo.png'
-import vente from '@/public/4.guide/Vente_occasion_bleu.jpeg'
 
 const Practical_Vrac = () => {
   return (
-    <section className="min-w-0 space-y-4 px-2 py-5 sm:px-6 sm:py-6">
+    <section className="min-w-0 px-2 py-5 sm:px-6 sm:py-6">
       {/*--------------------------------------------------------*/}
       {/*                       BLOC 1                           */}
       {/*--------------------------------------------------------*/}
-      <div className="mt-0 scroll-mt-40" id="guide-vrac-occaz">
-        <h3 className="mt-2 mb-2 flex items-center gap-2 justify-between">
-          ➡️ Modèle d&apos;attestation de vente
-          <Link
-            href="/4.guide/BSS-Exemple - Attestation de vente - lettre de cession.pdf"
-            target="_blank"
-            className="link-style"
-          >
-            <Image
-              src={vente}
-              alt="Consulter le modèle d'attestation de vente en PDF"
-              className="p1 border border-black rounded-lg cursor-pointer max-w-[70px] max-h-[40px]"
-            />
-          </Link>
-        </h3>
-        <div className="ml-6">
-          <p className="mb-2">
-            Lors d&apos;une vente d&apos;occasion, la <b>lettre de cession</b>{' '}
-            formalise la transaction et protège les 2 parties&nbsp;:
-          </p>
-          <ul className="list-disc pl-5 mb-2">
-            <li>
-              <b>Vendeur&nbsp;: </b>dégage la responsabilité dès la remise de la
-              roue, justifie la cession auprès de ton assureur (la
-              responsabilité civile reste obligatoire tant que l&apos;EDPM
-              n&apos;est ni détruit ni revendu) et trace la vente en cas de
-              contestation.
-            </li>
-            <li>
-              <b>Acheteur&nbsp;: </b>atteste de l&apos;origine licite du
-              matériel et facilite les démarches en cas de vol, de sinistre, de
-              panne, de litige ou de nouvelle revente.
-            </li>
-          </ul>
-          <p className="mb-2">
-            À titre de repère, il existe un{' '}
-            <Link
-              href="https://www.service-public.gouv.fr/particuliers/vosdroits/R20300"
-              target="_blank"
-              className="link-style font-semibold"
-            >
-              formulaire Cerfa
-            </Link>{' '}
-            pour les véhicules immatriculés, tandis que{' '}
-            <Link
-              href="https://www.service-public.gouv.fr/particuliers/vosdroits/F31683"
-              target="_blank"
-              className="link-style font-semibold"
-            >
-              le site officiel Service-Public.fr
-            </Link>{' '}
-            précise les règles pour les autres biens (requis au-delà de
-            1&nbsp;500€, informations à faire apparaitre,...).
-          </p>
-          <p className="mb-2">
-            Un modèle simplifié est disponible :{' '}
-            <Link
-              href="/4.guide/BSS-Exemple - Attestation de vente - lettre de cession.pdf"
-              target="_blank"
-              className="link-style"
-            >
-              <b>Consulter le PDF</b>
-            </Link>{' '}
-            ou{' '}
-            <Link
-              href="/4.guide/BSS-Exemple - Attestation de vente - lettre de cession.docx"
-              download
-              className="link-style"
-            >
-              <b>Télécharger le Word modifiable (.docx)</b>
-            </Link>
-            .
-          </p>
-        </div>
-      </div>
+
       {/*--------------------------------------------------------*/}
       {/*                       BLOC 2                           */}
       {/*--------------------------------------------------------*/}
-      <div className="mt-12 scroll-mt-40" id="guide-vrac-eucone">
+      <div className="mt-O scroll-mt-40" id="guide-vrac-eucone">
         <h3 className="mt-2 mb-2 flex items-center gap-2 justify-between">
           ➡️ Estimer ton autonomie
           <Link
@@ -124,7 +49,7 @@ const Practical_Vrac = () => {
       {/*--------------------------------------------------------*/}
       {/*                       BLOC 3                           */}
       {/*--------------------------------------------------------*/}
-      <div className="mt-12 scroll-mt-40" id="guide-vrac-iqlight">
+      <div className="mt-8 scroll-mt-40" id="guide-vrac-iqlight">
         <h3 className="mt-2 mb-2 flex items-center gap-2 justify-between">
           ➡️ Mode d&apos;emploi IQlight V2
           <Link
@@ -135,7 +60,7 @@ const Practical_Vrac = () => {
             <Image
               src={rudy}
               alt="logo_rudy"
-              className="p1 border border-black rounded-lg cursor-pointer max-w-[70px] max-h-[40px]"
+              className="p-1 border border-black rounded-lg cursor-pointer max-w-[70px] max-h-[40px]"
             />
           </Link>
         </h3>
@@ -174,7 +99,7 @@ const Practical_Vrac = () => {
       {/*--------------------------------------------------------*/}
       {/*                 BLOC CONSTRUCTION                      */}
       {/*--------------------------------------------------------*/}
-      <div className="mt-48 scroll-mt-40" id="guide-vrac-construction">
+      <div className="mt-36 scroll-mt-40" id="guide-vrac-construction">
         <h3 className="mt-2 mb-2 gap-2 text-center">
           🚧&nbsp;EN&nbsp;CONSTRUCTION&nbsp;🚧
         </h3>

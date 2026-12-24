@@ -1,4 +1,10 @@
-import { Compass, GraduationCap, Rocket, ShieldCheck } from 'lucide-react'
+import {
+  Compass,
+  GraduationCap,
+  HandCoins,
+  Rocket,
+  ShieldCheck,
+} from 'lucide-react'
 
 import Link from 'next/link'
 
@@ -71,7 +77,7 @@ const guides = [
     hoverGlow: 'group-hover:bg-indigo-100/80 dark:group-hover:bg-indigo-700/60',
     title: 'Bien choisir',
     titleStyle: 'group-hover:text-indigo-800 dark:group-hover:text-indigo-300',
-    sstitre: 'Guide d’achat',
+    sstitre: 'Trouver la bonne roue',
     description:
       'Analyse tes besoins et compare les marques pour sélectionner la bonne roue…',
     cta: 'Choisis ta future roue',
@@ -88,6 +94,37 @@ const guides = [
       },
       { label: 'Découvrir ton profil', href: '/choisir-gyroroue#quiz_profil' },
       { label: 'Comparer les modèles', href: '/choisir-gyroroue#comparer' },
+    ],
+  },
+  {
+    href: '/acheter-gyroroue-occasion',
+    icon: HandCoins,
+    iconStyle:
+      'bg-brown-100 text-brown-800 dark:bg-brown-950/70 dark:text-brown-300',
+    accent: 'from-brown-500 to-brown-700',
+    hoverGlow: 'group-hover:bg-brown-100/80 dark:group-hover:bg-brown-700/60',
+    title: 'Acheter d’occasion',
+    titleStyle: 'group-hover:text-brown-800 dark:group-hover:text-brown-300',
+    sstitre: 'Les points à vérifier',
+    description:
+      'Pose les bonnes questions et repère les points à vérifier avant d’acheter une roue d’occasion.',
+    cta: 'Prépare ton achat d’occasion',
+    pgmStyle:
+      'hover:bg-brown-50 hover:text-brown-800 hover:border-brown-200 dark:hover:bg-brown-950 dark:hover:text-brown-300 dark:hover:border-brown-800/60',
+    sections: [
+      { label: 'L’annonce', href: '/acheter-gyroroue-occasion#annonce' },
+      { label: 'Le vendeur', href: '/acheter-gyroroue-occasion#vendeur' },
+      { label: 'La batterie', href: '/acheter-gyroroue-occasion#batterie' },
+      { label: 'La roue', href: '/acheter-gyroroue-occasion#inspection' },
+      { label: 'L’essai', href: '/acheter-gyroroue-occasion#essai' },
+      {
+        label: 'Attestation de vente',
+        href: '/acheter-gyroroue-occasion#attestation-vente',
+      },
+      {
+        label: 'Checklist',
+        href: '/acheter-gyroroue-occasion#checklist-occasion',
+      },
     ],
   },
   {
@@ -137,10 +174,6 @@ const guides = [
         label: 'Euc.one',
         href: '/guide-utile-gyroroue#guide-vrac-eucone',
       },
-      {
-        label: "Achat/vente d'occasion",
-        href: '/guide-utile-gyroroue#guide-vrac-occaz',
-      },
     ],
   },
 ]
@@ -154,7 +187,7 @@ export function ToutSavoirMenusArticles() {
         return (
           <article
             key={guide.href}
-            className="group relative isolate flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-[1px] hover:shadow-lg dark:border-slate-700 dark:bg-slate-900"
+            className={`group relative isolate flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-[1px] hover:shadow-lg dark:border-slate-700 dark:bg-slate-900 ${guide.href === '/guide-utile-gyroroue' ? 'sm:col-span-2' : ''}`}
           >
             <span
               aria-hidden="true"

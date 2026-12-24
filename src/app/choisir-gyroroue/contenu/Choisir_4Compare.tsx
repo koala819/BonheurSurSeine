@@ -112,6 +112,19 @@ const Compare = () => {
           </li>
         </ul>
       </div>
+      <div className="choisir-gyroroue__comparison-callout">
+        <h4 className="mb-2">Une roue d’occasion&nbsp;?</h4>
+        <p className="mb-0 text-slate-700 dark:text-slate-200">
+          Retrouve les questions à poser et les points à vérifier dans le{' '}
+          <Link
+            href="/acheter-gyroroue-occasion"
+            className="link-style font-semibold"
+          >
+            guide d’achat d’occasion et sa checklist
+          </Link>
+          .
+        </p>
+      </div>
       {/*---------------------EUC FINDER--------------------------- */}
       <div className="pt-4">
         <h4 className="mb-1">➡️ EUC Finder</h4>

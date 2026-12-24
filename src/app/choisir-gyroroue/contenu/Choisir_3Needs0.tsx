@@ -196,7 +196,7 @@ const Needs = () => {
             ></iframe>
           </div>
           <p className="text-xs sm:text-sm italic text-gray-600 dark:text-gray-400 text-center">
-            Comment faire le bon choix&nbsp;?
+            Partie 1 : Comment faire le bon choix&nbsp;?
           </p>
         </div>
         {/* VIDEO SPECIFICATION */}
@@ -204,13 +204,13 @@ const Needs = () => {
           <div className="w-4/5 sm:w-3/4 md:w-full lg:w-full aspect-video rounded-xl shadow-md overflow-hidden">
             <iframe
               className="w-full h-full"
-              src="https://www.youtube.com/embed/rQzLbHt55xQ"
+              src="https://www.youtube.com/embed/2YmNYO3TCA0"
               title="Tout comprendre aux spécifications techniques !"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             ></iframe>
           </div>
           <p className="text-xs sm:text-sm italic text-gray-600 dark:text-gray-400 text-center whitespace-nowrap overflow-hidden text-ellipsis">
-            Tout comprendre aux spécifications techniques&nbsp;!
+            Partie 2 : Comprendre les spécifications techniques&nbsp;!
           </p>
         </div>
       </div>

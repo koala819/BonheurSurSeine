@@ -22,7 +22,7 @@ const Page = () => {
     <>
       <div className="py-10 px-2 sm:px-4 md:px-6 lg:px-8">
         <TitrePageHeader
-          eyebrow="Guide d’achat"
+          eyebrow="Trouver la bonne roue"
           eyebrowColor="indigo"
           title="Choisir sa gyroroue"
         />

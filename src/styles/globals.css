@@ -2,6 +2,38 @@
 @tailwind components;
 @tailwind utilities;
 
+@media print {
+  body:has(#guide-occasion) {
+    background: white;
+    color: black;
+    color-scheme: light;
+  }
+
+  body:has(#guide-occasion) header,
+  body:has(#guide-occasion) footer {
+    display: none;
+  }
+
+  body:has(#guide-occasion) main,
+  body:has(#guide-occasion) main > div,
+  body:has(#guide-occasion) main > div > div {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    background: white;
+    color: black;
+  }
+
+  body:has(#guide-occasion) #checklist-occasion {
+    background: white;
+    color: black;
+  }
+
+  body:has(#guide-occasion) #checklist-occasion * {
+    color: black;
+  }
+}
+
 h1 {
   @apply mb-4 text-3xl font-bold sm:text-4xl md:mb-8 md:text-5xl;
 }

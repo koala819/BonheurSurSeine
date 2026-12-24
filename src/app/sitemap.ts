@@ -43,6 +43,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: `${process.env.CLIENT_URL}/acheter-gyroroue-occasion`,
+      lastModified: new Date(),
+      priority: 0.9,
+    },
+    {
       url: `${process.env.CLIENT_URL}/debuter-gyroroue`,
       lastModified: new Date(),
       priority: 0.9,
