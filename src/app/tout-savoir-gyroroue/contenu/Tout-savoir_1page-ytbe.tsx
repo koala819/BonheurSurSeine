@@ -65,7 +65,7 @@ export function ToutSavoirPageYtbe() {
             <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white text-blue-700 shadow-lg transition duration-200 group-hover:scale-110">
               <svg
                 aria-hidden="true"
-                className="ml-1 h-7 w-7"
+                className="h-7 w-7 -translate-x-px"
                 fill="currentColor"
                 viewBox="0 0 24 24"
               >
