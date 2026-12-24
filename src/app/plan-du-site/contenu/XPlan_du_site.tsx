@@ -116,6 +116,18 @@ const sections = [
         href: '/choisir-gyroroue#quiz_profil',
       },
       { label: '🪄 Comparer les modèles', href: '/choisir-gyroroue#comparer' },
+      {
+        label: '🔎 Acheter d’occasion',
+        href: '/acheter-gyroroue-occasion',
+      },
+      {
+        label: '📄 Attestation de vente',
+        href: '/acheter-gyroroue-occasion#attestation-vente',
+      },
+      {
+        label: '📋 Checklist achat d’occasion',
+        href: '/acheter-gyroroue-occasion#checklist-occasion',
+      },
     ],
   },
   {
@@ -281,10 +293,6 @@ const sections = [
       {
         label: '😉 Savoir en vrac - présentation',
         href: '/guide-utile-gyroroue#guide-vrac-titre',
-      },
-      {
-        label: "💸 Achat/Vente d'occasion",
-        href: '/guide-utile-gyroroue#guide-vrac-occaz',
       },
       {
         label: '🔋 Estimer son autonomie',
