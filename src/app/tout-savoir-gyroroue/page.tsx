@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   description:
     'Retrouvez tous les articles Bonheur Sur Seine pour apprendre, choisir, débuter et devenir un expert passionné.',
   alternates: {
-    canonical: `${process.env.CLIENT_URL}/articles-site`,
+    canonical: `${process.env.CLIENT_URL}/tout-savoir-gyroroue`,
   },
 }
 
