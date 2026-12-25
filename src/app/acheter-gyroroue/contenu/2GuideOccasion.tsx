@@ -1,5 +1,4 @@
 import {
-  BatteryCharging,
   FileCheck2,
   MessageCircleQuestion,
   Search,
@@ -16,7 +15,6 @@ import vente from '@/public/5.guide/Vente_occasion_bleu.jpeg'
 const etapes = [
   { href: '#annonce', titre: 'L’annonce', icon: Search },
   { href: '#vendeur', titre: 'Le vendeur', icon: MessageCircleQuestion },
-  { href: '#batterie', titre: 'La batterie', icon: BatteryCharging },
   { href: '#inspection', titre: 'La roue', icon: Wrench },
   { href: '#essai', titre: 'L’essai', icon: ShieldAlert },
   { href: '#vente', titre: 'La vente', icon: FileCheck2 },
@@ -27,7 +25,10 @@ export default function GuideOccasion() {
     'scroll-mt-24 rounded-2xl bg-white p-4 shadow-sm dark:bg-slate-900 sm:p-6'
 
   return (
-    <article id="occasion" className="scroll-mt-24 space-y-5 print:hidden">
+    <article
+      id="acheter-occasion"
+      className="scroll-mt-52 my-8 space-y-4 bg-white dark:bg-slate-900 shadow-md rounded-lg p-2 md:p-4 lg:p-6 mb-6"
+    >
       <div className="relative w-full h-48 md:h-64 lg:h-80 overflow-hidden rounded-lg shadow-lg">
         <Image
           src={gyroroues}
@@ -51,7 +52,7 @@ export default function GuideOccasion() {
         <p className="mb-2 font-semibold text-slate-700 dark:text-slate-200">
           Au programme&nbsp;:
         </p>
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
           {etapes.map(({ href, titre, icon: Icon }) => (
             <a
               key={href}
@@ -144,87 +145,93 @@ export default function GuideOccasion() {
           </p>
         </section>
 
-        <section id="batterie" className={sectionClassName}>
-          <h2 className="mb-3 text-xl font-bold text-brown-800 dark:text-brown-300 sm:text-2xl">
-            🔋 3. La batterie : un point essentiel
-          </h2>
-          <p className="mb-3">
-            La batterie représente une part importante de la valeur de la roue.
-            Son{' '}
-            <strong className="text-brown-800 dark:text-brown-200">âge</strong>,
-            son usage, son stockage et son historique de charge comptent&nbsp;:
-            une roue qui a peu roulé n’a pas forcément une batterie en bon état.
-          </p>
-          <ul className="list-outside list-disc space-y-2 pl-5">
-            <li>
-              Une jauge à{' '}
-              <strong className="text-brown-800 dark:text-brown-200">
-                100&nbsp;% ne garantit pas la santé de la batterie
-              </strong>
-              . Une roue d’occasion peut aussi avoir moins d’autonomie qu’à
-              l’état neuf.
-            </li>
-            <li>
-              Si la roue dispose d’un{' '}
-              <strong className="text-brown-800 dark:text-brown-200">
-                Smart BMS
-              </strong>{' '}
-              et d’une application compatible, consulte les informations
-              disponibles sur les cellules ou les packs. Elles peuvent signaler
-              un déséquilibre, sans garantir à elles seules l’état de la
-              batterie.
-            </li>
-            <li>
-              Vérifie que le chargeur est prévu pour la roue ou compatible,
-              notamment pour la tension, l’ampérage et la prise. Une prise qui
-              s’adapte ne suffit pas à confirmer la compatibilité.
-            </li>
-          </ul>
-          <p className="mb-0 mt-3">
-            Une roue bien entretenue peut parcourir 10&nbsp;000 à
-            20&nbsp;000&nbsp;km, mais le kilométrage ne dit pas tout de son
-            état. Dans mon expérience, autour de{' '}
-            <strong className="text-brown-800 dark:text-brown-200">
-              10&nbsp;000&nbsp;km
-            </strong>
-            , une batterie commence souvent à fatiguer. Ce n’est pas une
-            limite&nbsp;: son état dépend aussi de l’usage et du stockage. Si la
-            batterie est hors service, passe ton tour.
-          </p>
-          <div className="mt-4 rounded-xl border-l-4 border-amber-500 bg-amber-50 p-4 dark:border-amber-400 dark:bg-amber-950">
-            <p className="m-0">
-              ⚠️ Chaleur anormale, gonflement, odeur suspecte ou dommage
-              inquiétant&nbsp;:{' '}
-              <strong className="text-brown-800 dark:text-brown-200">
-                ne roule pas et ne recharge pas la roue.
-              </strong>{' '}
-              Éloigne-toi et contacte un professionnel qualifié. En cas de fumée
-              ou de feu, appelle les secours (18 ou 112 en France).
-            </p>
-          </div>
-          <p className="mb-0 mt-3">
-            Pour approfondir&nbsp;:{' '}
-            <Link
-              href="/guide-utile-gyroroue#guide-batterie-titre"
-              className="link-style font-semibold"
-            >
-              le guide batterie
-            </Link>{' '}
-            et les{' '}
-            <Link
-              href="/debuter-gyroroue#entretien-recharge"
-              className="link-style font-semibold"
-            >
-              conseils de recharge
-            </Link>
-            .
-          </p>
-        </section>
-
         <section id="inspection" className={sectionClassName}>
           <h2 className="mb-3 text-xl font-bold text-brown-800 dark:text-brown-300 sm:text-2xl">
-            🛞 4. Sur place : faire le tour de la roue
+            🛞 3. Sur place : inspecter la roue
           </h2>
+          <div id="batterie" className="scroll-mt-24">
+            <h3 className="mb-3 text-lg font-bold text-brown-800 dark:text-brown-300">
+              🔋 La batterie : un point essentiel
+            </h3>
+            <p className="mb-3">
+              La batterie représente une part importante de la valeur de la
+              roue. Son{' '}
+              <strong className="text-brown-800 dark:text-brown-200">
+                âge
+              </strong>
+              , son usage, son stockage et son historique de charge
+              comptent&nbsp;: une roue qui a peu roulé n’a pas forcément une
+              batterie en bon état.
+            </p>
+            <ul className="list-outside list-disc space-y-2 pl-5">
+              <li>
+                Une jauge à{' '}
+                <strong className="text-brown-800 dark:text-brown-200">
+                  100&nbsp;% ne garantit pas la santé de la batterie
+                </strong>
+                . Une roue d’occasion peut aussi avoir moins d’autonomie qu’à
+                l’état neuf.
+              </li>
+              <li>
+                Si la roue dispose d’un{' '}
+                <strong className="text-brown-800 dark:text-brown-200">
+                  Smart BMS
+                </strong>{' '}
+                et d’une application compatible, consulte les informations
+                disponibles sur les cellules ou les packs. Elles peuvent
+                signaler un déséquilibre, sans garantir à elles seules l’état de
+                la batterie.
+              </li>
+              <li>
+                Vérifie que le chargeur est prévu pour la roue ou compatible,
+                notamment pour la tension, l’ampérage et la prise. Une prise qui
+                s’adapte ne suffit pas à confirmer la compatibilité.
+              </li>
+            </ul>
+            <p className="mb-0 mt-3">
+              Une roue bien entretenue peut parcourir 10&nbsp;000 à
+              20&nbsp;000&nbsp;km, mais le kilométrage ne dit pas tout de son
+              état. Dans mon expérience, autour de{' '}
+              <strong className="text-brown-800 dark:text-brown-200">
+                10&nbsp;000&nbsp;km
+              </strong>
+              , une batterie commence souvent à fatiguer. Ce n’est pas une
+              limite&nbsp;: son état dépend aussi de l’usage et du stockage. Si
+              la batterie est hors service, passe ton tour.
+            </p>
+            <div className="mt-4 rounded-xl border-l-4 border-amber-500 bg-amber-50 p-4 dark:border-amber-400 dark:bg-amber-950">
+              <p className="m-0">
+                ⚠️ Chaleur anormale, gonflement, odeur suspecte ou dommage
+                inquiétant&nbsp;:{' '}
+                <strong className="text-brown-800 dark:text-brown-200">
+                  ne roule pas et ne recharge pas la roue.
+                </strong>{' '}
+                Éloigne-toi et contacte un professionnel qualifié. En cas de
+                fumée ou de feu, appelle les secours (18 ou 112 en France).
+              </p>
+            </div>
+            <p className="mb-0 mt-3">
+              Pour approfondir&nbsp;:{' '}
+              <Link
+                href="/guide-utile-gyroroue#guide-batterie-titre"
+                className="link-style font-semibold"
+              >
+                le guide batterie
+              </Link>{' '}
+              et les{' '}
+              <Link
+                href="/debuter-gyroroue#entretien-recharge"
+                className="link-style font-semibold"
+              >
+                conseils de recharge
+              </Link>
+              .
+            </p>
+          </div>
+
+          <h3 className="mb-3 mt-5 text-lg font-bold text-brown-800 dark:text-brown-300">
+            Faire le tour de la roue
+          </h3>
           <p className="mb-3">
             Une roue d’occasion a vécu&nbsp;: des traces d’usure ou de
             frottement ne sont pas forcément un problème. Cherche surtout un{' '}
@@ -298,7 +305,7 @@ export default function GuideOccasion() {
 
         <section id="essai" className={sectionClassName}>
           <h2 className="mb-3 text-xl font-bold text-brown-800 dark:text-brown-300 sm:text-2xl">
-            🛡️ 5. L’essai : vérifier le fonctionnement
+            🛡️ 4. L’essai : vérifier le fonctionnement
           </h2>
           <p className="mb-3">
             Pas besoin de rouler pendant des heures&nbsp;: un essai peut aider à
@@ -332,7 +339,7 @@ export default function GuideOccasion() {
 
         <section id="vente" className={sectionClassName}>
           <h2 className="mb-3 text-xl font-bold text-brown-800 dark:text-brown-300 sm:text-2xl">
-            📝 6. Le paiement et la vente
+            📝 5. Le paiement et la vente
           </h2>
           <p className="mb-3">
             Mets-toi d’accord avec le vendeur sur le{' '}

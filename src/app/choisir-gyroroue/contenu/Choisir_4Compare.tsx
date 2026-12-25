@@ -117,7 +117,7 @@ const Compare = () => {
         <p className="mb-0 text-slate-700 dark:text-slate-200">
           Retrouve les questions à poser et les points à vérifier dans le{' '}
           <Link
-            href="/acheter-gyroroue-occasion"
+            href="/acheter-gyroroue#occasion"
             className="link-style font-semibold"
           >
             guide d’achat d’occasion et sa checklist

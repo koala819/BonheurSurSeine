@@ -38,7 +38,7 @@ const checklist = [
 export default function Checklist() {
   return (
     <section
-      id="checklist-occasion"
+      id="acheter-checklist-occasion"
       className="scroll-mt-24 rounded-2xl border border-brown-300 bg-brown-50 p-5 shadow-sm dark:border-brown-800 dark:bg-slate-900 sm:p-6 print:border-0 print:bg-white print:p-0 print:text-black print:shadow-none"
     >
       <h2 className="mb-2 text-xl font-bold text-brown-900 dark:text-brown-200 sm:text-2xl print:text-black">

@@ -1,101 +1,198 @@
+import Image from 'next/image'
 import Link from 'next/link'
+
+import Discord from '@/public/3.acheter/Discord.png'
+import achatNeuf from '@/public/3.acheter/achat-neuf-boutique.webp'
 
 export default function AchatNeuf() {
   return (
-    <article id="neuf" className="scroll-mt-24 space-y-5 print:hidden">
-      <h2 className="mb-0 text-2xl font-bold text-brown-900 dark:text-brown-200">
-        Acheter une roue neuve
-      </h2>
+    <article
+      id="acheter-neuf"
+      className="scroll-mt-52 my-8 space-y-4 bg-brown-50 dark:bg-slate-950/40 shadow-md rounded-lg p-2 md:p-4 lg:p-6 mb-6"
+    >
+      <div className="relative h-48 w-full overflow-hidden rounded-lg shadow-lg md:h-64 lg:h-80">
+        <Image
+          src={achatNeuf}
+          alt="Illustration photoréaliste de gyroroues neuves dans une boutique"
+          fill
+          sizes="(min-width: 1280px) 1200px, 100vw"
+          className="object-cover"
+        />
+        <div className="absolute inset-0 flex items-center justify-center bg-black/60">
+          <h2 className="text-center font-bold text-white">
+            Acheter une roue neuve
+          </h2>
+        </div>
+      </div>
       <p className="mb-0">
-        En magasin, en ligne ou directement auprès d’un fabricant&nbsp;: il n’y
-        a pas une seule façon d’acheter. L’important est de savoir{' '}
+        La gyroroue reste un{' '}
         <strong className="text-brown-800 dark:text-brown-200">
-          qui t’accompagnera après la vente
+          <Link
+            href="/choisir-gyroroue#marques"
+            className="link-style font-semibold"
+          >
+            marché de niche
+          </Link>
         </strong>
-        , en fonction de tes besoins.
+        .
+      </p>
+      <p className="mb-0">
+        Il faut donc rester réalistes&nbsp;: les{' '}
+        <strong className="text-brown-800 dark:text-brown-200">
+          boutiques spécialisées
+        </strong>{' '}
+        sont peu nombreuses et il s&apos;agit souvent de petites structures.
+        Elles n&apos;ont pas toutes les mêmes moyens ni le même savoir-faire en
+        réparation. Une prise en charge de garantie peut aussi demander des
+        échanges avec un intermédiaire importateur ou directement avec le
+        fabricant chinois.
       </p>
 
+      <div className="rounded-xl border-l-4 border-amber-500 bg-amber-50 p-4 dark:border-amber-400 dark:bg-amber-950">
+        <p className="">
+          💡 Le{' '}
+          <strong className="text-brown-800 dark:text-brown-200">
+            sérieux d&apos;un magasin{' '}
+          </strong>
+          se voit surtout après l&apos;achat,{' '}
+          <strong className="text-brown-800 dark:text-brown-200">
+            lorsque tu as besoin du SAV ou d&apos;une réparation
+          </strong>
+          .
+        </p>
+      </div>
+
+      <p className="mb-0">
+        Choisis ton magasin en fonction de tes attentes et de tes exigences.
+        Renseigne-toi sur sa réputation. Les avis clients sont utiles, mais
+        garde en tête que les mauvaises expériences peuvent arriver, même dans
+        les magasins réputés.{' '}
+      </p>
+      <p>
+        <strong className="text-brown-800 dark:text-brown-200">
+          Les attentes et le niveau de service exigé varient d&apos;une personne
+          à l&apos;autre
+        </strong>
+        &nbsp;: une immobilisation n&apos;a pas les mêmes conséquencespour un{' '}
+        <strong className="text-brown-800 dark:text-brown-200">
+          simple objet de loisir{' '}
+        </strong>
+        utilisé de temps en temps, que pour une personne dont la roue est
+        devenue son{' '}
+        <strong className="text-brown-800 dark:text-brown-200">
+          véhicule du quotidien
+        </strong>
+        , dont on attend fiabilité et réparation rapide.
+      </p>
+
+      {/* Invitation Discord */}
+      <div className="mt-4 text-center ">
+        <Link
+          href="https://discord.com/invite/Jhgw7C96Jf"
+          target="_blank"
+          className="inline-flex items-center gap-1 bg-blue-800 hover:bg-yellow-600 text-white font-semibold py-1 px-5 rounded-lg shadow-md transition text-sm md:text-base"
+        >
+          <Image
+            src={Discord}
+            alt="Discord Logo"
+            width={70}
+            height={70}
+            className="rounded-lg cursor-pointer transition-transform transform hover:scale-140"
+          />
+          Tu as besoin d&apos;échanger&nbsp;? Rejoins le Discord pour profiter
+          de l&apos;expérience des autres.
+        </Link>
+      </div>
+
+      {/*-------------------------------------------*/}
+      {/*           BLOK DES 4 SECTION              */}
       <div className="grid gap-5 rounded-2xl bg-brown-50 p-4 dark:bg-slate-950/40 sm:p-6 md:grid-cols-2">
         <section className="rounded-2xl bg-white p-4 shadow-sm dark:bg-slate-900 sm:p-6">
           <h3 className="mb-3 text-xl font-bold text-brown-800 dark:text-brown-300">
-            🏪 En magasin
+            🏪 En magasin physique
           </h3>
           <p className="mb-3">
-            Un magasin peut te conseiller et parfois te proposer un essai.
-            Mais son sérieux se voit surtout{' '}
-            <strong className="text-brown-800 dark:text-brown-200">
-              quand tu as besoin du SAV
-            </strong>
-            . Avant d’acheter, demande comment les réparations sont prises en
-            charge et renseigne-toi sur les retours d’autres clients.
+            Un magasin physique peut te conseiller (
+            <i>
+              et encore faut-il que les conseils soient adaptés et pas
+              simplement ce que tu as envie d&apos;entendre
+            </i>
+            ) et parfois te proposer un essai.
           </p>
+
           <p className="mb-0">
-            Les boutiques sont souvent de petites structures&nbsp;: une
-            demande de garantie peut nécessiter des échanges avec un
-            importateur ou un fabricant à l’étranger, et prendre du temps.
+            Avant d&apos;acheter, demande comment les réparations sont
+            effectuées et prises en charge. Renseigne-toi sur la disponibilité
+            des pièces et les délais possibles si la roue doit être immobilisée.
           </p>
         </section>
 
         <section className="rounded-2xl bg-white p-4 shadow-sm dark:bg-slate-900 sm:p-6">
           <h3 className="mb-3 text-xl font-bold text-brown-800 dark:text-brown-300">
-            💻 En ligne et sur les marketplaces
+            💻 En ligne
           </h3>
           <p className="mb-3">
-            Acheter en ligne peut être pratique. Privilégie une boutique
-            reconnue ou recommandée et vérifie{' '}
-            <strong className="text-brown-800 dark:text-brown-200">
-              qui est le vendeur
-            </strong>
-            , où il se trouve et comment le contacter après la vente.
+            Acheter en ligne peut être pratique et parfois moins cher, mais
+            privilégie une boutique reconnue (
+            <Link
+              href="/codes-promo#"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link-style font-semibold"
+            >
+              moi c&apos;est Myewheel les yeux fermés
+            </Link>
+            ).
           </p>
           <p className="mb-0">
-            Sur une marketplace comme AliExpress, regarde aussi l’ancienneté et
-            les avis de la boutique&nbsp;: si elle ferme, obtenir un SAV peut
-            devenir compliqué. Méfie-toi des offres trop belles pour être
-            vraies.
+            Vérifie où le vendeur il se trouve (dans les mentions légales du
+            site), et{' '}
+            <strong className="text-brown-800 dark:text-brown-200">
+              comment le contacter après la vente
+            </strong>
+            . Sur une marketplace (comme AliExpress), regarde aussi
+            l&apos;ancienneté et les avis&nbsp;: si elle ferme, obtenir un SAV
+            deviendra compliqué.
           </p>
+          <p>Méfie-toi des offres trop belles pour être vraies.</p>
         </section>
 
         <section className="rounded-2xl bg-white p-4 shadow-sm dark:bg-slate-900 sm:p-6">
           <h3 className="mb-3 text-xl font-bold text-brown-800 dark:text-brown-300">
-            📦 En direct chez Begode
+            📦 La particularité Begode
           </h3>
           <p className="mb-3">
-            Begode propose aussi la vente directement aux particuliers. Sans
-            intermédiaire, le prix peut être attractif, mais il s’agit d’un
-            achat à l’import&nbsp;: vérifie les frais, les conditions de
-            livraison et la disponibilité des pièces. Selon le modèle, trouver
-            la roue ou ses pièces ailleurs peut être difficile.
-          </p>
-          <p className="mb-0">
-            Le SAV peut se faire à distance, avec l’envoi d’une pièce à
-            remplacer. Si tu préfères confier la réparation à un professionnel,
-            renseigne-toi avant de commander sur les solutions et les coûts
-            possibles. Consulte les{' '}
+            Begode propose la vente directe aux particuliers. Sans
+            intermédiaire, le prix est attractif, mais il s’agit d’un achat en
+            import (délais de livraison parfois longs, SAV à distance avec
+            l’envoi de pièce à remplacer.,{' '}
             <Link
               href="https://www.begode.com/blogs/news/warranty"
               target="_blank"
               rel="noopener noreferrer"
               className="link-style font-semibold"
             >
-              conditions de garantie Begode
+              conditions de garantie
             </Link>{' '}
-            et suis les instructions du SAV avant toute intervention, sans
-            ouvrir les packs batterie.
+            et pièce de rechange disponibles uniquement sur le site du
+            fabricant).
+          </p>
+          <p className="mb-0">
+            Le SAV peut se faire à distance, Si tu préfères confier la
+            réparation à un professionnel, renseigne-toi avant de commander sur
+            les solutions et les coûts possibles. Consulte les conditions de
+            garantie Begode et suis les instructions du SAV avant toute
+            intervention, sans ouvrir les packs batterie.
           </p>
         </section>
 
         <section className="rounded-2xl bg-white p-4 shadow-sm dark:bg-slate-900 sm:p-6">
           <h3 className="mb-3 text-xl font-bold text-brown-800 dark:text-brown-300">
-            🛠️ Une garantie adaptée à ton usage
+            🛠️ La garantie
           </h3>
           <p className="mb-3">
-            Pour une roue de loisir ou un véhicule utilisé tous les jours, tes
-            attentes ne sont pas forcément les mêmes. Demande{' '}
-            <strong className="text-brown-800 dark:text-brown-200">
-              qui répare, où, dans quels délais et à quels frais
-            </strong>
-            .
+            Tes attentes ne sont pas les mêmes pour un usage loisir ou pour une
+            roue utilisée tous les jours.
           </p>
           <p className="mb-0">
             En France, la{' '}
@@ -107,10 +204,15 @@ export default function AchatNeuf() {
             >
               garantie légale de conformité
             </Link>{' '}
-            s’exerce auprès du vendeur professionnel. Pour un achat à
+            s&apos;applique au vendeur professionnel. Pour un achat à
             l’étranger, vérifie les droits applicables et les conditions de
             prise en charge&nbsp;: la garantie commerciale affichée ne résume
-            pas nécessairement tous tes droits.
+            pas nécessairement tous tes droits. Demande{' '}
+            <strong className="text-brown-800 dark:text-brown-200">
+              qui répare, où, dans quels délais et à quels frais
+            </strong>
+            . La batterie est souvent un élément dont la durée de prise en
+            charge de garantie peut être différente de celle de la roue.
           </p>
         </section>
       </div>
