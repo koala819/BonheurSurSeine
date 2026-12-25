@@ -112,8 +112,11 @@ const guides = [
     pgmStyle:
       'hover:bg-brown-50 hover:text-brown-800 hover:border-brown-200 dark:hover:bg-brown-950 dark:hover:text-brown-300 dark:hover:border-brown-800/60',
     sections: [
-      { label: 'Acheter neuf', href: '/acheter-gyroroue#neuf' },
-      { label: 'Acheter d’occasion', href: '/acheter-gyroroue#occasion' },
+      { label: 'Acheter neuf', href: '/acheter-gyroroue#acheter-neuf' },
+      {
+        label: 'Acheter d’occasion',
+        href: '/acheter-gyroroue#acheter-occasion',
+      },
       { label: 'L’annonce', href: '/acheter-gyroroue#annonce' },
       { label: 'Le vendeur', href: '/acheter-gyroroue#vendeur' },
       { label: 'La roue', href: '/acheter-gyroroue#inspection' },

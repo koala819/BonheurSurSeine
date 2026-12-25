@@ -25,7 +25,7 @@ export default function AchatNeuf() {
         </div>
       </div>
       <p className="mb-0">
-        La gyroroue reste un{' '}
+        La gyroroue est un{' '}
         <strong className="text-brown-800 dark:text-brown-200">
           <Link
             href="/choisir-gyroroue#marques"
@@ -73,11 +73,11 @@ export default function AchatNeuf() {
           Les attentes et le niveau de service exigé varient d&apos;une personne
           à l&apos;autre
         </strong>
-        &nbsp;: une immobilisation n&apos;a pas les mêmes conséquencespour un{' '}
+        &nbsp;: une immobilisation n&apos;a pas les mêmes conséquences pour un{' '}
         <strong className="text-brown-800 dark:text-brown-200">
           simple objet de loisir{' '}
         </strong>
-        utilisé de temps en temps, que pour une personne dont la roue est
+        (utilisé de temps en temps) que pour une personne dont la roue est
         devenue son{' '}
         <strong className="text-brown-800 dark:text-brown-200">
           véhicule du quotidien
@@ -114,8 +114,8 @@ export default function AchatNeuf() {
           <p className="mb-3">
             Un magasin physique peut te conseiller (
             <i>
-              et encore faut-il que les conseils soient adaptés et pas
-              simplement ce que tu as envie d&apos;entendre
+              encore faut-il que les conseils soient adaptés et pas simplement
+              ce que tu as envie d&apos;entendre
             </i>
             ) et parfois te proposer un essai.
           </p>
@@ -135,7 +135,7 @@ export default function AchatNeuf() {
             Acheter en ligne peut être pratique et parfois moins cher, mais
             privilégie une boutique reconnue (
             <Link
-              href="/codes-promo#"
+              href="/codes-promo"
               target="_blank"
               rel="noopener noreferrer"
               className="link-style font-semibold"
@@ -145,16 +145,16 @@ export default function AchatNeuf() {
             ).
           </p>
           <p className="mb-0">
-            Vérifie où le vendeur il se trouve (dans les mentions légales du
-            site), et{' '}
+            Vérifie où se trouve le vendeur (dans les mentions légales du site),
+            et{' '}
             <strong className="text-brown-800 dark:text-brown-200">
               comment le contacter après la vente
             </strong>
-            . Sur une marketplace (comme AliExpress), regarde aussi
-            l&apos;ancienneté et les avis&nbsp;: si elle ferme, obtenir un SAV
-            deviendra compliqué.
+            . Sur une marketplace comme AliExpress, regarde l&apos;ancienneté et
+            les avis de la boutique&nbsp;: si elle ferme, obtenir un SAV peut
+            devenir compliqué.
           </p>
-          <p>Méfie-toi des offres trop belles pour être vraies.</p>
+          <p>Méfie-toi des offres trop belles pour être vraies&nbsp;!</p>
         </section>
 
         <section className="rounded-2xl bg-white p-4 shadow-sm dark:bg-slate-900 sm:p-6">
@@ -163,9 +163,10 @@ export default function AchatNeuf() {
           </h3>
           <p className="mb-3">
             Begode propose la vente directe aux particuliers. Sans
-            intermédiaire, le prix est attractif, mais il s’agit d’un achat en
-            import (délais de livraison parfois longs, SAV à distance avec
-            l’envoi de pièce à remplacer.,{' '}
+            intermédiaire, le prix est attractif, mais il s&apos;agit d&apos;un
+            achat à l&apos;import (délais de livraison parfois longs, SAV à
+            distance avec l&apos;envoi de pièce à remplacer)&nbsp;: vérifie les
+            frais et les délais de livraison, ainsi que les{' '}
             <Link
               href="https://www.begode.com/blogs/news/warranty"
               target="_blank"
@@ -174,15 +175,15 @@ export default function AchatNeuf() {
             >
               conditions de garantie
             </Link>{' '}
-            et pièce de rechange disponibles uniquement sur le site du
-            fabricant).
+            du fabricant. Les pièces détachées seront difficiles à trouver
+            ailleurs.
           </p>
           <p className="mb-0">
-            Le SAV peut se faire à distance, Si tu préfères confier la
-            réparation à un professionnel, renseigne-toi avant de commander sur
-            les solutions et les coûts possibles. Consulte les conditions de
-            garantie Begode et suis les instructions du SAV avant toute
-            intervention, sans ouvrir les packs batterie.
+            Le SAV peut se faire à distance, avec l&apos;envoi d&apos;une pièce
+            à remplacer. Si tu préfères confier la réparation à un
+            professionnel, renseigne-toi avant de commander sur les solutions et
+            les coûts possibles. Suis les instructions du SAV avant toute
+            intervention.
           </p>
         </section>
 
@@ -191,11 +192,7 @@ export default function AchatNeuf() {
             🛠️ La garantie
           </h3>
           <p className="mb-3">
-            Tes attentes ne sont pas les mêmes pour un usage loisir ou pour une
-            roue utilisée tous les jours.
-          </p>
-          <p className="mb-0">
-            En France, la{' '}
+            En France et dans l&apos;Union européenne, la{' '}
             <Link
               href="https://www.economie.gouv.fr/particuliers/mes-droits-conso/bien-consommer/tout-savoir-sur-la-garantie-legale-de-conformite"
               target="_blank"
@@ -204,18 +201,24 @@ export default function AchatNeuf() {
             >
               garantie légale de conformité
             </Link>{' '}
-            s&apos;applique au vendeur professionnel. Pour un achat à
-            l’étranger, vérifie les droits applicables et les conditions de
-            prise en charge&nbsp;: la garantie commerciale affichée ne résume
-            pas nécessairement tous tes droits. Demande{' '}
+            s&apos;exerce auprès du vendeur professionnel. Pour un achat à
+            l&apos;étranger, vérifie les conditions de prise en charge&nbsp;: la
+            garantie commerciale affichée ne résume pas nécessairement tous tes
+            droits. Demande{' '}
             <strong className="text-brown-800 dark:text-brown-200">
               qui répare, où, dans quels délais et à quels frais
             </strong>
-            . La batterie est souvent un élément dont la durée de prise en
-            charge de garantie peut être différente de celle de la roue.
+            .
+          </p>
+          <p className="mb-0">
+            Vérifie aussi les conditions de la garantie commerciale, notamment
+            pour la batterie&nbsp;: sa durée de prise en charge peut différer de
+            celle des autres pièces. Elle ne remplace pas les garanties légales
+            applicables.
           </p>
         </section>
       </div>
+
       <p className="mb-0 text-xs text-gray-500 dark:text-gray-300">
         rédigé par{' '}
         <Link
