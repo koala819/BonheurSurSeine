@@ -12,7 +12,7 @@ import Checklist from './contenu/3Checklist'
 import illustrationAchat from '@/public/3.acheter/illustration-achat.webp'
 
 export const metadata: Metadata = {
-  title: 'Acheter une gyroroue neuve ou d’occasion : conseils',
+  title: 'Gyroroue – Acheter sa monoroue électrique, neuve ou d’occasion',
   description:
     'Magasin, achat en ligne, garantie ou occasion : les points à vérifier avant d’acheter une gyroroue, avec une checklist à emporter.',
   alternates: {
@@ -35,7 +35,7 @@ export default function Page() {
         <div className="grid gap-4 md:grid-cols-2">
           <div className="rounded-2xl border-l-4 border-brown-500 bg-gradient-to-br from-brown-100 via-brown-50 to-white p-5 shadow-sm dark:border-brown-400 dark:from-brown-950 dark:via-slate-900 dark:to-slate-900">
             <p className="mb-2 mt-0">
-              Choisir sa roue n&apos;est déjà pas simple. Alors, autant que
+              Choisir sa roue n&apos;est pas simple, alors autant que
               l&apos;achat se passe bien&nbsp;! Surtout que c&apos;est souvent
               un budget conséquent (avec des prix allant{' '}
               <strong className="text-brown-900 dark:text-brown-200">

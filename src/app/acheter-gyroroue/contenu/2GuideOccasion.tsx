@@ -22,12 +22,12 @@ const etapes = [
 
 export default function GuideOccasion() {
   const sectionClassName =
-    'scroll-mt-24 rounded-2xl bg-white p-4 shadow-sm dark:bg-slate-900 sm:p-6'
+    'scroll-mt-24 rounded-2xl bg-white p-4 shadow-sm dark:bg-slate-950/40 sm:p-6'
 
   return (
     <article
       id="acheter-occasion"
-      className="scroll-mt-52 my-8 space-y-4 bg-white dark:bg-slate-900 shadow-md rounded-lg p-2 md:p-4 lg:p-6 mb-6"
+      className="scroll-mt-52 my-8 space-y-4 bg-brown-50 dark:bg-slate-950/40 shadow-md rounded-lg p-2 md:p-4 lg:p-6 mb-6"
     >
       <div className="relative w-full h-48 md:h-64 lg:h-80 overflow-hidden rounded-lg shadow-lg">
         <Image
@@ -57,7 +57,7 @@ export default function GuideOccasion() {
             <a
               key={href}
               href={href}
-              className="flex min-h-12 items-center gap-2 rounded-xl border border-brown-100 bg-white px-3 py-2 font-semibold text-brown-900 shadow-sm hover:border-brown-400 hover:bg-brown-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brown-700 dark:border-brown-900 dark:bg-slate-900 dark:text-brown-200 dark:hover:border-brown-400 dark:hover:bg-brown-950 dark:focus-visible:outline-brown-300"
+              className="flex min-h-12 items-center gap-2 rounded-xl border border-brown-100 bg-white px-3 py-2 font-semibold text-brown-900 shadow-sm hover:border-brown-400 hover:bg-brown-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brown-700 dark:border-brown-900 dark:bg-slate-950/60 dark:text-brown-200 dark:hover:border-brown-400 dark:hover:bg-brown-950 dark:focus-visible:outline-brown-300"
             >
               <Icon aria-hidden="true" size={19} className="shrink-0" />
               {titre}
@@ -66,11 +66,11 @@ export default function GuideOccasion() {
         </div>
       </nav>
 
-      <div className="space-y-5 rounded-2xl bg-brown-50 p-4 dark:bg-slate-950/40 sm:p-6">
+      <div className="space-y-5 rounded-2xl">
         <section id="annonce" className={sectionClassName}>
-          <h2 className="mb-3 text-xl font-bold text-brown-800 dark:text-brown-300 sm:text-2xl">
-            🔎 1. L’annonce : une bonne affaire&nbsp;?
-          </h2>
+          <h3 className="mb-3 text-xl font-bold text-brown-800 dark:text-brown-300 sm:text-2xl">
+            🔎 L’annonce : une bonne affaire&nbsp;?
+          </h3>
           <p className="mb-3">
             Le{' '}
             <strong className="text-brown-800 dark:text-brown-200">
@@ -95,9 +95,9 @@ export default function GuideOccasion() {
         </section>
 
         <section id="vendeur" className={sectionClassName}>
-          <h2 className="mb-3 text-xl font-bold text-brown-800 dark:text-brown-300 sm:text-2xl">
-            💬 2. Les questions à poser au vendeur
-          </h2>
+          <h3 className="mb-3 text-xl font-bold text-brown-800 dark:text-brown-300 sm:text-2xl">
+            💬 Les questions à poser
+          </h3>
           <p className="mb-3">
             Avant de négocier le prix ou de te déplacer, contacte le vendeur et
             pose des questions précises sur la roue&nbsp;:
@@ -146,9 +146,9 @@ export default function GuideOccasion() {
         </section>
 
         <section id="inspection" className={sectionClassName}>
-          <h2 className="mb-3 text-xl font-bold text-brown-800 dark:text-brown-300 sm:text-2xl">
-            🛞 3. Sur place : inspecter la roue
-          </h2>
+          <h3 className="mb-3 text-xl font-bold text-brown-800 dark:text-brown-300 sm:text-2xl">
+            🛞 Sur place : inspecter la roue
+          </h3>
           <div id="batterie" className="scroll-mt-24">
             <h3 className="mb-3 text-lg font-bold text-brown-800 dark:text-brown-300">
               🔋 La batterie : un point essentiel
@@ -304,9 +304,9 @@ export default function GuideOccasion() {
         </section>
 
         <section id="essai" className={sectionClassName}>
-          <h2 className="mb-3 text-xl font-bold text-brown-800 dark:text-brown-300 sm:text-2xl">
-            🛡️ 4. L’essai : vérifier le fonctionnement
-          </h2>
+          <h3 className="mb-3 text-xl font-bold text-brown-800 dark:text-brown-300 sm:text-2xl">
+            🛡️ L&apos;essai : vérifier le fonctionnement
+          </h3>
           <p className="mb-3">
             Pas besoin de rouler pendant des heures&nbsp;: un essai peut aider à
             repérer ce qui cloche à basse vitesse. Il{' '}
@@ -338,9 +338,9 @@ export default function GuideOccasion() {
         </section>
 
         <section id="vente" className={sectionClassName}>
-          <h2 className="mb-3 text-xl font-bold text-brown-800 dark:text-brown-300 sm:text-2xl">
-            📝 5. Le paiement et la vente
-          </h2>
+          <h3 className="mb-3 text-xl font-bold text-brown-800 dark:text-brown-300 sm:text-2xl">
+            📝 Le paiement et la vente
+          </h3>
           <p className="mb-3">
             Mets-toi d’accord avec le vendeur sur le{' '}
             <strong className="text-brown-800 dark:text-brown-200">
