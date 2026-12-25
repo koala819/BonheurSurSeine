@@ -9,8 +9,8 @@ import Link from 'next/link'
 import { WikilocProfil } from '@/src/types/models'
 
 import { createClient } from '@/prismicio'
-import Image_carto from '@/public/4.guide/BSS-Navi - cartographie (light).jpg'
-import Wikiloc from '@/public/4.guide/BSS-Navi - wikiloc_logo.svg'
+import Image_carto from '@/public/5.guide/BSS-Navi - cartographie (light).jpg'
+import Wikiloc from '@/public/5.guide/BSS-Navi - wikiloc_logo.svg'
 
 /*import { ImageField, KeyTextField, NumberField } from '@prismicio/client'*/
 

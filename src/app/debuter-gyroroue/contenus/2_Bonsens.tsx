@@ -1,8 +1,8 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
-import Image_bon_sens from '@/public/3.debuter/Image_bon-sens_nuage-de-mots.png'
-import Image_equipements from '@/public/3.debuter/Image_bon-sens_équipements.jpg'
+import Image_bon_sens from '@/public/4.debuter/Image_bon-sens_nuage-de-mots.png'
+import Image_equipements from '@/public/4.debuter/Image_bon-sens_équipements.jpg'
 
 const Bonsens = () => {
   return (

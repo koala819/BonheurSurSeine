@@ -10,7 +10,7 @@ import Maintenance from '@/src/components/atoms/_olddebuter-gyroroue/contenu/Dé
 import Associations from '@/src/components/atoms/_olddebuter-gyroroue/contenu/Débuter_6Associations'
 import { TitrePageHeader } from '@/src/components/molecules/TitrePages'
 
-import HeroPhoto from '@/public/3.debuter/PhotoBSS - Bien Démarrer.jpg'
+import HeroPhoto from '@/public/4.debuter/PhotoBSS - Bien Démarrer.jpg'
 
 export const metadata: Metadata = {
   title: 'Gyroroue - L’essentiel pour débuter (les fondamentaux à connaître)',

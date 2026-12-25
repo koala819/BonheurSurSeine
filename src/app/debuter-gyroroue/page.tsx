@@ -20,7 +20,7 @@ import CodeRoute from './contenus/4_CodeRoute'
 import Entretien from './contenus/5_Entretien'
 import Associations from './contenus/6_Associations'
 
-import HeroPhoto from '@/public/3.debuter/PhotoBSS - Bien Démarrer.jpg'
+import HeroPhoto from '@/public/4.debuter/PhotoBSS - Bien Démarrer.jpg'
 
 // Métadonnées de recherche et de partage de la page.
 export const metadata: Metadata = {

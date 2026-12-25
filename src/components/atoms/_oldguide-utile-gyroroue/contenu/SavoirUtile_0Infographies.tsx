@@ -5,8 +5,8 @@ import React, { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 
-import EUC1_fonctionnement from '@/public/4.guide/BSS_infographie1.png'
-import EUC2_coupure from '@/public/4.guide/BSS_infographie2.png'
+import EUC1_fonctionnement from '@/public/5.guide/BSS_infographie1.png'
+import EUC2_coupure from '@/public/5.guide/BSS_infographie2.png'
 
 export default function InfographiesSection() {
   const [tooltip1, setTooltip1] = useState({ visible: false, x: 0, y: 0 })

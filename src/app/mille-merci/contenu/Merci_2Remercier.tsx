@@ -5,7 +5,7 @@ import Link from 'next/link'
 
 import { ContactFriends } from '@/src/types/models'
 
-import undefindAvatar from '@/public/5.merci/People.png'
+import undefindAvatar from '@/public/8.merci/People.png'
 
 export default function Contact({ friends }: { friends: ContactFriends[] }) {
   {

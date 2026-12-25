@@ -3,8 +3,8 @@ import { ZoomIn } from 'lucide-react'
 import Image, { type StaticImageData } from 'next/image'
 import Link from 'next/link'
 
-import EUC1_fonctionnement from '@/public/4.guide/BSS_infographie1.png'
-import EUC2_coupure from '@/public/4.guide/BSS_infographie2.png'
+import EUC1_fonctionnement from '@/public/5.guide/BSS_infographie1.png'
+import EUC2_coupure from '@/public/5.guide/BSS_infographie2.png'
 
 function Infographie({
   description,

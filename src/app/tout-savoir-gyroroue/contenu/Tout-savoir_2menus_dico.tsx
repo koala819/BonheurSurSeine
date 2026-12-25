@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
-import Image_dico from '@/public/4.dico/Image_dico (light).jpg'
+import Image_dico from '@/public/6.dico/Image_dico (light).jpg'
 
 export function ToutSavoirPageDico() {
   return (

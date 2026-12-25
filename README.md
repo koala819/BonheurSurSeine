@@ -59,7 +59,7 @@ expirent au prochain chargement.
 ### Attestation de vente
 
 Le guide d'achat d'occasion propose une version PDF à consulter et un modèle
-Word modifiable. Maintenir les deux fichiers synchronisés dans `public/4.guide`
+Word modifiable. Maintenir les deux fichiers synchronisés dans `public/5.guide`
 lors de toute modification de l'attestation.
 
 Le guide d'achat d'occasion propose aussi une checklist utilisable sur mobile

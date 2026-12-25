@@ -6,9 +6,9 @@ import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 
-import eucone from '@/public/4.guide/EUC.ONE app-logo.png'
-import rudy from '@/public/4.guide/RudyTech logo.avif'
-import vente from '@/public/4.guide/Vente_occasion_bleu.jpeg'
+import eucone from '@/public/5.guide/EUC.ONE app-logo.png'
+import rudy from '@/public/5.guide/RudyTech logo.png'
+import vente from '@/public/5.guide/Vente_occasion_bleu.jpeg'
 
 const Practical_Vrac = () => {
   //CODE POUR OUVRIR LA SECTION AUTOMATIQUEMENT
@@ -95,7 +95,7 @@ const Practical_Vrac = () => {
             <h4 className="mt-2 mb-2 flex items-center gap-2 justify-between">
               ➡️ Modèle d&apos;attestation de vente
               <Link
-                href="/4.guide/BSS-Exemple - Attestation de vente - lettre de cession.docx"
+                href="/5.guide/BSS-Exemple - Attestation de vente - lettre de cession.docx"
                 target="_blank"
                 className="link-style"
               >
@@ -147,7 +147,7 @@ const Practical_Vrac = () => {
             <p className="mb-2">
               Un modèle simplifié (.docx) est disponible ❇️
               <Link
-                href="/4.guide/BSS-Exemple - Attestation de vente - lettre de cession.docx"
+                href="/5.guide/BSS-Exemple - Attestation de vente - lettre de cession.docx"
                 target="_blank"
                 className="link-style"
               >
@@ -232,7 +232,7 @@ const Practical_Vrac = () => {
               <br />
               Le PDF est disponible ❇️
               <Link
-                href="/4.guide/Rudy Tech - mode d'emploi IQlight V2 - FR v20250307.pdf"
+                href="/5.guide/Rudy Tech - mode d'emploi IQlight V2 - FR v20250307.pdf"
                 target="_blank"
                 className="link-style"
               >

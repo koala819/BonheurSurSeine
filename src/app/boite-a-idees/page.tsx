@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 
-import image_idées from '@/public/5.boite-a-idées/boite-a-idees-illustration(light).jpg'
+import image_idées from '@/public/7.boite-a-idées/boite-a-idees-illustration(light).jpg'
 import { BoiteAIdees } from '@/src/app/boite-a-idees/contenu/Boite_à_Idées'
 
 export const metadata: Metadata = {

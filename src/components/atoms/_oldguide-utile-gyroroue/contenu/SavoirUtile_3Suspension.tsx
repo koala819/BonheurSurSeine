@@ -6,9 +6,9 @@ import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 
-import suspension1C from '@/public/4.guide/Suspension1-centrale.jpg'
-import suspension1D from '@/public/4.guide/Suspension1-déportée.jpg'
-import Les3suspensions from '@/public/4.guide/Suspension2-les_amortisseurs.jpg'
+import suspension1C from '@/public/5.guide/Suspension1-centrale.jpg'
+import suspension1D from '@/public/5.guide/Suspension1-déportée.jpg'
+import Les3suspensions from '@/public/5.guide/Suspension2-les_amortisseurs.jpg'
 
 const Suspension = () => {
   //CODE POUR OUVRIR LA SECTION AUTOMATIQUEMENT

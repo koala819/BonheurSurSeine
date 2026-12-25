@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
-import Tableaux_tensions from '@/public/3.debuter/Entretien-risques (by cnpp).png'
+import Tableaux_tensions from '@/public/4.debuter/Entretien-risques (by cnpp).png'
 
 const Entretien = () => {
   return (

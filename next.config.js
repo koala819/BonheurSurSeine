@@ -34,6 +34,46 @@ const nextConfig = {
 
   async redirects() {
     return [
+      {
+        source: '/acheter-gyroroue-occasion',
+        destination: '/acheter-gyroroue',
+        permanent: true,
+      },
+      {
+        source: '/2.choisir/gyroroues_bss_202402.jpg',
+        destination: '/3.acheter/gyroroues_bss_202402.jpg',
+        permanent: true,
+      },
+      {
+        source: '/3.debuter/marques/:path*',
+        destination: '/4.debuter/applications%20logo/:path*',
+        permanent: true,
+      },
+      {
+        source: '/3.debuter/:path*',
+        destination: '/4.debuter/:path*',
+        permanent: true,
+      },
+      {
+        source: '/4.guide/:path*',
+        destination: '/5.guide/:path*',
+        permanent: true,
+      },
+      {
+        source: '/4.dico/:path*',
+        destination: '/6.dico/:path*',
+        permanent: true,
+      },
+      {
+        source: '/5.boite-a-id%C3%A9es/:path*',
+        destination: '/7.boite-a-id%C3%A9es/:path*',
+        permanent: true,
+      },
+      {
+        source: '/5.merci/:path*',
+        destination: '/8.merci/:path*',
+        permanent: true,
+      },
       // --- Anciennes URLs obsolètes ---
       //{
       //  source: '/promo',

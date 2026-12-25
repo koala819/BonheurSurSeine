@@ -4,7 +4,7 @@ import Link from 'next/link'
 
 import { TitrePageHeader } from '@/src/components/molecules/TitrePages'
 
-import image_idées from '@/public/4.dico/Image_dico (light).jpg'
+import image_idées from '@/public/6.dico/Image_dico (light).jpg'
 import Practical_Dico from '@/src/app/le-petit-dico-bonheur/contenu/LePetitDico_1'
 
 export const metadata: Metadata = {

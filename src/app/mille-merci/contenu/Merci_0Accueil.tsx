@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
-import bonheurSurSeine from '@/public/5.merci/PhotoBSS - Remerciements.jpg'
+import bonheurSurSeine from '@/public/8.merci/PhotoBSS - Remerciements.jpg'
 
 const Merci_Accueil = () => {
   return (

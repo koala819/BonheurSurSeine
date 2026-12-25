@@ -3,9 +3,9 @@ import Link from 'next/link'
 
 import ImageAgrandissable from './ImageAgrandissable'
 
-import suspension1C from '@/public/4.guide/Suspension1-centrale.jpg'
-import suspension1D from '@/public/4.guide/Suspension1-déportée.jpg'
-import Les3suspensions from '@/public/4.guide/Suspension2-les_amortisseurs.jpg'
+import suspension1C from '@/public/5.guide/Suspension1-centrale.jpg'
+import suspension1D from '@/public/5.guide/Suspension1-déportée.jpg'
+import Les3suspensions from '@/public/5.guide/Suspension2-les_amortisseurs.jpg'
 
 const Suspension = () => {
   return (

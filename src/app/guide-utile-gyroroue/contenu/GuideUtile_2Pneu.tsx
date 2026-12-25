@@ -2,8 +2,8 @@ import Link from 'next/link'
 
 import ImageAgrandissable from './ImageAgrandissable'
 
-import Les3pneus from '@/public/4.guide/Pneus1_les_structures.jpg'
-import Jantes from '@/public/4.guide/Pneus2_les jantes_toutes.jpg'
+import Les3pneus from '@/public/5.guide/Pneus1_les_structures.jpg'
+import Jantes from '@/public/5.guide/Pneus2_les jantes_toutes.jpg'
 
 const Pneu = () => {
   return (

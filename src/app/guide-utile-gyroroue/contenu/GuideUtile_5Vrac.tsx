@@ -1,8 +1,8 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
-import eucone from '@/public/4.guide/EUC.ONE app-logo.png'
-import rudy from '@/public/4.guide/RudyTech logo.png'
+import eucone from '@/public/5.guide/EUC.ONE app-logo.png'
+import rudy from '@/public/5.guide/RudyTech logo.png'
 
 const Practical_Vrac = () => {
   return (
@@ -87,7 +87,7 @@ const Practical_Vrac = () => {
           <br />
           Le PDF est disponible ❇️
           <Link
-            href="/4.guide/Rudy Tech - mode d'emploi IQlight V2 - FR v20250307.pdf"
+            href="/5.guide/Rudy Tech - mode d'emploi IQlight V2 - FR v20250307.pdf"
             target="_blank"
             className="link-style"
           >

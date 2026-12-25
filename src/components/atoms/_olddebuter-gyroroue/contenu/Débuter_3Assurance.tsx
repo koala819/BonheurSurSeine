@@ -6,8 +6,8 @@ import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 
-import Image_assurance2 from '@/public/3.debuter/Image_assurance2.jpg'
-import Image_assurance from '@/public/3.debuter/Image_assurance.jpg'
+import Image_assurance2 from '@/public/4.debuter/Image_assurance2.jpg'
+import Image_assurance from '@/public/4.debuter/Image_assurance.jpg'
 
 const Assurance = () => {
   //CODE POUR OUVRIR LA SECTION AUTOMATIQUEMENT

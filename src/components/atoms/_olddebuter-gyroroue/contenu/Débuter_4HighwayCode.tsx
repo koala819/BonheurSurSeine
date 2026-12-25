@@ -6,9 +6,9 @@ import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 
-import Image_HighwayCode from '@/public/3.debuter/Image_code_de_la_route(light).jpg'
-import Image_HighwayCode1 from '@/public/3.debuter/Image_code_de_la_route(logo-site).jpg'
-import Image_HighwayCode2 from '@/public/3.debuter/Image_code_de_la_route(site).png'
+import Image_HighwayCode from '@/public/4.debuter/Image_code_de_la_route(light).jpg'
+import Image_HighwayCode1 from '@/public/4.debuter/Image_code_de_la_route(logo-site).jpg'
+import Image_HighwayCode2 from '@/public/4.debuter/Image_code_de_la_route(site).png'
 
 const HighwayCode = () => {
   //CODE POUR OUVRIR LA SECTION AUTOMATIQUEMENT
@@ -95,7 +95,7 @@ const HighwayCode = () => {
             faisant référence au paragraphe 71 (en page 9) de l&apos;article 3
             du{' '}
             <Link
-              href="/3.debuter/CELEX_32013R0168_FR_TXT.pdf"
+              href="/4.debuter/CELEX_32013R0168_FR_TXT.pdf"
               target="_blank"
               className="link-style"
             >

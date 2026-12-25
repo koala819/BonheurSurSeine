@@ -25,6 +25,8 @@ type NavigationGroup = {
   items?: NavigationItem[]
 }
 
+//-----------------------------------------------------------
+// Menus sur Desktop
 const navigationGroups: NavigationGroup[] = [
   {
     id: 'videos-tests',
@@ -54,11 +56,11 @@ const navigationGroups: NavigationGroup[] = [
     href: '/tout-savoir-gyroroue',
     items: [
       { label: 'Accueil', href: '/tout-savoir-gyroroue' },
-      { label: 'Apprendre la gyroroue', href: '/apprendre-gyroroue' },
-      { label: 'Choisir sa gyroroue', href: '/choisir-gyroroue' },
+      { label: 'Apprendre', href: '/apprendre-gyroroue' },
+      { label: 'Choisir sa roue', href: '/choisir-gyroroue' },
       {
-        label: 'Acheter d’occasion',
-        href: '/acheter-gyroroue-occasion',
+        label: 'Acheter',
+        href: '/acheter-gyroroue',
       },
       { label: "L'essentiel pour débuter", href: '/debuter-gyroroue' },
       { label: 'Aller plus loin', href: '/guide-utile-gyroroue' },
@@ -86,15 +88,17 @@ const navigationGroups: NavigationGroup[] = [
   },
 ]
 
+//-----------------------------------------------------------
+// Mobile navigation groups
 const navigationGroupsMobile: NavigationGroup[] = [
   {
     id: 'videos-tests',
     label: 'Vidéos & Tests',
-    href: '/videos-youtube',
+    href: '/BonheurScore',
     items: [
+      { label: 'Le BonheurScore', href: '/BonheurScore' },
+      { label: 'Mes reviews', href: '/BonheurScore#liste-tests' },
       { label: 'Toutes les vidéos YouTube', href: '/videos-youtube' },
-      { label: 'Découvrir le BonheurScore', href: '/BonheurScore' },
-      { label: 'Tests et reviews', href: '/BonheurScore#liste-tests' },
     ],
   },
   {
@@ -111,8 +115,8 @@ const navigationGroupsMobile: NavigationGroup[] = [
       { label: 'Apprendre la gyroroue', href: '/apprendre-gyroroue' },
       { label: 'Choisir sa gyroroue', href: '/choisir-gyroroue' },
       {
-        label: 'Acheter d’occasion',
-        href: '/acheter-gyroroue-occasion',
+        label: 'Acheter une gyroroue',
+        href: '/acheter-gyroroue',
       },
       { label: "L'essentiel pour débuter", href: '/debuter-gyroroue' },
       { label: 'Aller plus loin', href: '/guide-utile-gyroroue' },
