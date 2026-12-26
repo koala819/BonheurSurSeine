@@ -24,12 +24,12 @@
     color: black;
   }
 
-  body:has(#guide-occasion) #checklist-occasion {
+  body:has(#guide-occasion) #acheter-checklist-occasion {
     background: white;
     color: black;
   }
 
-  body:has(#guide-occasion) #checklist-occasion * {
+  body:has(#guide-occasion) #acheter-checklist-occasion * {
     color: black;
   }
 }

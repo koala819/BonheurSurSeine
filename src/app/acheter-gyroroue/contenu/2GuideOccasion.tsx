@@ -44,9 +44,29 @@ export default function GuideOccasion() {
         </div>
       </div>
       <p className="mb-0">
-        Une roue neuve représente souvent un budget conséquent. L’occasion est
-        une piste pertinente pour découvrir et apprendre la monoroue à moindre
-        frais.
+        L’occasion est un moyen plus qu’intéressant pour découvrir ou apprendre
+        la monoroue à moindre frais. On trouve de nombreux modèles assez récents
+        avec des kilométrages corrects.
+      </p>
+      <p className="mb-0">
+        Et pour apprendre, l’occasion a du sens&nbsp;: une première roue tombe
+        souvent, et une roue d’occasion{' '}
+        <strong className="text-brown-800 dark:text-brown-200">
+          encaisse ces chutes sans regret
+        </strong>
+        . Elle se revend aussi plus facilement quand tu voudras passer à un
+        autre modèle.
+      </p>
+      <p className="mb-0">
+        Par contre, attention à la bonne affaire qui ne te correspond pas&nbsp;:{' '}
+        <strong className="text-brown-800 dark:text-brown-200">
+          une roue de 30&nbsp;kg ou très puissante n’est pas faite pour débuter
+        </strong>
+        . Vois d’abord comment{' '}
+        <Link href="/choisir-gyroroue" className="link-style font-semibold">
+          bien choisir ta roue
+        </Link>
+        .
       </p>
       <nav aria-label="Sommaire du guide d’achat d’occasion">
         <p className="mb-2 font-semibold text-slate-700 dark:text-slate-200">
@@ -114,8 +134,19 @@ export default function GuideOccasion() {
               <strong className="text-brown-800 dark:text-brown-200">
                 Historique&nbsp;:
               </strong>{' '}
-              a-t-elle subi des chutes&nbsp;? Quelles réparations, pièces
-              remplacées ou modifications ont été faites&nbsp;?
+              a-t-elle subi des chutes&nbsp;?{' '}
+              <strong className="text-brown-800 dark:text-brown-200">
+                A-t-elle déjà coupé en roulant&nbsp;?
+              </strong>{' '}
+              Quelles réparations, pièces remplacées ou modifications ont été
+              faites&nbsp;?
+            </li>
+            <li>
+              <strong className="text-brown-800 dark:text-brown-200">
+                Firmware&nbsp;:
+              </strong>{' '}
+              est-il d’origine&nbsp;? La roue a-t-elle été débridée ou
+              modifiée&nbsp;?
             </li>
             <li>
               <strong className="text-brown-800 dark:text-brown-200">
@@ -138,6 +169,15 @@ export default function GuideOccasion() {
               pourquoi la vends-tu et que fournis-tu avec la roue&nbsp;?
             </li>
           </ul>
+          <div className="mt-3 rounded-xl border-l-4 border-amber-500 bg-amber-50 p-4 dark:border-amber-400 dark:bg-amber-950">
+            <p className="m-0">
+              ⚠️ Une roue qui a déjà coupé doit avoir été diagnostiquée et
+              réparée&nbsp;:{' '}
+              <strong className="text-brown-800 dark:text-brown-200">
+                sur une monoroue, une coupure, c’est une chute.
+              </strong>
+            </p>
+          </div>
           <p className="mb-0 mt-3">
             La facture et les justificatifs permettent de recouper les réponses.
             Leur absence ne prouve pas à elle seule un problème, mais laisse des
@@ -164,6 +204,17 @@ export default function GuideOccasion() {
               batterie en bon état.
             </p>
             <ul className="list-outside list-disc space-y-2 pl-5">
+              <li>
+                Demande que la roue soit{' '}
+                <strong className="text-brown-800 dark:text-brown-200">
+                  chargée à 100&nbsp;%
+                </strong>{' '}
+                à ton arrivée. Dans l’application, la tension doit être proche
+                de la tension de charge maximale annoncée par le fabricant (par
+                exemple 100,8&nbsp;V pour une roue «&nbsp;100&nbsp;V&nbsp;»).
+                Après une accélération ou une petite côte, elle ne doit pas
+                s’effondrer.
+              </li>
               <li>
                 Une jauge à{' '}
                 <strong className="text-brown-800 dark:text-brown-200">
@@ -253,9 +304,19 @@ export default function GuideOccasion() {
               Examine le{' '}
               <strong className="text-brown-800 dark:text-brown-200">
                 pneu
+              </strong>{' '}
+              (usure, craquelures, hernie), la jante et, si la roue en a une, le
+              fonctionnement de la suspension. Un pneu à changer n’est pas
+              anodin&nbsp;: il faut ouvrir la roue pour sortir le moteur. Compte
+              quelques heures de travail ou un passage en atelier, et{' '}
+              <strong className="text-brown-800 dark:text-brown-200">
+                déduis-le du prix
               </strong>
-              , la jante et, si la roue en a une, le fonctionnement de la
-              suspension.
+              .
+            </li>
+            <li>
+              Roue éteinte et soulevée, fais tourner la roue à la main&nbsp;:
+              elle doit tourner librement, sans claquement ni frottement.
             </li>
             <li>
               Avec l’accord du vendeur, enlève les protections amovibles qui

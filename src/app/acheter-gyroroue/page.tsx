@@ -45,7 +45,7 @@ export default function Page() {
               <strong className="text-brown-900 dark:text-brown-200">
                 3&nbsp;000€
               </strong>
-              pour certains modèles&nbsp;!).
+              pour certains modèles).
             </p>
             <p className="mb-0 font-semibold text-brown-900 dark:text-brown-200">
               💡 Voici les points à connaître, que tu achètes du neuf auprès
@@ -53,7 +53,7 @@ export default function Page() {
             </p>
             <div className="flex justify-end">
               <a
-                href="#checklist-occasion"
+                href="#acheter-checklist-occasion"
                 className="mt-4 inline-flex items-center gap-2 rounded-lg bg-brown-700 px-4 py-2 font-semibold text-white hover:bg-brown-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brown-700 dark:bg-brown-600 dark:hover:bg-brown-700 dark:focus-visible:outline-brown-300"
               >
                 <ClipboardCheck aria-hidden="true" size={19} />
@@ -64,7 +64,7 @@ export default function Page() {
           <div className="relative min-h-52 overflow-hidden rounded-2xl shadow-sm">
             <Image
               src={illustrationAchat}
-              alt="Illustration d’une personne qui réfléchit à l’achat d’une gyroroue"
+              alt="Futur wheeler qui réfléchit à l’achat d’une gyroroue"
               fill
               sizes="(min-width: 768px) 50vw, 100vw"
               className="object-cover object-center"

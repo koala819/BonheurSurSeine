@@ -132,7 +132,7 @@ const sections = [
       },
       {
         label: '📋 Checklist achat d’occasion',
-        href: '/acheter-gyroroue#checklist-occasion',
+        href: '/acheter-gyroroue#acheter-checklist-occasion',
       },
     ],
   },

@@ -25,71 +25,77 @@ export default function AchatNeuf() {
         </div>
       </div>
       {/* Le constat */}
-      <p className="mb-0">
-        La gyroroue est un{' '}
-        <strong className="text-brown-800 dark:text-brown-200">
-          <Link
-            href="/choisir-gyroroue#marques"
-            className="link-style font-semibold"
-          >
-            marché de niche
-          </Link>
-        </strong>
-        , dominé par quelques marques chinoises. Les{' '}
-        <strong className="text-brown-800 dark:text-brown-200">
-          boutiques spécialisées
-        </strong>{' '}
-        sont peu nombreuses et ce sont souvent de petites structures, avec des
-        moyens et un savoir-faire en réparation très variables. Pour une prise
-        en charge sous garantie, elles doivent souvent passer par un importateur
-        ou échanger avec le fabricant&nbsp;: les délais peuvent vite
-        s&apos;allonger.
-      </p>
-
-      {/* Le message clé */}
-      <div className="rounded-xl border-l-4 border-amber-500 bg-amber-50 p-4 dark:border-amber-400 dark:bg-amber-950">
-        <p className="mb-0">
-          💡 Le{' '}
+      <div className="space-y-3">
+        <p className=" mb-0">
+          La gyroroue est un{' '}
           <strong className="text-brown-800 dark:text-brown-200">
-            sérieux d&apos;un vendeur
-          </strong>{' '}
-          se voit surtout après l&apos;achat&nbsp;:{' '}
-          <strong className="text-brown-800 dark:text-brown-200">
-            quand tu as besoin du SAV ou d&apos;une réparation
+            <Link
+              href="/choisir-gyroroue#marques"
+              className="link-style font-semibold"
+            >
+              marché de niche
+            </Link>
           </strong>
-          .
+          . Les boutiques spécialisées sont peu nombreuses et ce sont souvent{' '}
+          <strong className="text-brown-800 dark:text-brown-200">
+            de petites structures
+          </strong>
+          , avec des moyens et un savoir-faire en réparation très variables.
+          Pour une prise en charge sous garantie, elles doivent souvent passer
+          par un importateur ou échanger avec le fabricant&nbsp;: les délais
+          peuvent vite s&apos;allonger.
+        </p>
+
+        {/* Le message clé */}
+        <div className="rounded-xl border-l-4 border-amber-500 bg-amber-50 p-4 dark:border-amber-400 dark:bg-amber-950">
+          <p className="mb-0">
+            💡 Le{' '}
+            <strong className="text-brown-800 dark:text-brown-200">
+              sérieux d&apos;un vendeur
+            </strong>{' '}
+            se voit surtout après l&apos;achat&nbsp;: quand tu as besoin du{' '}
+            <strong className="text-brown-800 dark:text-brown-200">
+              service après-vente ou d&apos;une réparation
+            </strong>
+            .
+          </p>
+        </div>
+
+        {/* Tes besoins */}
+        <p className="mb-0">
+          Les avis clients donnent une tendance mais ne sont pas une garantie
+          (les mauvaises expériences peuvent arriver, même dans les magasins
+          réputés). Une boutique physique n&apos;est pas forcément toujours
+          synonyme de{' '}
+          <strong className="text-brown-800 dark:text-brown-200">
+            SAV sérieux
+          </strong>{' '}
+          ou de qualité de service. Le service comme l&apos;expertise ont un
+          prix&nbsp;:{' '}
+          <strong className="text-brown-800 dark:text-brown-200">
+            on ne peut pas tout attendre gratuitement
+          </strong>
+          &nbsp;!
+        </p>
+        <p>
+          Choisis ton magasin selon tes attentes, ton usage et le niveau
+          d&apos;accompagnement dont tu as besoin. Un{' '}
+          <strong className="text-brown-800 dark:text-brown-200">
+            simple objet de loisir
+          </strong>{' '}
+          peut attendre quelques semaines. Une roue devenue ton{' '}
+          <strong className="text-brown-800 dark:text-brown-200">
+            véhicule du quotidien
+          </strong>
+          , non&nbsp;: il te faut un vendeur réactif.
+          <br />
+          Aussi, garde à l&apos;esprit que certaines boutiques (que ce soit en
+          ligne ou physiques) sont principalement des points de vente, pas des
+          ateliers de réparation spécialisés. Ce n&apos;est pas un problème en
+          soi&nbsp;: parfois, il faut mieux pas d&apos;atelier qu&apos;un
+          mauvais atelier.
         </p>
       </div>
-
-      {/* Tes besoins */}
-      <p className="mb-0">
-        Choisis ton magasin selon tes besoins et le niveau d&apos;accompagnement
-        que tu attends. Les avis clients peuvent t&apos;aider à te faire une
-        idée, sans être une garantie&nbsp;: une mauvaise expérience peut aussi
-        arriver chez un vendeur réputé.
-        <br />
-        Choisis ton magasin en fonction de tes attentes et de tes exigences.
-        Renseigne-toi sur sa réputation. Les avis clients sont utiles, mais
-        garde en tête que les mauvaises expériences peuvent arriver, même dans
-        les magasins réputés. Le service et l&apos;expertise ont un prix : on ne
-        peut pas tout attendre gratuitement ! Pense à équilibrer tes attentes
-        avec la réalité du marché et les compétences du vendeur.
-      </p>
-      <p>
-        Une roue de{' '}
-        <strong className="text-brown-800 dark:text-brown-200">loisir</strong>{' '}
-        peut attendre quelques semaines au garage. Une roue devenue ton{' '}
-        <strong className="text-brown-800 dark:text-brown-200">
-          véhicule du quotidien
-        </strong>
-        , non&nbsp;: tu as besoin d&apos;un vendeur réactif. C&apos;est donc{' '}
-        <strong className="text-brown-800 dark:text-brown-200">
-          ton usage qui fixe ton niveau d&apos;exigence
-        </strong>
-        . Les avis clients aident à se faire une idée, mais ne garantissent
-        rien&nbsp;: une mauvaise expérience peut arriver, même chez un vendeur
-        réputé.
-      </p>
 
       {/* Invitation Discord */}
       <div className="mt-4 text-center ">
@@ -110,8 +116,50 @@ export default function AchatNeuf() {
         </Link>
       </div>
 
+      <div className="my-4 rounded-2xl bg-white p-4 shadow-sm dark:bg-slate-900 sm:p-6">
+        <h3 className="mb-3 text-xl font-bold text-brown-800 dark:text-brown-300">
+          🛠️ La garantie
+        </h3>
+
+        <p className="mb-3">
+          En France et dans l&apos;Union européenne, la{' '}
+          <Link
+            href="https://www.economie.gouv.fr/particuliers/mes-droits-conso/bien-consommer/tout-savoir-sur-la-garantie-legale-de-conformite"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link-style font-semibold"
+          >
+            garantie légale de conformité (pièces et main-d&apos;œuvre)
+          </Link>{' '}
+          s&apos;applique à tous les vendeurs professionnels. Pour un achat à
+          l&apos;étranger, vérifie les règles applicables.{' '}
+        </p>
+        {/* Le message clé */}
+        <div className="rounded-xl border-l-4 border-amber-500 bg-amber-50 p-4 dark:border-amber-400 dark:bg-amber-950">
+          <p className="mb-0">
+            Méfie-toi des offres trop belles pour être vraies&nbsp;!
+          </p>
+        </div>
+        <p className="my-3">
+          La question à poser avant d&apos;acheter&nbsp;:{' '}
+          <strong className="text-brown-800 dark:text-brown-200">
+            qui répare, où, dans quels délais et à quels frais&nbsp;?
+          </strong>
+        </p>
+        <p className="">
+          Une garantie commerciale peut prévoir d&apos;autres durées, notamment
+          pour la batterie (généralement prises en charge que pendant quelques
+          mois), mais elle ne remplace pas la garantie légale. Renseigne-toi sur
+          ce qui est prévu pour les pièces d&apos;usure (
+          <strong className="text-brown-800 dark:text-brown-200">
+            batterie, pneu, chambre à air, pédales)
+          </strong>
+          , et les dégâts causés par la pluie ou une chute.
+        </p>
+      </div>
+
       {/*-------------------------------------------*/}
-      {/*           BLOC DES 4 SECTIONS             */}
+      {/*           BLOC DES 2 SECTIONS             */}
       <div className="grid gap-5 rounded-2xl md:grid-cols-2">
         <section className="rounded-2xl bg-white p-4 shadow-sm dark:bg-slate-900 sm:p-6">
           <h3 className="mb-3 text-xl font-bold text-brown-800 dark:text-brown-300">
@@ -126,15 +174,15 @@ export default function AchatNeuf() {
             ) et parfois te proposer un essai.
           </p>
           <p className="mb-0">
-            Avant d&apos;acheter, demande qui effectue les réparations et
-            comment elles sont prises en charge. Renseigne-toi aussi sur la
-            disponibilité des pièces et les délais habituels.
-            <br />À vérifier&nbsp;:{' '}
+            À vérifier avant d&apos;acheter&nbsp;: demande{' '}
             <strong className="text-brown-800 dark:text-brown-200">
-              le magasin répare-t-il lui-même
+              qui effectue les réparations
             </strong>{' '}
-            ou envoie-t-il la roue ailleurs&nbsp;? A-t-il les pièces courantes
-            en stock&nbsp;?
+            et comment elles sont prises en charge. Renseigne-toi aussi sur les{' '}
+            <strong className="text-brown-800 dark:text-brown-200">
+              pièces disponibles
+            </strong>{' '}
+            en stock (carte mère, batteries, etc.) et les délais habituels.
           </p>
         </section>
 
@@ -143,7 +191,7 @@ export default function AchatNeuf() {
             💻 En ligne
           </h3>
           <p className="mb-3">
-            C&apos;est pratique et parfois moins cher, mais privilégie une
+            C&apos;est pratique et généralement moins cher, mais privilégie une
             boutique reconnue&nbsp;:{' '}
             <strong className="text-brown-800 dark:text-brown-200">
               <Link
@@ -157,86 +205,66 @@ export default function AchatNeuf() {
             </strong>
             &nbsp;!
           </p>
-          <p className="mb-3">
-            À vérifier&nbsp;: qui vend réellement, où se trouve le vendeur (les
-            mentions légales doivent l&apos;indiquer) et{' '}
+          <p className="mb-0">
+            À vérifier avant d&apos;acheter&nbsp;: qui vend réellement, où se
+            trouve le vendeur (les mentions légales doivent l&apos;indiquer) et{' '}
             <strong className="text-brown-800 dark:text-brown-200">
               comment le joindre après la vente
             </strong>
-            . Sur une marketplace comme AliExpress, regarde l&apos;ancienneté et
+            .
+          </p>
+          <p className="mb-0">
+            Amazon, Boulanger, Cdiscount, Darty, Fnac, etc. sont des
+            généralistes qui vendent de nombreux produits, mais pas des
+            spécialistes de la gyroroue.
+          </p>
+          <p className="mb-0">
+            Sur une marketplace comme AliExpress, regarde l&apos;ancienneté et
             les avis de la boutique&nbsp;: si elle ferme, le SAV devient
             compliqué.
           </p>
-          <p className="mb-0">
-            Méfie-toi des offres trop belles pour être vraies&nbsp;!
-          </p>
         </section>
+      </div>
 
-        <section className="rounded-2xl bg-white p-4 shadow-sm dark:bg-slate-900 sm:p-6">
-          <h3 className="mb-3 text-xl font-bold text-brown-800 dark:text-brown-300">
-            📦 Directement auprès des marques
-          </h3>
-          <p className="mb-3">
-            Certaines marques vendent sur leur propre site. C&apos;est le cas de{' '}
-            <strong className="text-brown-800 dark:text-brown-200">
-              Begode
-            </strong>
-            &nbsp;: sans intermédiaire, le prix est attractif, mais il
-            s&apos;agit d&apos;un achat à l&apos;import. Vérifie les frais et
-            les délais de livraison, ainsi que les{' '}
-            <Link
-              href="https://www.begode.com/blogs/news/warranty"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="link-style font-semibold"
-            >
-              conditions de garantie
-            </Link>{' '}
-            du fabricant.
-          </p>
-          <p className="mb-3">
-            Le{' '}
-            <strong className="text-brown-800 dark:text-brown-200">
-              SAV se fait à distance
-            </strong>
-            &nbsp;: la pièce t&apos;est envoyée, et la réparation est à ta
-            charge ou à confier à un professionnel. Renseigne-toi avant de
-            commander sur qui pourra intervenir et à quel coût, et suis les
-            instructions du SAV avant toute intervention. Les pièces peuvent
-            être difficiles à trouver ailleurs.
-          </p>
-          <p className="mb-0">
-            Kingsong et Inmotion vendent aussi en ligne, mais pas pour la
-            France.
-          </p>
-        </section>
-
-        <section className="rounded-2xl bg-white p-4 shadow-sm dark:bg-slate-900 sm:p-6">
-          <h3 className="mb-3 text-xl font-bold text-brown-800 dark:text-brown-300">
-            🛠️ La garantie
-          </h3>
-          <p className="mb-3">
-            En France, la{' '}
-            <Link
-              href="https://www.economie.gouv.fr/particuliers/mes-droits-conso/bien-consommer/tout-savoir-sur-la-garantie-legale-de-conformite"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="link-style font-semibold"
-            >
-              garantie légale de conformité
-            </Link>{' '}
-            s&apos;exerce auprès du vendeur professionnel. La garantie
-            commerciale peut prévoir d&apos;autres durées, notamment pour la
-            batterie, mais elle ne remplace pas la garantie légale. Pour un
-            achat à l&apos;étranger, vérifie les règles applicables.
-          </p>
-          <p className="mb-0">
-            La question à poser avant d&apos;acheter&nbsp;:{' '}
-            <strong className="text-brown-800 dark:text-brown-200">
-              qui répare, où, dans quels délais et à quels frais&nbsp;?
-            </strong>
-          </p>
-        </section>
+      <div className="">
+        <h3 className="mb-3 text-xl font-bold text-brown-800 dark:text-brown-300">
+          📦 Directement auprès des marques
+        </h3>
+        <p className="mb-3">
+          Les seules sites des fabricants sont cela. Tous les autres sites sont
+          des importateurs et/ou des revendeurs qui ne représentent pas
+          directement la marque.
+        </p>
+        <p className="mb-3">
+          Certaines marques vendent sur leur propre site. C&apos;est le cas de{' '}
+          <strong className="text-brown-800 dark:text-brown-200">Begode</strong>
+          &nbsp;: sans intermédiaire, le prix est attractif, mais il s&apos;agit
+          d&apos;un achat à l&apos;import. Vérifie les frais et les délais de
+          livraison, ainsi que les{' '}
+          <Link
+            href="https://www.begode.com/blogs/news/warranty"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link-style font-semibold"
+          >
+            conditions de garantie
+          </Link>{' '}
+          du fabricant.
+        </p>
+        <p className="mb-3">
+          Le{' '}
+          <strong className="text-brown-800 dark:text-brown-200">
+            SAV se fait à distance
+          </strong>
+          &nbsp;: la pièce t&apos;est envoyée, et la réparation est à ta charge
+          ou à confier à un professionnel. Renseigne-toi avant de commander sur
+          qui pourra intervenir et à quel coût, et suis les instructions du SAV
+          avant toute intervention. Les pièces peuvent être difficiles à trouver
+          ailleurs.
+        </p>
+        <p className="mb-0">
+          Kingsong et Inmotion vendent aussi en ligne, mais pas pour la France.
+        </p>
       </div>
 
       <p className="mb-0 text-xs text-gray-500 dark:text-gray-300">

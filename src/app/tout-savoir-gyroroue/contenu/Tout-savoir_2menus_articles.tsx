@@ -128,7 +128,7 @@ const guides = [
       },
       {
         label: 'Checklist',
-        href: '/acheter-gyroroue#checklist-occasion',
+        href: '/acheter-gyroroue#acheter-checklist-occasion',
       },
     ],
   },
