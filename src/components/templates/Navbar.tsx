@@ -368,10 +368,10 @@ export function Top() {
                 <Link
                   href={group.href}
                   aria-current={active ? 'page' : undefined}
-                  className="inline-flex items-center gap-1 whitespace-nowrap rounded-xl px-2 py-1.5 text-xs font-semibold text-white transition-colors duration-150 ease-out hover:bg-text-link/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-text-link dark:hover:bg-orange-900/50 dark:focus-visible:outline-orange-600 lg:px-3 lg:text-sm motion-reduce:transition-none"
+                  className="inline-flex items-center gap-1 whitespace-nowrap rounded-xl px-1 py-1.5 text-xs font-semibold text-white transition-colors duration-150 ease-out hover:bg-text-link/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-text-link dark:hover:bg-orange-900/50 dark:focus-visible:outline-orange-600 lg:px-3 lg:text-sm motion-reduce:transition-none"
                 >
                   <span className="relative inline-flex flex-col items-center">
-                    <span>{group.label}</span>
+                    <span className="capitalize lg:text-xl">{group.label}</span>
                     {active && (
                       <span
                         aria-hidden="true"

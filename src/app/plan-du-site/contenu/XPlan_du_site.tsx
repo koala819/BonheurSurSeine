@@ -31,6 +31,10 @@ const sections = [
     ],
   },
   {
+    title: 'Vidéos YouTube',
+    items: [{ label: '📺 Toutes mes vidéos YouTube', href: '/videos-youtube' }],
+  },
+  {
     title: 'Profiter des Codes Promo',
     items: [
       { label: '🛒 Boutiques & Partenaires', href: '/codes-promo' },
@@ -57,10 +61,6 @@ const sections = [
     ],
   },
   {
-    title: 'Vidéos YouTube',
-    items: [{ label: '📺 Vidéos YouTube', href: '/videos-youtube' }],
-  },
-  {
     title: "Le p'tit Dico du Bonheur",
     items: [
       {
@@ -81,11 +81,11 @@ const sections = [
         href: '/apprendre-gyroroue#mes_formations',
       },
       {
-        label: '🎓 Tutoriel',
+        label: '🎓 Mon Tutoriel vidéo',
         href: '/apprendre-gyroroue#apprendre',
       },
       {
-        label: '💡 7 conseils pour apprendre',
+        label: '💡 7 conseils pratiques pour apprendre',
         href: '/apprendre-gyroroue#conseils',
       },
       {
@@ -116,17 +116,23 @@ const sections = [
         href: '/choisir-gyroroue#quiz_profil',
       },
       { label: '🪄 Comparer les modèles', href: '/choisir-gyroroue#comparer' },
+    ],
+  },
+  {
+    title: 'Acheter sa gyroroue',
+    items: [
+      { label: '🛒 Acheter neuf', href: '/acheter-gyroroue#acheter-neuf' },
       {
         label: '🔎 Acheter d’occasion',
-        href: '/acheter-gyroroue-occasion',
+        href: '/acheter-gyroroue#acheter-occasion',
       },
       {
         label: '📄 Attestation de vente',
-        href: '/acheter-gyroroue-occasion#attestation-vente',
+        href: '/acheter-gyroroue#attestation-vente',
       },
       {
         label: '📋 Checklist achat d’occasion',
-        href: '/acheter-gyroroue-occasion#checklist-occasion',
+        href: '/acheter-gyroroue#checklist-occasion',
       },
     ],
   },
@@ -142,11 +148,11 @@ const sections = [
         href: '/debuter-gyroroue#deballage',
       },
       {
-        label: '📱 Déballage - applications mobiles',
+        label: '📦 Déballage - applications mobiles',
         href: '/debuter-gyroroue#applis',
       },
       {
-        label: '🦿 Déballage - powerpads',
+        label: '📦 Déballage - powerpads',
         href: '/debuter-gyroroue#powerpads',
       },
       {
@@ -178,19 +184,19 @@ const sections = [
         href: '/debuter-gyroroue#code',
       },
       {
-        label: '🚴 Code de la route - circulation',
+        label: '🚦 Code de la route - circulation',
         href: '/debuter-gyroroue#code-circulation',
       },
       {
-        label: '🛠️ Code de la route - équipement',
+        label: '🚦 Code de la route - équipement',
         href: '/debuter-gyroroue#code-equipement',
       },
       {
-        label: '🪖 Code de la route - casque',
+        label: '🚦 Code de la route - casque',
         href: '/debuter-gyroroue#code-casque',
       },
       {
-        label: '📢 Code de la route - Sécurité Routière',
+        label: '🚦 Code de la route - Sécurité Routière',
         href: '/debuter-gyroroue#code-ressources',
       },
       {
@@ -202,15 +208,15 @@ const sections = [
         href: '/debuter-gyroroue#entretien-reflexes',
       },
       {
-        label: '🔋 Entretien - préserver la batterie',
+        label: '🛠️ Entretien - préserver la batterie',
         href: '/debuter-gyroroue#entretien-batterie',
       },
       {
-        label: '🔋 Entretien - recharger en sécurité',
+        label: '🛠️ Entretien - recharger en sécurité',
         href: '/debuter-gyroroue#entretien-recharge',
       },
       {
-        label: '🌍 Les assos - présentation',
+        label: '💬 Les assos - présentation',
         href: '/debuter-gyroroue#asso',
       },
       {
@@ -218,11 +224,11 @@ const sections = [
         href: '/debuter-gyroroue#asso-discord',
       },
       {
-        label: "🤝 Les assos - l'ANUMME",
+        label: "💬 Les assos - l'ANUMME",
         href: '/debuter-gyroroue#asso-anumme',
       },
       {
-        label: '🗺️ Les assos - la carte',
+        label: '💬 Les assos - la carte',
         href: '/debuter-gyroroue#asso-carte',
       },
     ],
@@ -239,7 +245,7 @@ const sections = [
         href: '/guide-utile-gyroroue#guide-sommaire-tuiles',
       },
       {
-        label: '⚡ Batterie - présentation',
+        label: '🔋 Batterie - présentation',
         href: '/guide-utile-gyroroue#guide-batterie-titre',
       },
       {
@@ -295,11 +301,11 @@ const sections = [
         href: '/guide-utile-gyroroue#guide-vrac-titre',
       },
       {
-        label: '🔋 Estimer son autonomie',
+        label: '😉 Estimer son autonomie',
         href: '/guide-utile-gyroroue#guide-vrac-eucone',
       },
       {
-        label: "💡 Mode d'emploi IQlight V2",
+        label: "😉 Mode d'emploi IQlight V2",
         href: '/guide-utile-gyroroue#guide-vrac-iqlight',
       },
       {

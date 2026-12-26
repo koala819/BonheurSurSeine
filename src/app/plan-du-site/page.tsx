@@ -37,15 +37,18 @@ export default function Page() {
         <h2 className="text-2xl font-semibold mb-2">🧑‍💻 À propos</h2>
         <p className="text-sm text-justify">
           <strong>Bonheur Sur Seine </strong>est un site indépendant dédié à la
-          gyroroue et à la mobilité électrique. Tu y trouveras guides, tests,
-          retours d&apos;expérience, conseils pratiques et les bases
-          indispensables pour apprendre, débuter, choisir, entretenir et rouler
-          sereinement en France.
+          gyroroue (aussi appelée monoroue, roue électrique, ou monocycle
+          électrique. En anglais, elle est souvent désignée par l&apos;acronyme
+          EUC, qui signifie Electric Unicycle.) et à la mobilité électrique.
+          <br />
+          Tu y trouveras guides, tests, retours d&apos;expérience, conseils
+          pratiques et les bases indispensables pour apprendre, débuter,
+          choisir, acheter, entretenir et rouler sereinement en France.
         </p>
         <p className="mt-3 text-sm text-justify">
-          Pour contribuer, participer et soutenir mon travail, rejoins-moi sur
-          Tipeee ou Patreon. Tu peux aussi rejoindre la communauté sur le
-          serveur Discord.
+          Pour contribuer, participer et soutenir mon travail, soutiens-moi sur
+          Tipeee ou Patreon. Sans toi, le projet ne pourra pas continuer. Tu
+          peux aussi rejoindre la communauté sur le serveur Discord.
         </p>
       </section>
     </div>

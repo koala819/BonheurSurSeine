@@ -6,6 +6,7 @@ import {
   Rocket,
   Search,
   ShieldCheck,
+  ShoppingBag,
   Tags,
   Trophy,
 } from 'lucide-react'
@@ -129,36 +130,36 @@ export default async function Page() {
           </Link>
           <Link
             href="/choisir-gyroroue"
-            className="relative flex min-h-[90px] flex-col items-center justify-center gap-1.5 overflow-hidden rounded-xl border border-slate-200 bg-white p-2 text-center font-semibold leading-tight text-slate-900 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-indigo-500 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-indigo-400 dark:focus-visible:outline-indigo-300 motion-reduce:transform-none motion-reduce:transition-none"
+            className="relative flex min-h-[90px] flex-col items-center justify-center gap-1.5 overflow-hidden rounded-xl border border-slate-200 bg-white p-2 text-center font-semibold leading-tight text-slate-900 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-purple-500 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-purple-400 dark:focus-visible:outline-purple-300 motion-reduce:transform-none motion-reduce:transition-none"
           >
             <span
               aria-hidden="true"
-              className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-indigo-500 to-indigo-700"
+              className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-purple-500 to-purple-700"
             />
             <span
               aria-hidden="true"
-              className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300"
+              className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300"
             >
               <Compass size={21} />
             </span>
             <span className="w-full text-center leading-tight">Choisir</span>
           </Link>
           <Link
-            href="/BonheurScore"
-            className="relative flex min-h-[90px] flex-col items-center justify-center gap-1.5 overflow-hidden rounded-xl border border-slate-200 bg-white p-2 text-center font-semibold leading-tight text-slate-900 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-cyan-500 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-cyan-400 dark:focus-visible:outline-cyan-300 motion-reduce:transform-none motion-reduce:transition-none"
+            href="/acheter-gyroroue"
+            className="relative flex min-h-[90px] flex-col items-center justify-center gap-1.5 overflow-hidden rounded-xl border border-slate-200 bg-white p-2 text-center font-semibold leading-tight text-slate-900 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-brown-500 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brown-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-brown-400 dark:focus-visible:outline-brown-300 motion-reduce:transform-none motion-reduce:transition-none"
           >
             <span
               aria-hidden="true"
-              className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-cyan-500 to-cyan-700"
+              className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brown-500 to-brown-700"
             />
             <span
               aria-hidden="true"
-              className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-cyan-100 text-cyan-800 dark:bg-cyan-950 dark:text-cyan-300"
+              className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brown-100 text-brown-800 dark:bg-brown-950 dark:text-brown-300"
             >
-              <Trophy size={21} />
+              <ShoppingBag size={21} />
             </span>
             <span className="w-full text-center leading-tight">
-              Voir mes reviews
+              Bien acheter
             </span>
           </Link>
           <Link
@@ -176,7 +177,7 @@ export default async function Page() {
               <Tags size={21} />
             </span>
             <span className="w-full text-center leading-tight tracking-tight">
-              Profiter (codes promo)
+              Profiter (codes&nbsp;promo)
             </span>
           </Link>
           <Link
@@ -216,24 +217,45 @@ export default async function Page() {
             </span>
           </Link>
         </nav>
-        <Link
-          href="/boite-a-idees"
-          className="relative flex min-h-[90px] items-center justify-start sm:justify-center gap-3 overflow-hidden rounded-xl border border-slate-200 bg-white px-4 py-3 font-semibold text-slate-900 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-cyan-500 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-cyan-400 dark:focus-visible:outline-cyan-300 motion-reduce:transform-none motion-reduce:transition-none text-left md:text-center"
-        >
-          <span
-            aria-hidden="true"
-            className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-cyan-500 to-cyan-700"
-          />
-          <span
-            aria-hidden="true"
-            className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-cyan-100 text-cyan-800 dark:bg-cyan-950 dark:text-cyan-300 sm:h-9 sm:w-9"
+        <div className="grid grid-cols-2 gap-3">
+          <Link
+            href="/BonheurScore"
+            className="relative flex min-h-[90px] flex-col items-center justify-center gap-1.5 overflow-hidden rounded-xl border border-slate-200 bg-white p-2 text-center font-semibold leading-tight text-slate-900 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-cyan-500 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-cyan-400 dark:focus-visible:outline-cyan-300 motion-reduce:transform-none motion-reduce:transition-none"
           >
-            <Lightbulb size={21} />
-          </span>
-          <span className="leading-tight">
-            Proposer des idées et participer
-          </span>
-        </Link>
+            <span
+              aria-hidden="true"
+              className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-cyan-500 to-cyan-700"
+            />
+            <span
+              aria-hidden="true"
+              className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-cyan-100 text-cyan-800 dark:bg-cyan-950 dark:text-cyan-300"
+            >
+              <Trophy size={21} />
+            </span>
+            <span className="w-full text-center leading-tight">
+              Voir mes reviews
+            </span>
+          </Link>
+          <Link
+            href="/boite-a-idees"
+            className="relative flex min-h-[90px] flex-col items-center justify-center gap-1.5 overflow-hidden rounded-xl border border-slate-200 bg-white p-2 text-center font-semibold leading-tight text-slate-900 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-cyan-500 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-cyan-400 dark:focus-visible:outline-cyan-300 motion-reduce:transform-none motion-reduce:transition-none"
+          >
+            <span
+              aria-hidden="true"
+              className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-cyan-500 to-cyan-700"
+            />
+            <span
+              aria-hidden="true"
+              className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-cyan-100 text-cyan-800 dark:bg-cyan-950 dark:text-cyan-300"
+            >
+              <Lightbulb size={21} />
+            </span>
+            <span className="w-full text-center leading-tight">
+              Proposer des idées
+              <span className="hidden sm:inline"> et participer</span>
+            </span>
+          </Link>
+        </div>
       </div>
 
       {/*----------------------------------------------*/}

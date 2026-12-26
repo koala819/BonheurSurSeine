@@ -17,8 +17,13 @@ const Quote = () => {
           <strong className="text-gray-900 dark:text-white">
             Bonheur sur Seine
           </strong>{' '}
-          vit grâce à la passion, au partage et à l&apos;entraide. <br />
-          Pour soutenir mon travail, voici comment faire&nbsp;:
+          vit grâce à la{' '}
+          <strong className="text-gray-900 dark:text-white">passion</strong>, au{' '}
+          <strong className="text-gray-900 dark:text-white">partage</strong> et{' '}
+          à l&apos;entraide. <br />
+          Sans{' '}
+          <strong className="text-gray-900 dark:text-white">ton soutien</strong>
+          , le projet ne pourra pas continuer. Voici comment faire&nbsp;:
         </p>
       </div>
 
