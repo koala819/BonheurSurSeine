@@ -283,7 +283,7 @@ const Marques = () => {
       shadow-md hover:shadow-lg transition-shadow duration-300
      shadow-gray-400 hover:shadow-gray-400
      dark:shadow-neutral-900 dark:hover:shadow-neutral-950
-     hover:border-indigo-300 dark:hover:border-indigo-800
+     hover:border-purple-300 dark:hover:border-purple-800
        hover:-translate-y-[1px] motion-reduce:transform-none motion-reduce:transition-none"
     >
       <Accordion
@@ -336,7 +336,7 @@ const Marques = () => {
             <p className="mt-0 mb-2">
               Contrairement aux grandes industries (vélo, automobile,
               électronique), le marché de la gyroroue reste un secteur{' '}
-              <strong className="text-sky-800 dark:text-sky-400">
+              <strong className="text-purple-900 dark:text-purple-400">
                 petit et spécialisé
               </strong>
               . Même les fabricants les plus connus produisent des volumes très
@@ -345,7 +345,7 @@ const Marques = () => {
             </p>
             <p className="mt-0 mb-2">
               Les premières gyroroues grand public sont{' '}
-              <strong className="text-sky-800 dark:text-sky-400">
+              <strong className="text-purple-900 dark:text-purple-400">
                 apparues au milieu des années 2010
               </strong>
               , dans la continuité des technologies d&apos;auto-équilibrage
@@ -355,7 +355,7 @@ const Marques = () => {
             </p>
             <p className="mt-0 mb-2">
               Le secteur reste donc jeune et a connu{' '}
-              <strong className="text-sky-800 dark:text-sky-400">
+              <strong className="text-purple-900 dark:text-purple-400">
                 beaucoup d&apos;évolutions
               </strong>
               . Certaines technologies (suspension, haute puissance) sont
@@ -366,14 +366,14 @@ const Marques = () => {
             <h4 className="mt-4 mb-1">🧭 Principaux fabricants</h4>
             <p className="mt-0 mb-2">
               Le marché des gyroroues est actuellement dominé par{' '}
-              <strong className="text-sky-800 dark:text-sky-400">
+              <strong className="text-purple-900 dark:text-purple-400">
                 seulement quelques fabricants incontournables
               </strong>
               , tous basés en Chine (
               <Link
                 href="https://maps.app.goo.gl/1mAawTBrb1diP3ok8"
                 target="_blank"
-                className="link-style text-sky-800 dark:text-sky-400"
+                className="link-style text-purple-900 dark:text-purple-400"
               >
                 dans la région de Shenzhen / Hong-Kong
               </Link>
@@ -387,12 +387,12 @@ const Marques = () => {
             </p>
             <p className="mt-0 mb-4">
               💡&nbsp;
-              <strong className="text-sky-800 dark:text-sky-400">
+              <strong className="text-purple-900 dark:text-purple-400">
                 Le savais-tu&nbsp;?
               </strong>{' '}
-              Ces fabricants, pourtant connus dans le monde entier, ne sont pas
-              des multinationales aux budgets illimités. Ce sont de{' '}
-              <strong className="text-sky-800 dark:text-sky-400">
+              Ces quelques fabricants, pourtant connus dans le monde entier, ne
+              sont pas des multinationales aux budgets illimités. Ce sont de{' '}
+              <strong className="text-purple-900 dark:text-purple-400">
                 très petites structures
               </strong>{' '}
               de quelques centaines d&apos;employés (parfois
@@ -429,7 +429,7 @@ const Marques = () => {
                   aria-label={brand.name}
                   title={
                     <div className="flex flex-col">
-                      <span className="font-semibold text-sky-800 text-large dark:text-sky-100">
+                      <span className="font-semibold text-purple-900 text-large dark:text-purple-200">
                         {brand.name}
                       </span>
                       <span className="text-xs font-light text-gray-500 dark:text-gray-300">
@@ -441,12 +441,12 @@ const Marques = () => {
                     <div
                       className="flex items-center justify-center
                         w-8 h-8 rounded-full
-                        bg-sky-200 dark:bg-sky-800
+                        bg-purple-100 dark:bg-purple-800
                         border border-gray-200 dark:border-gray-500
                         shadow-sm
                         transition-all duration-300
                         group-hover:scale-110
-                        group-hover:border-sky-700 dark:group-hover:border-sky-600"
+                        group-hover:border-purple-700 dark:group-hover:border-purple-600"
                     >
                       <strong className="transition-transform">
                         <svg
@@ -567,8 +567,11 @@ const Marques = () => {
             <div className="flex-1 space-y-2">
               <p className="">
                 Pour rester informé, il faut suivre l&apos;actualité des
-                fabricants, notamment sur les réseaux sociaux où certains
-                constructeurs communiquent énormément.
+                fabricants, notamment sur les réseaux sociaux où certains{' '}
+                <strong className="text-purple-900 dark:text-purple-400">
+                  constructeurs communiquent énormément
+                </strong>
+                .
               </p>
               <p className="">
                 Selon les marques, on retrouve annonces marketing, photos des
@@ -576,11 +579,23 @@ const Marques = () => {
               </p>
               <p className="">
                 Et sur YouTube, certains fabricants proposent aussi des{' '}
-                <strong>tutoriels vidéo</strong>
+                <strong className="text-purple-900 dark:text-purple-400">
+                  tutoriels vidéo
+                </strong>
                 &nbsp;pour faciliter l&apos;entretien et le SAV&nbsp;:
-                <strong> démontage</strong>,
-                <strong> changement de pneus</strong>, explications des
-                réglages, ou navigation dans les menus, etc.
+                <strong className="text-purple-900 dark:text-purple-400">
+                  démontage
+                </strong>
+                ,
+                <strong className="text-purple-900 dark:text-purple-400">
+                  {' '}
+                  changement de pneus
+                </strong>
+                , explications des{' '}
+                <strong className="text-purple-900 dark:text-purple-400">
+                  réglages
+                </strong>
+                , ou navigation dans les menus, etc.
               </p>
             </div>
 
