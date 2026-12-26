@@ -39,7 +39,7 @@ export default function GuideOccasion() {
         />
         <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
           <h2 className="text-white font-bold text-center">
-            Acheter une roue d’occasion
+            Acheter une roue d&apos;occasion
           </h2>
         </div>
       </div>
