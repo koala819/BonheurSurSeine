@@ -428,7 +428,7 @@ const Marques = () => {
                   key={brand.key}
                   aria-label={brand.name}
                   title={
-                    <div className="flex flex-col">
+                    <div className="flex flex-col pl-3">
                       <span className="font-semibold text-purple-900 text-large dark:text-purple-200">
                         {brand.name}
                       </span>

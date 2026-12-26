@@ -22,15 +22,15 @@ const Choice = () => {
           </p>
           <p className="">
             <strong className="text-purple-800 dark:text-purple-300">
-              L&apos;important, c&apos;est de choisir une roue <u>vraiment</u>{' '}
-              adaptée à son utilisation
+              L&apos;important, c&apos;est de choisir une roue{' '}
+              <u>vraiment adaptée</u> à son utilisation
             </strong>
             .
           </p>
           <p className="">
-            Ton choix dépendra de ta situation, de ton{' '}
-            <strong className="text-purple-800 dark:text-purple-300">
-              usage
+            Ton choix dépendra de ta situation, de{' '}
+            <strong className="text-purple-800 dark:text-purple-300 underline">
+              ton usage
             </strong>
             , mais aussi de ta sensibilité, de ton style de conduite et
             d&apos;autres{' '}

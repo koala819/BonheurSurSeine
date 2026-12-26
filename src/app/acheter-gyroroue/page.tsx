@@ -37,19 +37,19 @@ export default function Page() {
             <p className="mb-2 mt-0">
               Choisir sa roue n&apos;est pas simple, alors autant que
               l&apos;achat se passe bien&nbsp;! Surtout que c&apos;est souvent
-              un budget conséquent (avec des prix allant{' '}
+              un budget conséquent (avec des prix allant de{' '}
               <strong className="text-brown-900 dark:text-brown-200">
-                de 500 à 600€{' '}
-              </strong>
-              à{' '}
-              <strong className="text-brown-900 dark:text-brown-200">
-                3&nbsp;000€
-              </strong>
+                500-600€ à 3&nbsp;000€
+              </strong>{' '}
               pour certains modèles).
             </p>
-            <p className="mb-0 font-semibold text-brown-900 dark:text-brown-200">
-              💡 Voici les points à connaître, que tu achètes du neuf auprès
-              d&apos;un professionnel ou une roue d&apos;occasion.
+            <p className="mb-0">
+              💡 Voici{' '}
+              <strong className="text-brown-900 dark:text-brown-200">
+                les points à connaître
+              </strong>
+              , que tu achètes une roue neuve auprès d&apos;un professionnel ou
+              une roue d&apos;occasion.
             </p>
             <div className="flex justify-end">
               <a

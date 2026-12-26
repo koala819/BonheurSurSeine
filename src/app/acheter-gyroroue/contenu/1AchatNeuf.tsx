@@ -28,33 +28,46 @@ export default function AchatNeuf() {
       <div className="space-y-3">
         <p className=" mb-0">
           La gyroroue est un{' '}
-          <strong className="text-brown-800 dark:text-brown-200">
+          <strong className="text-brown-900 dark:text-brown-200">
             <Link
               href="/choisir-gyroroue#marques"
-              className="link-style font-semibold"
+              className="link-style font-bold"
             >
               marché de niche
             </Link>
           </strong>
           . Les boutiques spécialisées sont peu nombreuses et ce sont souvent{' '}
-          <strong className="text-brown-800 dark:text-brown-200">
+          <strong className="text-brown-900 dark:text-brown-200">
             de petites structures
           </strong>
           , avec des moyens et un savoir-faire en réparation très variables.
-          Pour une prise en charge sous garantie, elles doivent souvent passer
-          par un importateur ou échanger avec le fabricant&nbsp;: les délais
-          peuvent vite s&apos;allonger.
         </p>
-
+        <p className="mb-0">
+          Les avis clients donnent une tendance mais ne sont pas une garantie
+          (les mauvaises expériences peuvent arriver, même dans les magasins
+          réputés).
+          <br />
+          Une boutique physique n&apos;est pas systématiquement toujours
+          synonyme de{' '}
+          <strong className="text-brown-900 dark:text-brown-200">
+            SAV sérieux
+          </strong>{' '}
+          ou de qualité de service. Le service comme l&apos;expertise ont un
+          prix&nbsp;:{' '}
+          <strong className="text-brown-900 dark:text-brown-200">
+            on ne peut pas tout attendre gratuitement
+          </strong>
+          &nbsp;!
+        </p>
         {/* Le message clé */}
         <div className="rounded-xl border-l-4 border-amber-500 bg-amber-50 p-4 dark:border-amber-400 dark:bg-amber-950">
           <p className="mb-0">
             💡 Le{' '}
-            <strong className="text-brown-800 dark:text-brown-200">
+            <strong className="text-brown-900 dark:text-brown-200">
               sérieux d&apos;un vendeur
             </strong>{' '}
             se voit surtout après l&apos;achat&nbsp;: quand tu as besoin du{' '}
-            <strong className="text-brown-800 dark:text-brown-200">
+            <strong className="text-brown-900 dark:text-brown-200">
               service après-vente ou d&apos;une réparation
             </strong>
             .
@@ -63,28 +76,18 @@ export default function AchatNeuf() {
 
         {/* Tes besoins */}
         <p className="mb-0">
-          Les avis clients donnent une tendance mais ne sont pas une garantie
-          (les mauvaises expériences peuvent arriver, même dans les magasins
-          réputés). Une boutique physique n&apos;est pas forcément toujours
-          synonyme de{' '}
-          <strong className="text-brown-800 dark:text-brown-200">
-            SAV sérieux
-          </strong>{' '}
-          ou de qualité de service. Le service comme l&apos;expertise ont un
-          prix&nbsp;:{' '}
-          <strong className="text-brown-800 dark:text-brown-200">
-            on ne peut pas tout attendre gratuitement
-          </strong>
-          &nbsp;!
+          Pour une prise en charge sous garantie, les boutiques doivent souvent
+          passer par un importateur ou échanger avec le fabricant&nbsp;: les
+          délais peuvent vite s&apos;allonger.
         </p>
         <p>
           Choisis ton magasin selon tes attentes, ton usage et le niveau
           d&apos;accompagnement dont tu as besoin. Un{' '}
-          <strong className="text-brown-800 dark:text-brown-200">
+          <strong className="text-brown-900 dark:text-brown-200">
             simple objet de loisir
           </strong>{' '}
           peut attendre quelques semaines. Une roue devenue ton{' '}
-          <strong className="text-brown-800 dark:text-brown-200">
+          <strong className="text-brown-900 dark:text-brown-200">
             véhicule du quotidien
           </strong>
           , non&nbsp;: il te faut un vendeur réactif.
@@ -117,7 +120,7 @@ export default function AchatNeuf() {
       </div>
 
       <div className="my-4 rounded-2xl bg-white p-4 shadow-sm dark:bg-slate-900 sm:p-6">
-        <h3 className="mb-3 text-xl font-bold text-brown-800 dark:text-brown-300">
+        <h3 className="mb-3 text-xl font-bold text-brown-900 dark:text-brown-300">
           🛠️ La garantie
         </h3>
 
@@ -142,7 +145,7 @@ export default function AchatNeuf() {
         </div>
         <p className="my-3">
           La question à poser avant d&apos;acheter&nbsp;:{' '}
-          <strong className="text-brown-800 dark:text-brown-200">
+          <strong className="text-brown-900 dark:text-brown-200">
             qui répare, où, dans quels délais et à quels frais&nbsp;?
           </strong>
         </p>
@@ -151,7 +154,7 @@ export default function AchatNeuf() {
           pour la batterie (généralement prises en charge que pendant quelques
           mois), mais elle ne remplace pas la garantie légale. Renseigne-toi sur
           ce qui est prévu pour les pièces d&apos;usure (
-          <strong className="text-brown-800 dark:text-brown-200">
+          <strong className="text-brown-900 dark:text-brown-200">
             batterie, pneu, chambre à air, pédales)
           </strong>
           , et les dégâts causés par la pluie ou une chute.
@@ -162,7 +165,7 @@ export default function AchatNeuf() {
       {/*           BLOC DES 2 SECTIONS             */}
       <div className="grid gap-5 rounded-2xl md:grid-cols-2">
         <section className="rounded-2xl bg-white p-4 shadow-sm dark:bg-slate-900 sm:p-6">
-          <h3 className="mb-3 text-xl font-bold text-brown-800 dark:text-brown-300">
+          <h3 className="mb-3 text-xl font-bold text-brown-900 dark:text-brown-300">
             🏪 En magasin physique
           </h3>
           <p className="mb-3">
@@ -175,11 +178,11 @@ export default function AchatNeuf() {
           </p>
           <p className="mb-0">
             À vérifier avant d&apos;acheter&nbsp;: demande{' '}
-            <strong className="text-brown-800 dark:text-brown-200">
+            <strong className="text-brown-900 dark:text-brown-200">
               qui effectue les réparations
             </strong>{' '}
             et comment elles sont prises en charge. Renseigne-toi aussi sur les{' '}
-            <strong className="text-brown-800 dark:text-brown-200">
+            <strong className="text-brown-900 dark:text-brown-200">
               pièces disponibles
             </strong>{' '}
             en stock (carte mère, batteries, etc.) et les délais habituels.
@@ -187,13 +190,13 @@ export default function AchatNeuf() {
         </section>
 
         <section className="rounded-2xl bg-white p-4 shadow-sm dark:bg-slate-900 sm:p-6">
-          <h3 className="mb-3 text-xl font-bold text-brown-800 dark:text-brown-300">
+          <h3 className="mb-3 text-xl font-bold text-brown-900 dark:text-brown-300">
             💻 En ligne
           </h3>
           <p className="mb-3">
             C&apos;est pratique et généralement moins cher, mais privilégie une
             boutique reconnue&nbsp;:{' '}
-            <strong className="text-brown-800 dark:text-brown-200">
+            <strong className="text-brown-900 dark:text-brown-200">
               <Link
                 href="/codes-promo"
                 target="_blank"
@@ -208,7 +211,7 @@ export default function AchatNeuf() {
           <p className="mb-0">
             À vérifier avant d&apos;acheter&nbsp;: qui vend réellement, où se
             trouve le vendeur (les mentions légales doivent l&apos;indiquer) et{' '}
-            <strong className="text-brown-800 dark:text-brown-200">
+            <strong className="text-brown-900 dark:text-brown-200">
               comment le joindre après la vente
             </strong>
             .
@@ -227,7 +230,7 @@ export default function AchatNeuf() {
       </div>
 
       <div className="">
-        <h3 className="mb-3 text-xl font-bold text-brown-800 dark:text-brown-300">
+        <h3 className="mb-3 text-xl font-bold text-brown-900 dark:text-brown-300">
           📦 Directement auprès des marques
         </h3>
         <p className="mb-3">
@@ -237,7 +240,7 @@ export default function AchatNeuf() {
         </p>
         <p className="mb-3">
           Certaines marques vendent sur leur propre site. C&apos;est le cas de{' '}
-          <strong className="text-brown-800 dark:text-brown-200">Begode</strong>
+          <strong className="text-brown-900 dark:text-brown-200">Begode</strong>
           &nbsp;: sans intermédiaire, le prix est attractif, mais il s&apos;agit
           d&apos;un achat à l&apos;import. Vérifie les frais et les délais de
           livraison, ainsi que les{' '}
@@ -253,7 +256,7 @@ export default function AchatNeuf() {
         </p>
         <p className="mb-3">
           Le{' '}
-          <strong className="text-brown-800 dark:text-brown-200">
+          <strong className="text-brown-900 dark:text-brown-200">
             SAV se fait à distance
           </strong>
           &nbsp;: la pièce t&apos;est envoyée, et la réparation est à ta charge
