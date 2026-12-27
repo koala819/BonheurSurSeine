@@ -43,31 +43,52 @@ export default function GuideOccasion() {
           </h2>
         </div>
       </div>
-      <p className="mb-0">
-        L’occasion est un moyen plus qu’intéressant pour découvrir ou apprendre
-        la monoroue à moindre frais. On trouve de nombreux modèles assez récents
-        avec des kilométrages corrects.
-      </p>
-      <p className="mb-0">
-        Et pour apprendre, l’occasion a du sens&nbsp;: une première roue tombe
-        souvent, et une roue d’occasion{' '}
-        <strong className="text-brown-800 dark:text-brown-200">
-          encaisse ces chutes sans regret
-        </strong>
-        . Elle se revend aussi plus facilement quand tu voudras passer à un
-        autre modèle.
-      </p>
-      <p className="mb-0">
-        Par contre, attention à la bonne affaire qui ne te correspond pas&nbsp;:{' '}
-        <strong className="text-brown-800 dark:text-brown-200">
-          une roue de 30&nbsp;kg ou très puissante n’est pas faite pour débuter
-        </strong>
-        . Vois d’abord comment{' '}
-        <Link href="/choisir-gyroroue" className="link-style font-semibold">
-          bien choisir ta roue
-        </Link>
-        .
-      </p>
+
+      {/*-----------------------------------------*/}
+      {/*              INTRODUCTION               */}
+      <div className="space-y-3">
+        <p className="mt-6">
+          Le marché de l&apos;occasion est actif et propose{' '}
+          <strong className="text-brown-900 dark:text-brown-200">
+            de nombreux modèles relativement récents avec des kilométrages
+            corrects.
+          </strong>
+        </p>
+        <p className="mb-0">
+          Acheter en occasion est donc un excellent moyen de découvrir la roue{' '}
+          <strong className="text-brown-900 dark:text-brown-200">
+            à moindre frais.
+          </strong>
+          <br />
+          Et{' '}
+          <strong className="text-brown-900 dark:text-brown-200">
+            pour apprendre{' '}
+          </strong>
+          , l&apos;occasion a du sens&nbsp;: une première roue tombe souvent.
+          Une roue d&apos;occasion encaissera ces chutes sans regret et tu
+          pourras la revendre assez facilement quand tu voudras passer à un
+          autre modèle.
+        </p>
+        <p className="mb-0">
+          L&apos;écart avec le neuf motive souvent l&apos;achat d&apos;occasion,
+          mais celane suffit pas à en faire une bonne affaire. Une bonne
+          occasion n&apos;est pas seulement une roue à bon prix. Ce doit être
+          une roue adaptée à ton usage (et dont tu as conscience de son état).
+          Attention à la bonne affaire qui ne te correspondrait pas&nbsp;:{' '}
+          <strong className="text-brown-800 dark:text-brown-200">
+            une roue de 40&nbsp;kg ou très puissante n&apos;est pas faite pour
+            débuter
+          </strong>{' '}
+          (vois d&apos;abord comment{' '}
+          <Link href="/choisir-gyroroue" className="link-style font-semibold">
+            bien choisir ta roue
+          </Link>
+          ).
+        </p>
+        <p className="mb-2 mt-0"></p>
+      </div>
+
+      {/*-----------------------------------------*/}
       <nav aria-label="Sommaire du guide d’achat d’occasion">
         <p className="mb-2 font-semibold text-slate-700 dark:text-slate-200">
           Au programme&nbsp;:
@@ -86,10 +107,11 @@ export default function GuideOccasion() {
         </div>
       </nav>
 
+      {/*-----------------------------------------*/}
       <div className="space-y-5 rounded-2xl">
         <section id="annonce" className={sectionClassName}>
           <h3 className="mb-3 text-xl font-bold text-brown-800 dark:text-brown-300 sm:text-2xl">
-            🔎 L’annonce : une bonne affaire&nbsp;?
+            🔎 L&apos;annonce : une bonne affaire&nbsp;?
           </h3>
           <p className="mb-3">
             Le{' '}
@@ -97,9 +119,19 @@ export default function GuideOccasion() {
               prix affiché
             </strong>{' '}
             ne dit pas tout&nbsp;: au même prix, deux roues peuvent être très
-            différentes, tout comme leur état. L’écart avec le neuf motive
-            souvent l’achat d’occasion, mais ne suffit pas à en faire une bonne
-            affaire.
+            différentes, tout comme leur état.
+          </p>
+          <p>
+            Une roue bien entretenue peut parcourir 15&nbsp;000 ou même
+            20&nbsp;000&nbsp;km, mais le kilométrage ne dit pas tout. Avec le
+            temps, les plastiques vieillissent et se fragilisent, et à partir de
+            10&nbsp;000&nbsp;km, la batterie (dont l&apos;état dépend aussi de
+            l&apos;usage et du stockage) commence souvent à fatiguer et
+            l&apos;autonomie aura diminué.
+            <br />
+            Si c&apos;est pour apprendre, ce n&apos;est pas un problème. Mais si
+            la batterie est défectueuse ou que le vendeur ne fournit pas le
+            chargeur, passe ton tour.
           </p>
           <div className="rounded-xl border-l-4 border-amber-500 bg-amber-50 p-4 dark:border-amber-400 dark:bg-amber-950">
             <p className="m-0">
@@ -114,59 +146,49 @@ export default function GuideOccasion() {
           </div>
         </section>
 
+        {/*-----------------------------------------*/}
         <section id="vendeur" className={sectionClassName}>
           <h3 className="mb-3 text-xl font-bold text-brown-800 dark:text-brown-300 sm:text-2xl">
             💬 Les questions à poser
           </h3>
           <p className="mb-3">
-            Avant de négocier le prix ou de te déplacer, contacte le vendeur et
-            pose des questions précises sur la roue&nbsp;:
+            Avant de vouloir négocier, renseigne-toi auprès du vendeur et pose
+            des questions précises sur la roue&nbsp;:
           </p>
           <ul className="list-outside list-disc space-y-2 pl-5">
             <li>
               <strong className="text-brown-800 dark:text-brown-200">
-                Origine&nbsp;:
+                Son origine&nbsp;:
               </strong>{' '}
-              quand et où a-t-elle été achetée&nbsp;? La facture d’origine
+              Quand et où a-t-elle été achetée&nbsp;? La facture d&apos;origine
               est-elle disponible&nbsp;?
             </li>
             <li>
               <strong className="text-brown-800 dark:text-brown-200">
-                Historique&nbsp;:
+                Son entretien&nbsp;:
               </strong>{' '}
-              a-t-elle subi des chutes&nbsp;?{' '}
-              <strong className="text-brown-800 dark:text-brown-200">
-                A-t-elle déjà coupé en roulant&nbsp;?
-              </strong>{' '}
-              Quelles réparations, pièces remplacées ou modifications ont été
-              faites&nbsp;?
+              A-t-elle subi des accidents, des chutes ou une coupure&nbsp;? Des
+              réparations ou des modifications ont été faites&nbsp;?
             </li>
             <li>
               <strong className="text-brown-800 dark:text-brown-200">
-                Firmware&nbsp;:
+                Son usage&nbsp;:
               </strong>{' '}
-              est-il d’origine&nbsp;? La roue a-t-elle été débridée ou
-              modifiée&nbsp;?
+              Pour quels trajets ou terrains&nbsp;? Des sauts&nbsp;?
             </li>
             <li>
               <strong className="text-brown-800 dark:text-brown-200">
-                Usage et entretien&nbsp;:
+                Son stockage&nbsp;:
               </strong>{' '}
-              pour quels trajets ou terrains&nbsp;? Des sauts&nbsp;? Comment
-              était-elle entretenue&nbsp;?
-            </li>
-            <li>
-              <strong className="text-brown-800 dark:text-brown-200">
-                Stockage&nbsp;:
-              </strong>{' '}
-              combien de temps est-elle restée sans rouler, où et dans quelles
+              Combien de temps est-elle restée sans rouler, où et dans quelles
               conditions de charge&nbsp;?
             </li>
             <li>
               <strong className="text-brown-800 dark:text-brown-200">
-                Vente&nbsp;:
+                La vente&nbsp;:
               </strong>{' '}
-              pourquoi la vends-tu et que fournis-tu avec la roue&nbsp;?
+              Ce qui est fourni avec la roue&nbsp;? chargeur, accessoires,
+              manuel, carton de transport, etc.
             </li>
           </ul>
           <div className="mt-3 rounded-xl border-l-4 border-amber-500 bg-amber-50 p-4 dark:border-amber-400 dark:bg-amber-950">
@@ -174,7 +196,7 @@ export default function GuideOccasion() {
               ⚠️ Une roue qui a déjà coupé doit avoir été diagnostiquée et
               réparée&nbsp;:{' '}
               <strong className="text-brown-800 dark:text-brown-200">
-                sur une monoroue, une coupure, c’est une chute.
+                sur une roue, la coupure, c&apos;est une chute.
               </strong>
             </p>
           </div>
@@ -185,14 +207,105 @@ export default function GuideOccasion() {
           </p>
         </section>
 
-        <section id="inspection" className={sectionClassName}>
+        {/*-----------------------------------------*/}
+        <section id="inspection-et-batterie" className={sectionClassName}>
           <h3 className="mb-3 text-xl font-bold text-brown-800 dark:text-brown-300 sm:text-2xl">
             🛞 Sur place : inspecter la roue
           </h3>
-          <div id="batterie" className="scroll-mt-24">
-            <h3 className="mb-3 text-lg font-bold text-brown-800 dark:text-brown-300">
+          <p className="mb-3">
+            Comme pour une voiture d&sapos;occasion, il est important de
+            vérifier l’état général de la roue, en particulier la batterie, qui
+            représente une part importante de sa valeur.
+          </p>
+          <div>
+            <h4 className="mb-3 mt-5 text-lg font-bold text-brown-800 dark:text-brown-300">
+              Faire le tour de la roue
+            </h4>
+            <p className="mb-3">
+              Une roue d’occasion a vécu&nbsp;: des traces d’usure ou de
+              frottement ne sont pas forcément un problème. Cherche surtout un{' '}
+              <strong className="text-brown-800 dark:text-brown-200">
+                point critique pour la fiabilité ou la sécurité
+              </strong>
+              .
+            </p>
+            <ul className="list-outside list-disc space-y-2 pl-5">
+              <li>
+                Regarde la{' '}
+                <strong className="text-brown-800 dark:text-brown-200">
+                  coque
+                </strong>
+                , les pédales et le trolley&nbsp;: fissures, déformations ou jeu
+                inhabituel méritent d’être éclaircis.
+              </li>
+              <li>
+                Examine le{' '}
+                <strong className="text-brown-800 dark:text-brown-200">
+                  pneu
+                </strong>{' '}
+                (usure, craquelures, hernie), la jante et, si la roue en a une,
+                le fonctionnement de la suspension. Un pneu à changer n’est pas
+                anodin&nbsp;: il faut ouvrir la roue pour sortir le moteur.
+                Compte quelques heures de travail ou un passage en atelier, et{' '}
+                <strong className="text-brown-800 dark:text-brown-200">
+                  déduis-le du prix
+                </strong>
+                .
+              </li>
+              <li>
+                Roue éteinte et soulevée, fais tourner la roue à la main&nbsp;:
+                elle doit tourner librement, sans claquement ni frottement.
+              </li>
+              <li>
+                Avec l’accord du vendeur, enlève les protections amovibles qui
+                pourraient masquer un choc, sans démonter la roue.
+              </li>
+              <li>
+                Si aucun signe inquiétant ne s’y oppose, demande au vendeur
+                d’allumer la roue et vérifie les commandes, les feux et les
+                éventuelles alertes.
+              </li>
+            </ul>
+            <p className="mb-3 mt-3">
+              Dans mon expérience, après environ{' '}
+              <strong className="text-brown-800 dark:text-brown-200">
+                quatre ans
+              </strong>
+              , les plastiques peuvent avoir vieilli ou subi des chocs. Ce n’est
+              pas une limite&nbsp;: regarde l’état réel de la roue.
+            </p>
+            <div className="rounded-xl border-l-4 border-brown-500 bg-brown-50 p-4 dark:border-brown-400 dark:bg-brown-950/50">
+              <p className="m-0">
+                <strong className="text-brown-800 dark:text-brown-200">
+                  Quand il y a un doute, il n’y a plus de doute.
+                </strong>{' '}
+                Si le vendeur n’est pas clair sur les réparations ou l’état de
+                la roue et qu’un point inquiétant reste sans réponse, passe ton
+                tour.
+              </p>
+            </div>
+            <p className="mb-0 mt-3">
+              Pour approfondir&nbsp;:{' '}
+              <Link
+                href="/guide-utile-gyroroue#guide-pneu-titre"
+                className="link-style font-semibold"
+              >
+                le pneu
+              </Link>{' '}
+              et la{' '}
+              <Link
+                href="/guide-utile-gyroroue#guide-suspension-titre"
+                className="link-style font-semibold"
+              >
+                suspension
+              </Link>
+              .
+            </p>
+          </div>
+          <div>
+            <h4 className="mb-3 text-lg font-bold text-brown-800 dark:text-brown-300">
               🔋 La batterie : un point essentiel
-            </h3>
+            </h4>
             <p className="mb-3">
               La batterie représente une part importante de la valeur de la
               roue. Son{' '}
@@ -279,91 +392,9 @@ export default function GuideOccasion() {
               .
             </p>
           </div>
-
-          <h3 className="mb-3 mt-5 text-lg font-bold text-brown-800 dark:text-brown-300">
-            Faire le tour de la roue
-          </h3>
-          <p className="mb-3">
-            Une roue d’occasion a vécu&nbsp;: des traces d’usure ou de
-            frottement ne sont pas forcément un problème. Cherche surtout un{' '}
-            <strong className="text-brown-800 dark:text-brown-200">
-              point critique pour la fiabilité ou la sécurité
-            </strong>
-            .
-          </p>
-          <ul className="list-outside list-disc space-y-2 pl-5">
-            <li>
-              Regarde la{' '}
-              <strong className="text-brown-800 dark:text-brown-200">
-                coque
-              </strong>
-              , les pédales et le trolley&nbsp;: fissures, déformations ou jeu
-              inhabituel méritent d’être éclaircis.
-            </li>
-            <li>
-              Examine le{' '}
-              <strong className="text-brown-800 dark:text-brown-200">
-                pneu
-              </strong>{' '}
-              (usure, craquelures, hernie), la jante et, si la roue en a une, le
-              fonctionnement de la suspension. Un pneu à changer n’est pas
-              anodin&nbsp;: il faut ouvrir la roue pour sortir le moteur. Compte
-              quelques heures de travail ou un passage en atelier, et{' '}
-              <strong className="text-brown-800 dark:text-brown-200">
-                déduis-le du prix
-              </strong>
-              .
-            </li>
-            <li>
-              Roue éteinte et soulevée, fais tourner la roue à la main&nbsp;:
-              elle doit tourner librement, sans claquement ni frottement.
-            </li>
-            <li>
-              Avec l’accord du vendeur, enlève les protections amovibles qui
-              pourraient masquer un choc, sans démonter la roue.
-            </li>
-            <li>
-              Si aucun signe inquiétant ne s’y oppose, demande au vendeur
-              d’allumer la roue et vérifie les commandes, les feux et les
-              éventuelles alertes.
-            </li>
-          </ul>
-          <p className="mb-3 mt-3">
-            Dans mon expérience, après environ{' '}
-            <strong className="text-brown-800 dark:text-brown-200">
-              quatre ans
-            </strong>
-            , les plastiques peuvent avoir vieilli ou subi des chocs. Ce n’est
-            pas une limite&nbsp;: regarde l’état réel de la roue.
-          </p>
-          <div className="rounded-xl border-l-4 border-brown-500 bg-brown-50 p-4 dark:border-brown-400 dark:bg-brown-950/50">
-            <p className="m-0">
-              <strong className="text-brown-800 dark:text-brown-200">
-                Quand il y a un doute, il n’y a plus de doute.
-              </strong>{' '}
-              Si le vendeur n’est pas clair sur les réparations ou l’état de la
-              roue et qu’un point inquiétant reste sans réponse, passe ton tour.
-            </p>
-          </div>
-          <p className="mb-0 mt-3">
-            Pour approfondir&nbsp;:{' '}
-            <Link
-              href="/guide-utile-gyroroue#guide-pneu-titre"
-              className="link-style font-semibold"
-            >
-              le pneu
-            </Link>{' '}
-            et la{' '}
-            <Link
-              href="/guide-utile-gyroroue#guide-suspension-titre"
-              className="link-style font-semibold"
-            >
-              suspension
-            </Link>
-            .
-          </p>
         </section>
 
+        {/*-----------------------------------------*/}
         <section id="essai" className={sectionClassName}>
           <h3 className="mb-3 text-xl font-bold text-brown-800 dark:text-brown-300 sm:text-2xl">
             🛡️ L&apos;essai : vérifier le fonctionnement
@@ -398,6 +429,7 @@ export default function GuideOccasion() {
           </ul>
         </section>
 
+        {/*-----------------------------------------*/}
         <section id="vente" className={sectionClassName}>
           <h3 className="mb-3 text-xl font-bold text-brown-800 dark:text-brown-300 sm:text-2xl">
             📝 Le paiement et la vente
@@ -548,11 +580,6 @@ export default function GuideOccasion() {
         </section>
       </div>
 
-      <p className="mb-2 mt-0">
-        Une bonne occasion n’est pas seulement une roue à bon prix. C’est une
-        roue adaptée à ton usage, dont tu comprends l’état et les frais
-        possibles.
-      </p>
       <p className="mt-4 text-xs text-gray-500 dark:text-gray-300">
         rédigé par{' '}
         <Link

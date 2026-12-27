@@ -41,24 +41,26 @@ export default function AchatNeuf() {
             de petites structures
           </strong>
           , avec des moyens et un savoir-faire en réparation très variables.
-        </p>
-        <p className="mb-0">
-          Les avis clients donnent une tendance mais ne sont pas une garantie
-          (les mauvaises expériences peuvent arriver, même dans les magasins
-          réputés).
           <br />
           Une boutique physique n&apos;est pas systématiquement toujours
           synonyme de{' '}
           <strong className="text-brown-900 dark:text-brown-200">
             SAV sérieux
           </strong>{' '}
-          ou de qualité de service. Le service comme l&apos;expertise ont un
-          prix&nbsp;:{' '}
+          ou de qualité de service.
+        </p>
+        <p className="mb-0">
+          Les avis clients donnent une tendance mais ne sont pas une garantie
+          (les mauvaises expériences peuvent arriver, même dans les magasins
+          réputés).
+          <br />
+          Le service comme l&apos;expertise ont un prix&nbsp;:{' '}
           <strong className="text-brown-900 dark:text-brown-200">
             on ne peut pas tout attendre gratuitement
           </strong>
           &nbsp;!
         </p>
+
         {/* Le message clé */}
         <div className="rounded-xl border-l-4 border-amber-500 bg-amber-50 p-4 dark:border-amber-400 dark:bg-amber-950">
           <p className="mb-0">
@@ -91,7 +93,8 @@ export default function AchatNeuf() {
             véhicule du quotidien
           </strong>
           , non&nbsp;: il te faut un vendeur réactif.
-          <br />
+        </p>
+        <p>
           Aussi, garde à l&apos;esprit que certaines boutiques (que ce soit en
           ligne ou physiques) sont principalement des points de vente, pas des
           ateliers de réparation spécialisés. Ce n&apos;est pas un problème en
@@ -119,6 +122,24 @@ export default function AchatNeuf() {
         </Link>
       </div>
 
+      <p className="mb-0 mt-3">
+        La question à poser avant d&apos;acheter&nbsp;:{' '}
+        <strong className="text-brown-900 dark:text-brown-200">
+          qui répare, où, dans quels délais et à quels frais&nbsp;? Les pièces
+          sont-elles disponibles, et pour combien de temps&nbsp;?
+        </strong>{' '}
+        Le vendeur est tenu de te le dire (
+        <Link
+          href="https://www.legifrance.gouv.fr/cLink/article_lc/LEGIARTI000043523208/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-brown-900 dark:text-brown-200 link-style"
+        >
+          art.&nbsp;L111-4 du Code de la consommation
+        </Link>
+        ).
+      </p>
+
       <div className="my-4 rounded-2xl bg-white p-4 shadow-sm dark:bg-slate-900 sm:p-6">
         <h3 className="mb-3 text-xl font-bold text-brown-900 dark:text-brown-300">
           🛠️ La garantie
@@ -132,32 +153,78 @@ export default function AchatNeuf() {
             rel="noopener noreferrer"
             className="link-style font-semibold"
           >
-            garantie légale de conformité (pièces et main-d&apos;œuvre)
+            garantie légale de conformité
           </Link>{' '}
-          s&apos;applique à tous les vendeurs professionnels. Pour un achat à
-          l&apos;étranger, vérifie les règles applicables.{' '}
-        </p>
-        {/* Le message clé */}
-        <div className="rounded-xl border-l-4 border-amber-500 bg-amber-50 p-4 dark:border-amber-400 dark:bg-amber-950">
-          <p className="mb-0">
-            Méfie-toi des offres trop belles pour être vraies&nbsp;!
-          </p>
-        </div>
-        <p className="my-3">
-          La question à poser avant d&apos;acheter&nbsp;:{' '}
+          couvre{' '}
           <strong className="text-brown-900 dark:text-brown-200">
-            qui répare, où, dans quels délais et à quels frais&nbsp;?
-          </strong>
-        </p>
-        <p className="">
-          Une garantie commerciale peut prévoir d&apos;autres durées, notamment
-          pour la batterie (généralement prises en charge que pendant quelques
-          mois), mais elle ne remplace pas la garantie légale. Renseigne-toi sur
-          ce qui est prévu pour les pièces d&apos;usure (
+            toute la roue pendant 2&nbsp;ans, batterie comprise
+          </strong>{' '}
+          (art. <span className="whitespace-nowrap">L217-3</span>&nbsp;du Code
+          de la consommation). C&apos;est{' '}
           <strong className="text-brown-900 dark:text-brown-200">
-            batterie, pneu, chambre à air, pédales)
+            le vendeur qui la doit, pas la marque
           </strong>
-          , et les dégâts causés par la pluie ou une chute.
+          &nbsp;: c&apos;est vers lui que tu te tournes, même s&apos;il passe
+          ensuite par l&apos;importateur ou le fabricant. Pour un achat à
+          l&apos;étranger, vérifie les règles applicables.
+        </p>
+        <ul className="mb-3 ml-4 list-disc space-y-1 pl-4">
+          <li>
+            <strong className="text-brown-900 dark:text-brown-200">
+              Une panne dans les 2&nbsp;ans&nbsp;?
+            </strong>{' '}
+            Le vendeur doit la prendre en charge sans te demander de preuve.
+            Pour refuser, c&apos;est à lui de prouver que tu y es pour quelque
+            chose&nbsp;: une chute, de l&apos;eau… (art.{' '}
+            <span className="whitespace-nowrap">L217-7</span>).
+          </li>
+          <li>
+            <strong className="text-brown-900 dark:text-brown-200">
+              Réparation gratuite, transport compris
+            </strong>
+            , en 30&nbsp;jours maximum (art.{' '}
+            <span className="whitespace-nowrap">L217-10</span> et{' '}
+            <span className="whitespace-nowrap">L217-11</span>). Une roue
+            réparée sous garantie gagne 6&nbsp;mois de garantie (art.{' '}
+            <span className="whitespace-nowrap">L217-13</span>).
+          </li>
+          <li>
+            <strong className="text-brown-900 dark:text-brown-200">
+              Garantie de la marque
+            </strong>{' '}
+            (souvent quelques mois pour la batterie)&nbsp;: elle s&apos;ajoute à
+            la garantie légale, elle ne la remplace pas (art.{' '}
+            <span className="whitespace-nowrap">L217-21</span>).
+          </li>
+          <li>
+            <strong className="text-brown-900 dark:text-brown-200">
+              Pas couverts
+            </strong>
+            &nbsp;: l&apos;usure normale (pneu, chambre à air, pédales), les
+            dégâts d&apos;une chute ou de l&apos;eau, une batterie laissée des
+            mois sans recharge, une roue débridée ou modifiée.
+          </li>
+          <li>
+            <strong className="text-brown-900 dark:text-brown-200">
+              Le jour où tu en as besoin
+            </strong>
+            &nbsp;: garde ta facture, filme la panne (alertes, numéro de série,
+            kilométrage dans l&apos;appli) et contacte le vendeur avant
+            d&apos;ouvrir la roue. S&apos;il fait la sourde oreille, vois le mot
+            «&nbsp;Médiateur&nbsp;» dans{' '}
+            <Link href="/le-petit-dico-bonheur" className="link-style">
+              Le P&apos;tit Dico du Bonheur
+            </Link>
+            .
+          </li>
+        </ul>
+      </div>
+
+      {/*-------------------------------------------*/}
+      {/* Le message clé */}
+      <div className="rounded-xl border-l-4 border-amber-500 bg-amber-50 p-4 dark:border-amber-400 dark:bg-amber-950">
+        <p className="mb-0">
+          Méfie-toi des offres trop belles pour être vraies&nbsp;!
         </p>
       </div>
 
@@ -169,24 +236,56 @@ export default function AchatNeuf() {
             🏪 En magasin physique
           </h3>
           <p className="mb-3">
-            Un magasin physique peut te conseiller (
+            Un magasin peut te conseiller (
             <i>
               encore faut-il que ses conseils soient adaptés et pas simplement
               ce que tu as envie d&apos;entendre
             </i>
             ) et parfois te proposer un essai.
-          </p>
-          <p className="mb-0">
-            À vérifier avant d&apos;acheter&nbsp;: demande{' '}
+            <br />
+            Mais{' '}
             <strong className="text-brown-900 dark:text-brown-200">
-              qui effectue les réparations
-            </strong>{' '}
-            et comment elles sont prises en charge. Renseigne-toi aussi sur les{' '}
-            <strong className="text-brown-900 dark:text-brown-200">
-              pièces disponibles
-            </strong>{' '}
-            en stock (carte mère, batteries, etc.) et les délais habituels.
+              une vitrine ne garantit rien
+            </strong>
+            &nbsp;: certaines boutiques vendent des roues sans savoir les
+            réparer, et font traîner les choses dès le premier souci.
           </p>
+          <p className="mb-2">À vérifier avant d&apos;acheter&nbsp;:</p>
+          <ul className="mb-3 ml-4 list-disc space-y-1 pl-4">
+            <li>
+              <strong className="text-brown-900 dark:text-brown-200">
+                Qui répare
+              </strong>
+              &nbsp;: sur place, ou la roue part-elle chez
+              l&apos;importateur&nbsp;?
+            </li>
+            <li>
+              <strong className="text-brown-900 dark:text-brown-200">
+                Les pièces en stock
+              </strong>{' '}
+              (pneu, carte mère, batterie) et les délais habituels.
+            </li>
+            <li>
+              <strong className="text-brown-900 dark:text-brown-200">
+                Teste le vendeur
+              </strong>
+              &nbsp;: un bon conseiller pose des questions (ton usage, ton
+              expérience, tes attentes, ton poids, ton trajet, et où tu ranges
+              la roue) et te parle aussi des limites du modèle. Un vendeur de
+              tapis te pousse la plus chère, ou celle qu&apos;il a en stock.
+            </li>
+          </ul>
+          <div className="rounded-xl border-l-4 border-amber-500 bg-amber-50 p-4 dark:border-amber-400 dark:bg-amber-950">
+            <p className="mb-0">
+              ⚠️ Un magasin doit la garantie légale comme n&apos;importe quel
+              vendeur&nbsp;: «&nbsp;voyez avec la marque&nbsp;» n&apos;est pas
+              une réponse. Et en magasin, il n&apos;y a{' '}
+              <strong className="text-brown-900 dark:text-brown-200">
+                pas de délai de rétractation
+              </strong>
+              .
+            </p>
+          </div>
         </section>
 
         <section className="rounded-2xl bg-white p-4 shadow-sm dark:bg-slate-900 sm:p-6">
@@ -195,7 +294,7 @@ export default function AchatNeuf() {
           </h3>
           <p className="mb-3">
             C&apos;est pratique et généralement moins cher, mais privilégie une
-            boutique reconnue&nbsp;:{' '}
+            boutique reconnue. Moi, c&apos;est{' '}
             <strong className="text-brown-900 dark:text-brown-200">
               <Link
                 href="/codes-promo"
@@ -203,28 +302,65 @@ export default function AchatNeuf() {
                 rel="noopener noreferrer"
                 className="link-style"
               >
-                moi c&apos;est MyEWheel les yeux fermés
+                MyEWheel les yeux fermés
               </Link>
-            </strong>
-            &nbsp;!
+            </strong>{' '}
+            (du stock, des pièces, des techniciens, et des envois partout en
+            France)&nbsp;!
           </p>
+          <p className="mb-2">À vérifier avant d&apos;acheter&nbsp;:</p>
+          <ul className="mb-3 ml-4 list-disc space-y-1 pl-4">
+            <li>
+              <strong className="text-brown-900 dark:text-brown-200">
+                Qui vend réellement
+              </strong>
+              &nbsp;: Boulanger, Darty, Fnac, etc. sont des généralistes qui
+              vendent de nombreux produits, mais pas des spécialistes de la
+              gyroroue. Sur les marketplaces (comme Amazon, Cdiscount ou
+              AliExpres), c&apos;est souvent une boutique tierce dont il faut
+              vérifier la réputation
+            </li>
+            <li>
+              <strong className="text-brown-900 dark:text-brown-200">
+                Comment le joindre après la vente
+              </strong>
+              : un vendeur introuvable, c&apos;est une garantie qu&apos;on ne
+              peut pas faire jouer.
+            </li>
+            <li>
+              <strong className="text-brown-900 dark:text-brown-200">
+                Les frais de retour en SAV
+              </strong>
+              &nbsp;: une roue de 30&nbsp;kg avec sa batterie lithium ne
+              s&apos;expédie pas comme un colis ordinaire.
+            </li>
+            <li>
+              <strong className="text-brown-900 dark:text-brown-200">
+                Précommande ou rupture de stock
+              </strong>
+              &nbsp;: sans date de livraison annoncée, le vendeur doit livrer
+              sous 30&nbsp;jours (art.{' '}
+              <span className="whitespace-nowrap">L216-1</span>).
+            </li>
+          </ul>
+          <div className="mb-3 rounded-xl border-l-4 border-emerald-500 bg-emerald-50 p-4 dark:border-emerald-400 dark:bg-emerald-950">
+            <p className="mb-0">
+              ✅ Tu as{' '}
+              <strong className="text-brown-900 dark:text-brown-200">
+                14&nbsp;jours après la réception pour changer d&apos;avis
+              </strong>{' '}
+              (art. <span className="whitespace-nowrap">L221-18</span>
+              ). Préviens le vendeur par écrit. Le retour est à ta charge, sauf
+              mention contraire.
+            </p>
+          </div>
+
           <p className="mb-0">
-            À vérifier avant d&apos;acheter&nbsp;: qui vend réellement, où se
-            trouve le vendeur (les mentions légales doivent l&apos;indiquer) et{' '}
-            <strong className="text-brown-900 dark:text-brown-200">
-              comment le joindre après la vente
-            </strong>
+            À la livraison, vérifie le carton avant de signer&nbsp;:{' '}
+            <Link href="/debuter-gyroroue#deballage" className="link-style">
+              voir le premier déballage
+            </Link>
             .
-          </p>
-          <p className="mb-0">
-            Amazon, Boulanger, Cdiscount, Darty, Fnac, etc. sont des
-            généralistes qui vendent de nombreux produits, mais pas des
-            spécialistes de la gyroroue.
-          </p>
-          <p className="mb-0">
-            Sur une marketplace comme AliExpress, regarde l&apos;ancienneté et
-            les avis de la boutique&nbsp;: si elle ferme, le SAV devient
-            compliqué.
           </p>
         </section>
       </div>
@@ -264,6 +400,79 @@ export default function AchatNeuf() {
           qui pourra intervenir et à quel coût, et suis les instructions du SAV
           avant toute intervention. Les pièces peuvent être difficiles à trouver
           ailleurs.
+        </p>
+        <p className="mb-3">
+          Attention aux noms&nbsp;: un site «&nbsp;Marque France&nbsp;» ou
+          «&nbsp;Marque Europe&nbsp;» n&apos;est pas forcément le fabricant.
+          C&apos;est souvent un importateur ou un revendeur qui reprend le nom
+          de la marque. Pour savoir à qui tu achètes vraiment, regarde les{' '}
+          <strong className="text-brown-900 dark:text-brown-200">
+            mentions légales
+          </strong>{' '}
+          (raison sociale, adresse, SIRET) et, quand elle existe, la liste des
+          revendeurs officiels sur le site du fabricant.
+        </p>
+        <p className="mb-3">
+          Rares sont les fabricants qui vendent directement aux particuliers à
+          l&apos;international. Begode est l&apos;exception&nbsp;: il expédie
+          depuis ses entrepôts en Europe et aux États-Unis, parfois depuis la
+          Chine. Ce mode de distribution est{' '}
+          <strong className="text-brown-900 dark:text-brown-200">
+            atypique et loin d&apos;être simple pour le grand public
+          </strong>
+          . Le prix est attractif, mais tu achètes à une société chinoise, selon
+          ses conditions&nbsp;:
+        </p>
+        <ul className="mb-3 ml-4 list-disc space-y-1 pl-4">
+          <li>
+            <strong className="text-brown-900 dark:text-brown-200">
+              Le prix livré
+            </strong>
+            &nbsp;: frais de port, et taxes à l&apos;import si la roue part de
+            Chine.
+          </li>
+          <li>
+            <Link
+              href="https://www.begode.com/blogs/news/warranty"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link-style font-semibold"
+            >
+              La garantie Begode
+            </Link>
+            &nbsp;: 12 mois pour le moteur, la batterie, la carte mère,
+            l&apos;écran et le chargeur&nbsp;; 6 mois pour la suspension et
+            l&apos;éclairage&nbsp;; 3 mois pour les pneus, pédales, coques,
+            roulements et power pads. Les dégâts dus à l&apos;eau sont exclus.
+          </li>
+          <li>
+            <strong className="text-brown-900 dark:text-brown-200">
+              Seule la pièce est prise en charge
+            </strong>
+            &nbsp;: le transport, les taxes, le démontage et la
+            main-d&apos;œuvre restent à ta charge.
+          </li>
+          <li>
+            <strong className="text-brown-900 dark:text-brown-200">
+              Rien sans accord
+            </strong>
+            &nbsp;: contacte Begode et attends ses instructions avant
+            d&apos;ouvrir la roue.
+          </li>
+          <li>
+            <strong className="text-brown-900 dark:text-brown-200">
+              Garantie non transmissible
+            </strong>
+            &nbsp;: si tu revends la roue, l&apos;acheteur n&apos;en profite
+            pas.
+          </li>
+        </ul>
+        <p className="mb-3">
+          Concrètement, le SAV se fait à distance, comme sur AliExpress&nbsp;:
+          il faut être prêt à mettre les mains dans la roue (pneu, carte mère…)
+          ou à payer un atelier pour le faire. En théorie, la garantie légale
+          européenne s&apos;applique aussi, mais la faire valoir face à un
+          vendeur basé en Chine est une autre histoire.
         </p>
         <p className="mb-0">
           Kingsong et Inmotion vendent aussi en ligne, mais pas pour la France.
