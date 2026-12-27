@@ -38,7 +38,7 @@ const Entretien = () => {
         ➡️ Les bons réflexes
       </h4>
       <div className="sm:ml-4 md:ml-6">
-        <ul className="compactlist2 mb-4">
+        <ul className="compactlist2 mb-1">
           <li className="text-left">
             <strong className="text-amber-900 dark:text-brown-400">
               Avant chaque trajet&nbsp;:
@@ -56,6 +56,13 @@ const Entretien = () => {
             d&apos;infiltration).
           </li>
         </ul>
+        <p className="mb-4">
+          Une batterie qui perd lentement de l&apos;autonomie, c&apos;est de
+          l&apos;usure normale, pas un défaut de conformité. Une cellule
+          défectueuse, un pack déséquilibré, une batterie qui gonfle ou une
+          perte anormale dès les premiers mois, c&apos;est un défaut qui
+          nécessite une prise en charge par la garantie.
+        </p>
       </div>
 
       {/*------------------------------------*/}
@@ -63,15 +70,15 @@ const Entretien = () => {
         🪫 Préserver la durée de vie de la batterie
       </h4>
       <div className="sm:ml-4 md:ml-6">
-        <p className="mb-0">
+        <p className="mb-1">
           À ce jour, les fabricants utilisent des batteries basées sur la{' '}
           <strong className="text-amber-900 dark:text-brown-400">
             technologie lithium-ion, performante mais sensible
           </strong>{' '}
-          à certaines conditions d&apos;utilisation. <br />
-          Quelques règles d&apos;or&nbsp;:
+          à certaines conditions d&apos;utilisation.
         </p>
-        <ul className="compactlist2 mb-4">
+        <p className="mb-0">Quelques règles d&apos;or&nbsp;:</p>
+        <ul className="compactlist2 mb-1">
           <li className="text-left">
             Évite les températures extrêmes (froid intense ou plein soleil
             prolongé).
@@ -86,6 +93,18 @@ const Entretien = () => {
           <li className="text-left">
             En cas de non-utilisation prolongée, stocke-la idéalement entre 30%
             et 70% de charge.
+          </li>
+          <li className="text-left">
+            Vérifie régulièrement (idéalement chaque mois) son état de charge.
+            Et recharge-la si nécessaire pour éviter une décharge profonde (cf.{' '}
+            <Link
+              href="/le-petit-dico-bonheur"
+              className="underline text-amber-900 dark:text-brown-400
+          hover:text-amber-700 hover:dark:text-brown-300"
+            >
+              Le P&apos;tit Dico du Bonheur
+            </Link>
+            ).
           </li>
         </ul>
       </div>
@@ -189,7 +208,7 @@ const Entretien = () => {
           Fabien.Wheel
         </Link>
         <br />
-        dernière mise à jour : septembre 2026
+        dernière mise à jour : décembre 2026
       </p>
     </>
   )

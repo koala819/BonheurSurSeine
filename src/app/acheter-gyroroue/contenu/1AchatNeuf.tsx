@@ -212,7 +212,7 @@ export default function AchatNeuf() {
             </strong>
             , en 30&nbsp;jours maximum (art.{' '}
             <Link
-              href=" "
+              href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044142554"
               target="_blank"
               rel="noopener noreferrer"
               className="text-brown-900 dark:text-brown-200 link-style whitespace-nowrap"
@@ -221,7 +221,7 @@ export default function AchatNeuf() {
             </Link>{' '}
             et{' '}
             <Link
-              href=" "
+              href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044142610"
               target="_blank"
               rel="noopener noreferrer"
               className="text-brown-900 dark:text-brown-200 link-style whitespace-nowrap"
@@ -245,8 +245,8 @@ export default function AchatNeuf() {
               Garantie de la marque
             </strong>{' '}
             (souvent désignée par garantie commerciale, garantie fabricant,
-            extention de garantie, etc.) &nbsp;: elle s&apos;ajoute à la
-            garantie légale mais ne la remplace pas (art.{' '}
+            extention de garantie, etc.)&nbsp;: elle s&apos;ajoute à la garantie
+            légale mais ne la remplace pas (art.{' '}
             <Link
               href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044142516"
               target="_blank"
@@ -257,29 +257,39 @@ export default function AchatNeuf() {
             </Link>
             ).
           </li>
-          <li>
-            <strong className="text-brown-900 dark:text-brown-200">
-              Pas couverts
-            </strong>
-            &nbsp;: l&apos;usure normale (pneu, chambre à air, pédales), les
-            dégâts d&apos;une chute, une batterie laissée des mois sans
-            recharge, une roue débridée ou modifiée.
-          </li>
+
           <li>
             <strong className="text-brown-900 dark:text-brown-200">
               Le jour où tu en as besoin
             </strong>
             &nbsp;: garde ta facture, filme la panne (numéro de série,
             kilométrage, ou alertes dans l&apos;appli) et contacte le vendeur
-            avant d&apos;ouvrir la roue. S&apos;il fait la sourde oreille, vois
-            le mot «&nbsp;Médiateur&nbsp;» dans{' '}
-            <Link href="/le-petit-dico-bonheur" className="link-style">
-              Le P&apos;tit Dico du Bonheur
-            </Link>
-            .
+            avant d&apos;essayer quoi que ce soit.
+          </li>
+          <li>
+            <strong className="text-brown-900 dark:text-brown-200">
+              Ce qui n&apos;est pas couvert
+            </strong>
+            &nbsp;: l&apos;usure normale (pneu, chambre à air, pédales), les
+            dégâts d&apos;une chute, une batterie laissée des mois sans
+            recharge, une roue débridée ou modifiée.
           </li>
         </ul>
-        <p>Pour un achat à l&apos;étranger, vérifie les règles applicables.</p>
+        <p>
+          Si un vendeur fait la sourde oreille, contacte le{' '}
+          <Link
+            href="https://www.economie.gouv.fr/mediation-conso/vous-etes-un-consommateur"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link-style"
+          >
+            Médiateur de la consommation
+          </Link>{' '}
+          (aide à régler à l&apos;amiable un litige avec un vendeur
+          professionnel).
+          <br />
+          Pour un achat à l&apos;étranger, vérifie les règles applicables.
+        </p>
       </div>
 
       {/*-------------------------------------------*/}
@@ -331,10 +341,10 @@ export default function AchatNeuf() {
               <strong className="text-brown-900 dark:text-brown-200">
                 Teste le vendeur
               </strong>
-              &nbsp;: un bon conseiller pose des questions (ton usage, ton
-              expérience, tes attentes, ton poids, ton trajet, et où tu ranges
-              la roue) et te parle aussi des limites du modèle. Un vendeur de
-              tapis te pousse la plus chère, ou celle qu&apos;il a en stock.
+              &nbsp;: un bon conseiller pose des questions (usage, expérience,
+              trajet, lieux de stockage) et te parle aussi des limites du
+              modèle. Un vendeur de tapis te pousse la plus chère, ou celle
+              qu&apos;il a en stock.
             </li>
             <li>
               <strong className="text-brown-900 dark:text-brown-200">
@@ -342,7 +352,15 @@ export default function AchatNeuf() {
               </strong>
               &nbsp;: sans date de livraison annoncée, le vendeur doit livrer
               sous 30&nbsp;jours (art.{' '}
-              <span className="whitespace-nowrap">L216-1</span>).
+              <Link
+                href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044142498"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-brown-900 dark:text-brown-200 link-style whitespace-nowrap"
+              >
+                L216-1
+              </Link>
+              ).
             </li>
           </ul>
           <div className="rounded-xl border-l-4 border-amber-500 bg-amber-50 p-4 dark:border-amber-400 dark:bg-amber-950">
@@ -431,20 +449,15 @@ export default function AchatNeuf() {
           particuliers à l&apos;international. Un site «&nbsp;Marque
           France&nbsp;» ou «&nbsp;Marque Europe&nbsp;» n&apos;est pas forcément
           le fabricant. Ce sont souvent des importateurs ou des revendeurs qui
-          reprennent le nom de la marque (pas leur représentant officiel). Pour
-          savoir à qui tu achètes vraiment, regarde les{' '}
+          reprennent le nom de la marque (pas leur représentant officiel).
+          <br />
+          Pour savoir à qui tu achètes vraiment, regarde les{' '}
           <strong className="text-brown-900 dark:text-brown-200">
             mentions légales
           </strong>{' '}
-          (raison sociale, adresse, SIRET) et, quand elle existe,{' '}
-          <Link
-            href="/choisir-gyroroue#marques"
-            className="link-style text-brown-900 dark:text-brown-200"
-          >
-            la liste des revendeurs officiels sur le site du fabricant.
-          </Link>
+          (raison sociale, adresse, SIRET).
         </p>
-        <p className="mb-3">
+        <p className="mb-1">
           Begode est l&apos;exception&nbsp;: il expédie depuis leurs entrepôts
           en Europe, aux États-Unis, ou en Chine. Le prix est attractif, mais tu
           achètes à une société chinoise,{' '}
@@ -475,8 +488,25 @@ export default function AchatNeuf() {
           ailleurs.
         </p>
         <p className="mb-0">
-          Les sites Kingsong.com et Inmotionwrold.com vendent en ligne aux USA,
-          mais pas pour la France.
+          Les sites{' '}
+          <Link
+            href="https://kingsong.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link-style"
+          >
+            kingsong.com
+          </Link>{' '}
+          et{' '}
+          <Link
+            href="https://inmotionworld.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link-style"
+          >
+            inmotionworld.com
+          </Link>{' '}
+          vendent en ligne aux USA, mais pas pour la France.
         </p>
       </div>
 

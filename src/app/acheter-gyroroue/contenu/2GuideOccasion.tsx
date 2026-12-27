@@ -69,12 +69,14 @@ export default function GuideOccasion() {
           pourras la revendre assez facilement quand tu voudras passer à un
           autre modèle.
         </p>
-        <p className="mb-0">
+        <p className="rounded-xl border-l-4 border-brown-500 bg-white p-4 dark:border-brown-400 dark:bg-brown-950">
           L&apos;écart avec le neuf motive souvent l&apos;achat d&apos;occasion,
           mais cela ne suffit pas à en faire une bonne affaire. Une bonne
-          occasion n&apos;est pas seulement une roue à bon prix. Ce doit être
-          une roue adaptée à ton usage et dont tu connais l&apos;état. Attention
-          à la bonne affaire qui ne te correspondrait pas&nbsp;:{' '}
+          occasion n&apos;est pas seulement une roue à bon prix.
+          <br />
+          Ce doit être une roue adaptée à ton usage et dont tu connais
+          l&apos;état. Attention à la fause bonne affaire qui ne te
+          correspondrait pas&nbsp;:{' '}
           <strong className="text-brown-800 dark:text-brown-200">
             une roue de 40&nbsp;kg ou très puissante n&apos;est pas faite pour
             débuter
@@ -139,7 +141,8 @@ export default function GuideOccasion() {
               insuffisantes&nbsp;?{' '}
               <strong className="text-brown-800 dark:text-brown-200">
                 Passe ton tour.
-              </strong>{' '}
+              </strong>
+              <br />
               Ne perds pas ton temps avec une annonce suspecte&nbsp;: privilégie
               celles qui sont correctement documentées.
             </p>
@@ -152,8 +155,8 @@ export default function GuideOccasion() {
             💬 Les questions à poser
           </h3>
           <p className="mb-3">
-            Avant de vouloir négocier, renseigne-toi auprès du vendeur et pose
-            des questions précises sur la roue&nbsp;:
+            Avant de vouloir négocier, renseigne-toi et pose des questions
+            précises sur la roue&nbsp;:
           </p>
           <ul className="list-outside list-disc space-y-2 pl-5">
             <li>
@@ -225,76 +228,67 @@ export default function GuideOccasion() {
               🟤 Faire le tour de la roue
             </h4>
             <p className="mb-3">
-              Une roue d’occasion a vécu&nbsp;: des traces d’usure ou de
-              frottement sont normales. Cherche avant tout un{' '}
+              Une roue d&apos;occasion a vécu&nbsp;: des traces d&apos;usure ou
+              de frottement sont normales. Cherche avant tout un{' '}
               <strong className="text-brown-800 dark:text-brown-200">
                 point critique pour la fiabilité ou la sécurité
               </strong>
               .
             </p>
-            <ul className="list-outside list-disc space-y-2 pl-5">
+            <ul className="list-outside list-disc space-y-1 pl-5">
               <li>
                 Regarde la{' '}
                 <strong className="text-brown-800 dark:text-brown-200">
                   coque
                 </strong>{' '}
-                (fissures, infiltrations), les pédales et le fonctionnement du
-                trolley. Avec l&apos;accord du vendeur, enlève les powerpads ou
-                les protections amovibles qui pourraient masquer un choc.
+                (fissures, infiltrations), les{' '}
+                <strong className="text-brown-800 dark:text-brown-200">
+                  pédales
+                </strong>{' '}
+                et l&apos;état du{' '}
+                <strong className="text-brown-800 dark:text-brown-200">
+                  trolley
+                </strong>
+                . Avec l&apos;accord du vendeur, enlève les pads ou les
+                protections qui pourraient masquer un choc.
               </li>
               <li>
                 Examine le{' '}
                 <strong className="text-brown-800 dark:text-brown-200">
                   pneu
                 </strong>{' '}
-                (usure, craquelures), la{' '}
-                <strong className="text-brown-800 dark:text-brown-200">
-                  jante
-                </strong>{' '}
-                et le fonctionnement de la suspension. Un pneu à changer
-                n&apos;est pas anodin&nbsp;: il faudra ouvrir la roue pour
-                sortir le moteur. Compte quelques heures de travail ou un
-                passage en atelier.
+                (usure, craquelures) et le fonctionnement de la suspension. Un
+                pneu à changer n&apos;est pas un soucis, mais il faudra prévoir
+                quelques heures de travail.
               </li>
 
               <li>
-                Roue éteinte et soulevée, fais tourner la roue à la main&nbsp;:
-                elle doit tourner librement, sans claquement ni frottement.
+                Roue éteinte et soulevée, vérifie{' '}
+                <strong className="text-brown-800 dark:text-brown-200">
+                  la jante
+                </strong>{' '}
+                et{' '}
+                <strong className="text-brown-800 dark:text-brown-200">
+                  l&apos;axe
+                </strong>{' '}
+                en faisant tourner le moteur à la main&nbsp;: il doit tourner
+                librement, sans claquement ni frottement.
               </li>
               <li>
                 Roue allumée, vérifie les boutons, les feux, et le
-                fonctionnement du Bluetooth. Si aucun signe inquiétant ne
-                s&apos;y oppose, demande au vendeur de réaliser un{' '}
+                fonctionnement du Bluetooth. Demande au vendeur de réaliser un
+                freespin (cf.{' '}
                 <Link href="/le-petit-dico-bonheur" className="link-style">
-                  free spin
+                  le P&apos;tit Dico du Bonheur
                 </Link>
-                .
+                ).
               </li>
 
               <li>
                 Vérifie que le chargeur est prévu pour la roue ou compatible
-                (tension, ampérage, prise). Une prise qui s&apos;adapte ne
-                suffit pas à confirmer la compatibilité.
+                (tension, ampérage, prise).
               </li>
             </ul>
-
-            <p className="mb-0 mt-3">
-              Pour approfondir&nbsp;:{' '}
-              <Link
-                href="/guide-utile-gyroroue#guide-pneu-titre"
-                className="link-style font-semibold"
-              >
-                le pneu
-              </Link>{' '}
-              et la{' '}
-              <Link
-                href="/guide-utile-gyroroue#guide-suspension-titre"
-                className="link-style font-semibold"
-              >
-                suspension
-              </Link>
-              .
-            </p>
           </div>
           <div>
             <h4
@@ -315,37 +309,49 @@ export default function GuideOccasion() {
               et son nombre de cycles de charge comptent (une roue qui a peu
               roulé n&apos;a pas forcément une batterie en bon état).
             </p>
-            <ul className="list-outside list-disc space-y-2 pl-5">
+            <ul className="list-outside list-disc space-y-1 pl-5">
               <li>
                 Demande que la roue soit{' '}
                 <strong className="text-brown-800 dark:text-brown-200">
-                  chargée à 100&nbsp;%
+                  chargée à 100%
                 </strong>{' '}
-                à ton arrivée. Dans l’application, la tension doit être proche
-                de la tension de charge maximale annoncée par le fabricant (par
-                exemple 100,8&nbsp;V).
+                à ton arrivée. Dans l&apos;application, la tension doit être
+                proche de la tension de charge maximale annoncée par le
+                fabricant (par exemple 100,8V).
               </li>
               <li>
                 Une jauge à{' '}
                 <strong className="text-brown-800 dark:text-brown-200">
-                  100&nbsp;% ne garantit pas la pleine santé de la batterie
+                  100% ne garantit pas la pleine santé de la batterie
                 </strong>
-                . Une roue d’occasion peut aussi avoir moins d’autonomie qu’à
-                l’état neuf.
+                .
               </li>
               <li>
-                Si la roue dispose d’un{' '}
-                <Link
-                  href="/le-petit-dico-bonheur"
-                  className="link-style font-semibold"
-                >
-                  Smart BMS
-                </Link>{' '}
-                et d’une application compatible, consulte les informations
-                disponibles sur les cellules ou les packs. Elles peuvent
-                signaler un déséquilibre.
+                Si la roue dispose d&apos;un Smart BMS (cf.{' '}
+                <Link href="/le-petit-dico-bonheur" className="link-style">
+                  le P&apos;tit Dico du Bonheur
+                </Link>
+                ), consulte les informations disponibles sur les cellules ou les
+                packs. Elles peuvent signaler un déséquilibre.
               </li>
             </ul>
+            <p className="mb-0 mt-3">
+              Pour approfondir&nbsp;:{' '}
+              <Link
+                href="/debuter-gyroroue#entretien-recharge"
+                className="link-style font-semibold"
+              >
+                le guide d&apos;entretien
+              </Link>{' '}
+              et{' '}
+              <Link
+                href="/guide-utile-gyroroue#guide-batterie-titre"
+                className="link-style font-semibold"
+              >
+                le guide batterie
+              </Link>
+              .
+            </p>
             <div className="mt-4 rounded-xl border-l-4 border-amber-500 bg-amber-50 p-4 dark:border-amber-400 dark:bg-amber-950">
               <p className="m-0">
                 <strong className="text-brown-800 dark:text-brown-200">
@@ -356,23 +362,6 @@ export default function GuideOccasion() {
                 réponse, passe ton tour.
               </p>
             </div>
-            <p className="mb-0 mt-3">
-              Pour approfondir&nbsp;:{' '}
-              <Link
-                href="/guide-utile-gyroroue#guide-batterie-titre"
-                className="link-style font-semibold"
-              >
-                le guide batterie
-              </Link>{' '}
-              et les{' '}
-              <Link
-                href="/debuter-gyroroue#entretien-recharge"
-                className="link-style font-semibold"
-              >
-                conseils de recharge
-              </Link>
-              .
-            </p>
           </div>
         </section>
 
@@ -387,9 +376,12 @@ export default function GuideOccasion() {
           </p>
           <ul className="list-outside list-disc space-y-2 pl-5">
             <li>
-              Avec l&apos;accord du vendeur, choisis un lieu adapté. Mets-toi
-              d&apos;accord avec lui sur les conditions de l&apos;essai,
-              notamment en cas de chute et son assurance.
+              Avec l&apos;accord du vendeur, choisis{' '}
+              <strong className="text-brown-800 dark:text-brown-200">
+                un lieu adapté.
+              </strong>{' '}
+              Mets-toi d&apos;accord avec lui sur les conditions de
+              l&apos;essai, notamment en cas de chute et son assurance.
             </li>
             <li>
               Sois attentif au comportement de la roue&nbsp;: accélération,
@@ -411,43 +403,22 @@ export default function GuideOccasion() {
             📝 Le paiement et la vente
           </h3>
           <p className="mb-3">
-            Mets-toi d’accord avec le vendeur sur le{' '}
+            Mets-toi d&apos;accord avec le vendeur sur le{' '}
             <strong className="text-brown-800 dark:text-brown-200">
               montant et le moyen de paiement
             </strong>
-            , dans un endroit où vous vous sentez tous les deux en sécurité.
-            Conserve l’annonce et vos échanges.
-          </p>
-          <p className="mb-3">
-            Chez un professionnel, la{' '}
-            <Link
-              href="https://www.service-public.gouv.fr/particuliers/vosdroits/F11094"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="link-style font-semibold"
-            >
-              garantie légale de conformité
-            </Link>{' '}
-            s’applique aussi à l’occasion. La{' '}
-            <Link
-              href="https://www.service-public.gouv.fr/particuliers/vosdroits/F11007"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="link-style font-semibold"
-            >
-              garantie des vices cachés
-            </Link>{' '}
-            peut également s’appliquer entre particuliers, sous conditions.
+            , et faites l&apos;échange dans un lieu où vous vous sentez tous les
+            deux en sécurité. Conserve l&apos;annonce et vos échanges.
           </p>
           <p className="mb-3 mt-3">
-            Avant de rouler, pense à l’
+            Avant de rouler, pense à{' '}
             <Link
               href="/debuter-gyroroue#assurance"
               className="link-style font-semibold"
             >
-              assurance responsabilité civile
+              l&apos;assurance responsabilité civile obligatoire
             </Link>{' '}
-            obligatoire et aux{' '}
+            et aux{' '}
             <Link
               href="/debuter-gyroroue#code"
               className="link-style font-semibold"
@@ -458,10 +429,10 @@ export default function GuideOccasion() {
           </p>
           <div
             id="attestation-vente"
-            className="scroll-mt-24 rounded-xl border-l-4 border-brown-500 bg-brown-50 p-4 dark:border-brown-400 dark:bg-brown-950/50"
+            className="scroll-mt-24 rounded-xl border-l-4 border-brown-500 bg-brown-50 p-4 dark:border-brown-400 dark:bg-brown-950"
           >
             <h3 className="mb-2 flex items-center justify-between gap-3 text-lg font-bold md:text-lg">
-              📄 L’attestation de vente
+              📄 L&apos;attestation de vente
               <Link
                 href="/5.guide/BSS-Exemple - Attestation de vente - lettre de cession.pdf"
                 target="_blank"
