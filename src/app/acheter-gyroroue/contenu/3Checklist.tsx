@@ -19,16 +19,16 @@ const checklist = [
       'Tester les boutons, les feux, le Bluetooth, le free spin',
       'Roue chargée à 100%\u00a0: vérifier la tension de la batterie, consulter le Smart-BMS (si la roue en a un)',
       'Vérifier le chargeur et les accessoires',
-      'Si possible, fais un essai en étant attentif aux bruits',
+      'Si possible, faire un essai en étant attentif aux bruits',
     ],
   },
   {
     titre: '3. Avant de payer et rouler',
     points: [
-      'Faire le point sur les doutes : décider ou passer son tour',
-      'Convenir du montant et du moyen de paiement,',
-      'Compléter 2 attestations de vente',
-      'Souscris à une assurance responsabilité civile avant de rouler',
+      'Faire le point sur les doutes\u00a0: décider ou passer son tour',
+      'Convenir du montant et du moyen de paiement',
+      'Remplir l’attestation de vente en 2 exemplaires',
+      'Souscrire une assurance responsabilité civile avant de rouler',
     ],
   },
 ]
@@ -46,7 +46,7 @@ export default function Checklist() {
         Aide-mémoire des contrôles à effectuer lors de l&apos;achat d&apos;une
         gyroroue.
         <br />
-        Faites l&apos;échange dans un lieu où vous vous sentez tous les deux en
+        Fais l&apos;échange dans un lieu où vous vous sentez tous les deux en
         sécurité.
       </p>
 

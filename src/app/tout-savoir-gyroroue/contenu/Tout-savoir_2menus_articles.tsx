@@ -72,17 +72,17 @@ const guides = [
     href: '/choisir-gyroroue',
     icon: Compass,
     iconStyle:
-      'bg-indigo-100 text-indigo-800 dark:bg-indigo-950/70 dark:text-indigo-300',
-    accent: 'from-indigo-500 to-indigo-700',
-    hoverGlow: 'group-hover:bg-indigo-100/80 dark:group-hover:bg-indigo-700/60',
+      'bg-purple-100 text-purple-800 dark:bg-purple-950/70 dark:text-purple-300',
+    accent: 'from-purple-500 to-purple-700',
+    hoverGlow: 'group-hover:bg-purple-100/80 dark:group-hover:bg-purple-700/60',
     title: 'Bien choisir',
-    titleStyle: 'group-hover:text-indigo-800 dark:group-hover:text-indigo-300',
+    titleStyle: 'group-hover:text-purple-800 dark:group-hover:text-purple-300',
     sstitre: 'Trouver la bonne roue',
     description:
       'Analyse tes besoins et compare les marques pour sélectionner la bonne roue…',
     cta: 'Choisis ta future roue',
     pgmStyle:
-      'hover:bg-indigo-50 hover:text-indigo-800 hover:border-indigo-200 dark:hover:bg-indigo-950 dark:hover:text-indigo-300 dark:hover:border-indigo-800/60',
+      'hover:bg-purple-50 hover:text-purple-800 hover:border-purple-200 dark:hover:bg-purple-950 dark:hover:text-purple-300 dark:hover:border-purple-800/60',
     sections: [
       { label: 'Le marché', href: '/choisir-gyroroue#marche' },
       { label: 'Les marques', href: '/choisir-gyroroue#marques' },
@@ -114,13 +114,19 @@ const guides = [
     sections: [
       { label: 'Acheter neuf', href: '/acheter-gyroroue#acheter-neuf' },
       {
+        label: 'La garantie',
+        href: '/acheter-gyroroue#acheter-neuf-garantie',
+      },
+      {
         label: 'Acheter d’occasion',
         href: '/acheter-gyroroue#acheter-occasion',
       },
       { label: 'L’annonce', href: '/acheter-gyroroue#annonce' },
-      { label: 'Le vendeur', href: '/acheter-gyroroue#vendeur' },
-      { label: 'La roue', href: '/acheter-gyroroue#inspection' },
-      { label: 'La batterie', href: '/acheter-gyroroue#batterie' },
+      {
+        label: 'Les questions à poser',
+        href: '/acheter-gyroroue#questions-a-poser',
+      },
+      { label: 'La roue et la batterie', href: '/acheter-gyroroue#inspection' },
       { label: 'L’essai', href: '/acheter-gyroroue#essai' },
       {
         label: 'Attestation de vente',

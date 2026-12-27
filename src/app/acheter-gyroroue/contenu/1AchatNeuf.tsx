@@ -52,7 +52,7 @@ export default function AchatNeuf() {
           </strong>{' '}
           ou de{' '}
           <strong className="text-brown-900 dark:text-brown-200">
-            qualité de service{' '}
+            qualité de service
           </strong>
           .
           <br />
@@ -149,7 +149,10 @@ export default function AchatNeuf() {
       </p>
 
       {/*----------------------------------------------*/}
-      <div className="my-4 rounded-2xl bg-white p-4 shadow-sm dark:bg-slate-900 sm:p-6">
+      <div
+        id="acheter-neuf-garantie"
+        className="my-4 rounded-2xl bg-white p-4 shadow-sm dark:bg-slate-900 sm:p-6 scroll-mt-24"
+      >
         <h3 className="mb-3 text-xl font-bold text-brown-900 dark:text-brown-300">
           🛠️ La garantie
         </h3>
@@ -162,7 +165,7 @@ export default function AchatNeuf() {
           &nbsp;: la loi ne prévoit pour elle ni exclusion ni délai plus court
           (art.{' '}
           <Link
-            href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044330854"
+            href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044142579"
             target="_blank"
             rel="noopener noreferrer"
             className="text-brown-900 dark:text-brown-200 link-style"
@@ -245,7 +248,7 @@ export default function AchatNeuf() {
               Garantie de la marque
             </strong>{' '}
             (souvent désignée par garantie commerciale, garantie fabricant,
-            extention de garantie, etc.)&nbsp;: elle s&apos;ajoute à la garantie
+            extension de garantie, etc.)&nbsp;: elle s&apos;ajoute à la garantie
             légale mais ne la remplace pas (art.{' '}
             <Link
               href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044142516"
@@ -283,7 +286,7 @@ export default function AchatNeuf() {
             rel="noopener noreferrer"
             className="link-style"
           >
-            Médiateur de la consommation
+            médiateur de la consommation
           </Link>{' '}
           (aide à régler à l&apos;amiable un litige avec un vendeur
           professionnel).
@@ -458,8 +461,8 @@ export default function AchatNeuf() {
           (raison sociale, adresse, SIRET).
         </p>
         <p className="mb-1">
-          Begode est l&apos;exception&nbsp;: il expédie depuis leurs entrepôts
-          en Europe, aux États-Unis, ou en Chine. Le prix est attractif, mais tu
+          Begode est l&apos;exception&nbsp;: il expédie depuis ses entrepôts en
+          Europe, aux États-Unis, ou en Chine. Le prix est attractif, mais tu
           achètes à une société chinoise,{' '}
           <Link
             href="https://www.begode.com/blogs/news/warranty"
@@ -482,9 +485,9 @@ export default function AchatNeuf() {
           <strong className="text-brown-900 dark:text-brown-200">
             SAV se fait à distance
           </strong>{' '}
-          (comme sur AliExpress), sans main d&apos;œuvre (une fois la pièce
-          reçue, à toi de mettre les mains dans la roue), avec des durées
-          variables de garantie. Et les pièces peuvent être difficiles à trouver
+          (comme sur AliExpress), sans main-d&apos;œuvre (une fois la pièce
+          reçue, à toi de mettre les mains dans la roue), avec des durées de
+          garantie variables. Et les pièces peuvent être difficiles à trouver
           ailleurs.
         </p>
         <p className="mb-0">
@@ -506,7 +509,7 @@ export default function AchatNeuf() {
           >
             inmotionworld.com
           </Link>{' '}
-          vendent en ligne aux USA, mais pas pour la France.
+          vendent en ligne aux États-Unis, mais pas pour la France.
         </p>
       </div>
 

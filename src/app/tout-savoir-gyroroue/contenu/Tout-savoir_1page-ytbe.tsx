@@ -3,8 +3,8 @@ import Link from 'next/link'
 export function ToutSavoirPageYtbe() {
   return (
     <div>
-      <section className="mx-auto mt-8 max-w-5xl">
-        <div className="group relative isolate flex flex-col gap-6 overflow-hidden rounded-2xl bg-gradient-to-r from-cyan-700 via-blue-700 to-indigo-800 p-4 text-white shadow-xl shadow-blue-950/20 transition duration-200 hover:-translate-y-[1px] hover:shadow-2xl sm:flex-row sm:items-center sm:justify-between sm:p-8">
+      <section className="mx-auto mt-6 max-w-3xl">
+        <div className="group relative isolate flex flex-col gap-5 overflow-hidden rounded-2xl bg-gradient-to-r from-cyan-700 via-blue-700 to-indigo-800 p-3 text-white shadow-xl shadow-blue-950/20 transition duration-200 hover:-translate-y-[1px] hover:shadow-2xl sm:flex-row sm:items-center sm:justify-between sm:p-8">
           <span
             aria-hidden="true"
             className="absolute -right-16 -top-24 -z-10 h-72 w-72 rounded-full bg-cyan-300/20 blur-3xl transition group-hover:bg-cyan-200/30"
@@ -19,7 +19,7 @@ export function ToutSavoirPageYtbe() {
               href="https://www.youtube.com/@BonheurSurSeine"
               target="_blank"
               rel="noreferrer"
-              className="relative z-10 inline-flex items-center gap-2 rounded-large border border-red-400/40 bg-[#FF0000] px-3 py-1 text-xs font-semibold uppercase tracking-widest text-white shadow-sm shadow-red-950/30 transition hover:bg-[#e00000] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white dark:bg-red-700/90 dark:hover:bg-red-600 dark:border-white/20 dark:text-red-50"
+              className="relative z-10 inline-flex items-center gap-2 rounded-lg border border-red-400/40 bg-[#FF0000] px-3 py-1 text-xs font-semibold uppercase tracking-widest text-white shadow-sm shadow-red-950/30 transition hover:bg-[#e00000] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white dark:bg-red-700/90 dark:hover:bg-red-600 dark:border-white/20 dark:text-red-50"
             >
               <svg
                 aria-hidden="true"
@@ -32,7 +32,7 @@ export function ToutSavoirPageYtbe() {
               La chaîne en vidéo
             </a>
 
-            <h2 className="mt-4 text-2xl font-bold tracking-tight sm:text-3xl">
+            <h2 className="mt-4 mb-2 text-2xl font-bold tracking-tight sm:text-3xl">
               <Link
                 href="/videos-youtube"
                 className="after:absolute after:inset-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
@@ -41,12 +41,12 @@ export function ToutSavoirPageYtbe() {
               </Link>
             </h2>
 
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-blue-50 sm:text-base">
-              Parcours l’historique des vidéos, classées par date, et retrouve
-              facilement un sujet grâce à la recherche.
+            <p className="mt-0 max-w-2xl text-sm leading-relaxed text-blue-50 sm:text-base">
+              Parcours l’historique de la chaîne et retrouve facilement un
+              sujet.
             </p>
 
-            <span className="mt-5 inline-flex items-center gap-2 rounded-lg border border-white/30 bg-white/10 px-4 py-2 text-sm font-semibold text-white transition group-hover:bg-white/20">
+            <span className="mt-4 inline-flex items-center gap-2 rounded-lg border border-white/30 bg-white/10 px-4 py-2 text-sm font-semibold text-white transition group-hover:bg-white/20">
               Explorer les vidéos
               <span
                 aria-hidden="true"

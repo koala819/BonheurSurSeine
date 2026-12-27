@@ -18,7 +18,7 @@ import Link from 'next/link'
 import Quote_Accueil_block_CTA from '@/src/components/molecules/Block_CallToAction'
 import YouTubeSubscribeButton from '@/src/components/molecules/Boutton_abonnement'
 
-import accueil2 from '@/public/BonheurSurSeine_accueil_logo.png'
+import accueil2 from '@/public/BonheurSurSeine_accueil_logo_anim.gif'
 
 export const metadata: Metadata = {
   title: 'Bonheur Sur Seine - Vidéaste et Spécialiste Gyroroues',
@@ -61,8 +61,7 @@ export default async function Page() {
                 >
                   ma chaine YouTube Bonheur sur Seine
                 </Link>
-                , et plein d&apos;autres informations exclusives difficiles à
-                partager sur les réseaux !
+                .
               </p>
             </div>
             {/* Bouton S'abonner YouTube */}

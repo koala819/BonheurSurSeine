@@ -123,9 +123,28 @@ const sections = [
     items: [
       { label: '🛒 Acheter neuf', href: '/acheter-gyroroue#acheter-neuf' },
       {
+        label: '🛒 Acheter neuf - la garantie',
+        href: '/acheter-gyroroue#acheter-neuf-garantie',
+      },
+      {
         label: '🔎 Acheter d’occasion',
         href: '/acheter-gyroroue#acheter-occasion',
       },
+      { label: '🔎 Occasion - l’annonce', href: '/acheter-gyroroue#annonce' },
+      {
+        label: '🔎 Occasion - les questions à poser',
+        href: '/acheter-gyroroue#questions-a-poser',
+      },
+      {
+        label: '🔎 Occasion - inspecter la roue',
+        href: '/acheter-gyroroue#inspection',
+      },
+      {
+        label: '🔎 Occasion - la batterie',
+        href: '/acheter-gyroroue#batterie',
+      },
+      { label: '🔎 Occasion - l’essai', href: '/acheter-gyroroue#essai' },
+      { label: '🔎 Occasion - la vente', href: '/acheter-gyroroue#vente' },
       {
         label: '📄 Attestation de vente',
         href: '/acheter-gyroroue#attestation-vente',

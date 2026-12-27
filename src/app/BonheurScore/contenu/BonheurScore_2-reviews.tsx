@@ -349,7 +349,7 @@ export function BonheurScore2({
       {/*                          LES MODELES                                   */}
       {/**************************************************************************/}
       {filteredGyroroues.length ? (
-        <div className="space-y-2">
+        <div className="space-y-4">
           {filteredGyroroues.map((gyroroue, index) => {
             const criteria = [
               {
@@ -457,8 +457,8 @@ export function BonheurScore2({
                     </div>
                   </aside>
                   {/**************************************************************************/}
-                  <div className="mx-auto flex w-full min-w-0 max-w-3xl flex-col justify-center gap-2 px-1 sm:px-0 md:px-0 lg:px-6">
-                    <div className="flex items-stretch gap-2">
+                  <div className="mx-auto flex w-full min-w-0 max-w-3xl flex-col justify-center gap-2 px-1 sm:px-0 md:px-0 lg:px-4">
+                    <div className="flex items-stretch gap-2 md:gap-x-4 lg:gap-x-6">
                       <div className="relative flex min-h-12 min-w-0 flex-1 flex-col justify-center gap-2 rounded-xl border border-cyan-200 bg-cyan-50 px-2 py-2 dark:border-slate-700 dark:bg-slate-800">
                         <div className="flex items-center justify-between gap-2">
                           <span className="text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-300 sm:text-sm">
@@ -500,7 +500,7 @@ export function BonheurScore2({
                       {/**************************************************************************/}
                       <div className="flex shrink-0 items-center justify-center">
                         <Link
-                          className="relative z-10 inline-flex min-h-[45px] items-center justify-center gap-2 rounded-xl border border-red-400/40 bg-[#f00000] px-2 py-0 text-xs font-semibold uppercase tracking-widest text-white shadow-sm shadow-red-950/30 transition hover:bg-[#e00000] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-700 dark:border-white/20 dark:bg-red-700/90 dark:text-red-50 dark:hover:bg-red-600"
+                          className="relative z-10 inline-flex min-h-[45px] items-center justify-center gap-2 rounded-xl border border-red-400/40 bg-[#f00000] px-2 py-0 text-xs font-semibold uppercase tracking-widest text-white shadow-sm shadow-red-950/30 transition hover:bg-[#e00000] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-700 dark:border-white/20 dark:bg-red-700 dark:text-red-50 dark:hover:bg-red-600"
                           href={
                             gyroroue.data.lien_video_youtube?.url ||
                             'https://dix31.com'
@@ -523,8 +523,8 @@ export function BonheurScore2({
                       </div>
                     </div>
                     {/**************************************************************************/}
-                    <div className="flex flex-1 items-center rounded-xl border border-slate-300 bg-slate-100 p-2 dark:border-slate-700 dark:bg-slate-800">
-                      <div className="mx-auto grid w-full max-w-xl grid-cols-3 items-center gap-2">
+                    <div className="mx-auto flex w-full max-w-xl flex-1 items-center rounded-xl border border-slate-300 bg-slate-100 p-2 dark:border-slate-700 dark:bg-slate-800">
+                      <div className="grid w-full grid-cols-3 items-center gap-2">
                         {criteria.map((criterion) => (
                           <Tooltip
                             key={criterion.label}

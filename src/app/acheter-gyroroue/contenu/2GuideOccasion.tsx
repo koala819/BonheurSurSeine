@@ -14,7 +14,11 @@ import vente from '@/public/5.guide/Vente_occasion_bleu.jpeg'
 
 const etapes = [
   { href: '#annonce', titre: 'L’annonce', icon: Search },
-  { href: '#vendeur', titre: 'Le vendeur', icon: MessageCircleQuestion },
+  {
+    href: '#questions-a-poser',
+    titre: 'Les questions',
+    icon: MessageCircleQuestion,
+  },
   { href: '#inspection', titre: 'La roue', icon: Wrench },
   { href: '#essai', titre: 'L’essai', icon: ShieldAlert },
   { href: '#vente', titre: 'La vente', icon: FileCheck2 },
@@ -55,7 +59,8 @@ export default function GuideOccasion() {
           </strong>
         </p>
         <p className="mb-0">
-          Acheter en occasion est donc un excellent moyen de découvrir la roue{' '}
+          Acheter d&apos;occasion est donc un excellent moyen de découvrir la
+          roue{' '}
           <strong className="text-brown-900 dark:text-brown-200">
             à moindres frais.
           </strong>
@@ -75,7 +80,7 @@ export default function GuideOccasion() {
           occasion n&apos;est pas seulement une roue à bon prix.
           <br />
           Ce doit être une roue adaptée à ton usage et dont tu connais
-          l&apos;état. Attention à la fause bonne affaire qui ne te
+          l&apos;état. Attention à la fausse bonne affaire qui ne te
           correspondrait pas&nbsp;:{' '}
           <strong className="text-brown-800 dark:text-brown-200">
             une roue de 40&nbsp;kg ou très puissante n&apos;est pas faite pour
@@ -150,7 +155,7 @@ export default function GuideOccasion() {
         </section>
 
         {/*-----------------------------------------*/}
-        <section id="vendeur" className={sectionClassName}>
+        <section id="questions-a-poser" className={sectionClassName}>
           <h3 className="mb-3 text-xl font-bold text-brown-800 dark:text-brown-100 sm:text-2xl">
             💬 Les questions à poser
           </h3>
@@ -190,8 +195,8 @@ export default function GuideOccasion() {
               <strong className="text-brown-800 dark:text-brown-200">
                 La vente&nbsp;:
               </strong>{' '}
-              Ce qui est fourni avec la roue&nbsp;? chargeur, accessoires,
-              manuel, carton de transport, etc.
+              qu&apos;est-ce qui est fourni avec la roue (chargeur, accessoires,
+              manuel, carton de transport…)&nbsp;?
             </li>
           </ul>
           <div className="mt-3 rounded-xl border-l-4 border-amber-500 bg-amber-50 p-4 dark:border-amber-400 dark:bg-amber-950">
@@ -258,7 +263,7 @@ export default function GuideOccasion() {
                   pneu
                 </strong>{' '}
                 (usure, craquelures) et le fonctionnement de la suspension. Un
-                pneu à changer n&apos;est pas un soucis, mais il faudra prévoir
+                pneu à changer n&apos;est pas un souci, mais il faudra prévoir
                 quelques heures de travail.
               </li>
 
@@ -277,7 +282,7 @@ export default function GuideOccasion() {
               <li>
                 Roue allumée, vérifie les boutons, les feux, et le
                 fonctionnement du Bluetooth. Demande au vendeur de réaliser un
-                freespin (cf.{' '}
+                free spin (cf.{' '}
                 <Link href="/le-petit-dico-bonheur" className="link-style">
                   le P&apos;tit Dico du Bonheur
                 </Link>

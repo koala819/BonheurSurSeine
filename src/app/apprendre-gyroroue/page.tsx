@@ -40,7 +40,7 @@ const Page = () => {
           </p>
         </div>
         {/* Bloc bleu à droite */}
-        <div className="rounded-lg bg-gradient-to-br from-blue-100 via-sky-100 to-blue-200 p-4 shadow-md transition-[box-shadow,transform] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg motion-reduce:transform-none motion-reduce:transition-none dark:from-slate-900 dark:via-sky-950 dark:to-blue-900 md:ml-2 md:mr-2">
+        <div className="rounded-lg bg-gradient-to-br from-blue-100 via-sky-100 to-blue-200 p-4 shadow-md transition-[box-shadow,transform] duration-200 ease-out hover:shadow-lg motion-reduce:transform-none motion-reduce:transition-none dark:from-slate-900 dark:via-sky-950 dark:to-blue-900 md:ml-2 md:mr-2">
           <h4 className="text-center mt-0 mb-0">
             ❤️ &laquo;&nbsp;Et c&apos;est parti&nbsp;!&nbsp;&raquo;
           </h4>
@@ -82,7 +82,7 @@ const Page = () => {
       <Apprendre />
 
       {/* Bloc de conclusion */}
-      <div className="mt-4 rounded-lg bg-gradient-to-br from-blue-100 via-sky-100 to-blue-200 p-4 shadow-md transition-[box-shadow,transform] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg motion-reduce:transform-none motion-reduce:transition-none dark:from-slate-900 dark:via-sky-950 dark:to-blue-900 md:ml-2 md:mr-2 md:mt-0">
+      <div className="mt-4 rounded-lg bg-gradient-to-br from-blue-100 via-sky-100 to-blue-200 p-4 shadow-md transition-[box-shadow,transform] duration-200 ease-out hover:shadow-lg motion-reduce:transform-none motion-reduce:transition-none dark:from-slate-900 dark:via-sky-950 dark:to-blue-900 md:ml-2 md:mr-2 md:mt-0">
         <h3>
           🥰 Et si tu croises un autre passionné,{' '}
           <strong>n&apos;oublie pas de le saluer&nbsp;!</strong>
