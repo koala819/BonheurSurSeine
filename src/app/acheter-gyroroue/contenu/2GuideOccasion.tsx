@@ -57,12 +57,12 @@ export default function GuideOccasion() {
         <p className="mb-0">
           Acheter en occasion est donc un excellent moyen de découvrir la roue{' '}
           <strong className="text-brown-900 dark:text-brown-200">
-            à moindre frais.
+            à moindres frais.
           </strong>
           <br />
           Et{' '}
           <strong className="text-brown-900 dark:text-brown-200">
-            pour apprendre{' '}
+            pour apprendre
           </strong>
           , l&apos;occasion a du sens&nbsp;: une première roue tombe souvent.
           Une roue d&apos;occasion encaissera ces chutes sans regret et tu
@@ -71,10 +71,10 @@ export default function GuideOccasion() {
         </p>
         <p className="mb-0">
           L&apos;écart avec le neuf motive souvent l&apos;achat d&apos;occasion,
-          mais celane suffit pas à en faire une bonne affaire. Une bonne
+          mais cela ne suffit pas à en faire une bonne affaire. Une bonne
           occasion n&apos;est pas seulement une roue à bon prix. Ce doit être
-          une roue adaptée à ton usage (et dont tu as conscience de son état).
-          Attention à la bonne affaire qui ne te correspondrait pas&nbsp;:{' '}
+          une roue adaptée à ton usage et dont tu connais l&apos;état. Attention
+          à la bonne affaire qui ne te correspondrait pas&nbsp;:{' '}
           <strong className="text-brown-800 dark:text-brown-200">
             une roue de 40&nbsp;kg ou très puissante n&apos;est pas faite pour
             débuter
@@ -98,7 +98,7 @@ export default function GuideOccasion() {
             <a
               key={href}
               href={href}
-              className="flex min-h-12 items-center gap-2 rounded-xl border border-brown-100 bg-white px-3 py-2 font-semibold text-brown-900 shadow-sm hover:border-brown-400 hover:bg-brown-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brown-700 dark:border-brown-900 dark:bg-slate-950/60 dark:text-brown-200 dark:hover:border-brown-400 dark:hover:bg-brown-950 dark:focus-visible:outline-brown-300"
+              className="flex min-h-12 items-center gap-2 rounded-xl border border-brown-100 bg-white px-3 py-2 font-semibold text-brown-900 shadow-sm hover:border-brown-400 hover:bg-brown-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brown-700 dark:border-brown-900 dark:bg-brown-950 dark:text-brown-200 dark:hover:border-brown-400 dark:hover:bg-brown-900 dark:focus-visible:outline-brown-300"
             >
               <Icon aria-hidden="true" size={19} className="shrink-0" />
               {titre}
@@ -110,8 +110,8 @@ export default function GuideOccasion() {
       {/*-----------------------------------------*/}
       <div className="space-y-5 rounded-2xl">
         <section id="annonce" className={sectionClassName}>
-          <h3 className="mb-3 text-xl font-bold text-brown-800 dark:text-brown-300 sm:text-2xl">
-            🔎 L&apos;annonce : une bonne affaire&nbsp;?
+          <h3 className="mb-3 text-xl font-bold text-brown-800 dark:text-brown-100 sm:text-2xl">
+            🔎 L&apos;annonce&nbsp;: une bonne affaire&nbsp;?
           </h3>
           <p className="mb-3">
             Le{' '}
@@ -121,13 +121,13 @@ export default function GuideOccasion() {
             ne dit pas tout&nbsp;: au même prix, deux roues peuvent être très
             différentes, tout comme leur état.
           </p>
-          <p>
+          <p className="mb-3">
             Une roue bien entretenue peut parcourir 15&nbsp;000 ou même
             20&nbsp;000&nbsp;km, mais le kilométrage ne dit pas tout. Avec le
             temps, les plastiques vieillissent et se fragilisent, et à partir de
             10&nbsp;000&nbsp;km, la batterie (dont l&apos;état dépend aussi de
-            l&apos;usage et du stockage) commence souvent à fatiguer et
-            l&apos;autonomie aura diminué.
+            l&apos;usage et du stockage) commence souvent à fatiguer
+            (l&apos;autonomie aura diminué).
             <br />
             Si c&apos;est pour apprendre, ce n&apos;est pas un problème. Mais si
             la batterie est défectueuse ou que le vendeur ne fournit pas le
@@ -148,7 +148,7 @@ export default function GuideOccasion() {
 
         {/*-----------------------------------------*/}
         <section id="vendeur" className={sectionClassName}>
-          <h3 className="mb-3 text-xl font-bold text-brown-800 dark:text-brown-300 sm:text-2xl">
+          <h3 className="mb-3 text-xl font-bold text-brown-800 dark:text-brown-100 sm:text-2xl">
             💬 Les questions à poser
           </h3>
           <p className="mb-3">
@@ -208,9 +208,9 @@ export default function GuideOccasion() {
         </section>
 
         {/*-----------------------------------------*/}
-        <section id="inspection-et-batterie" className={sectionClassName}>
-          <h3 className="mb-3 text-xl font-bold text-brown-800 dark:text-brown-300 sm:text-2xl">
-            🛞 Sur place : inspecter la roue
+        <section id="inspection" className={sectionClassName}>
+          <h3 className="mb-3 text-xl font-bold text-brown-800 dark:text-brown-100 sm:text-2xl">
+            🛞 Sur place&nbsp;: inspecter la roue
           </h3>
           <p className="mb-3">
             Comme pour une voiture d&apos;occasion, il est important de vérifier
@@ -239,8 +239,8 @@ export default function GuideOccasion() {
                   coque
                 </strong>{' '}
                 (fissures, infiltrations), les pédales et le fonctionnement du
-                trolley. Avec l&apos;accord du vendeur, enlève les powers pads
-                ou les protections amovibles qui pourraient masquer un choc.
+                trolley. Avec l&apos;accord du vendeur, enlève les powerpads ou
+                les protections amovibles qui pourraient masquer un choc.
               </li>
               <li>
                 Examine le{' '}
@@ -262,9 +262,13 @@ export default function GuideOccasion() {
                 elle doit tourner librement, sans claquement ni frottement.
               </li>
               <li>
-                Roue allumée, vérifie les bouttons, les feux, et le
-                fonctionnement du bluethooth. Si aucun signe inquiétant ne
-                s&apos;y oppose, demande au vendeur de réaliser un freespin.
+                Roue allumée, vérifie les boutons, les feux, et le
+                fonctionnement du Bluetooth. Si aucun signe inquiétant ne
+                s&apos;y oppose, demande au vendeur de réaliser un{' '}
+                <Link href="/le-petit-dico-bonheur" className="link-style">
+                  free spin
+                </Link>
+                .
               </li>
 
               <li>
@@ -293,7 +297,10 @@ export default function GuideOccasion() {
             </p>
           </div>
           <div>
-            <h4 className="mb-3 mt-5 text-lg font-bold text-brown-800 dark:text-white">
+            <h4
+              id="batterie"
+              className="mb-3 mt-5 scroll-mt-24 text-lg font-bold text-brown-800 dark:text-white"
+            >
               🟤 La batterie
             </h4>
             <p className="mb-3">
@@ -305,8 +312,8 @@ export default function GuideOccasion() {
               <strong className="text-brown-800 dark:text-brown-200">
                 stockage
               </strong>{' '}
-              et son nombre de charge comptent (une roue qui a peu roulé
-              n&apos;a pas forcément une batterie en bon état).
+              et son nombre de cycles de charge comptent (une roue qui a peu
+              roulé n&apos;a pas forcément une batterie en bon état).
             </p>
             <ul className="list-outside list-disc space-y-2 pl-5">
               <li>
@@ -328,9 +335,12 @@ export default function GuideOccasion() {
               </li>
               <li>
                 Si la roue dispose d’un{' '}
-                <strong className="text-brown-800 dark:text-brown-200">
+                <Link
+                  href="/le-petit-dico-bonheur"
+                  className="link-style font-semibold"
+                >
                   Smart BMS
-                </strong>{' '}
+                </Link>{' '}
                 et d’une application compatible, consulte les informations
                 disponibles sur les cellules ou les packs. Elles peuvent
                 signaler un déséquilibre.
@@ -368,8 +378,8 @@ export default function GuideOccasion() {
 
         {/*-----------------------------------------*/}
         <section id="essai" className={sectionClassName}>
-          <h3 className="mb-3 text-xl font-bold text-brown-800 dark:text-brown-300 sm:text-2xl">
-            🛡️ L&apos;essai : vérifier le fonctionnement
+          <h3 className="mb-3 text-xl font-bold text-brown-800 dark:text-brown-100 sm:text-2xl">
+            🛡️ L&apos;essai&nbsp;: vérifier le fonctionnement
           </h3>
           <p className="mb-3">
             Un court essai peut aider à détecter rapidement une anomalie&nbsp;:
@@ -383,7 +393,7 @@ export default function GuideOccasion() {
             </li>
             <li>
               Sois attentif au comportement de la roue&nbsp;: accélération,
-              freinage, suspespension, et éventuels frottements ou clics.
+              freinage, suspension, et éventuels frottements ou clics.
             </li>
             <li>
               <strong className="text-brown-800 dark:text-brown-200">
@@ -397,7 +407,7 @@ export default function GuideOccasion() {
 
         {/*-----------------------------------------*/}
         <section id="vente" className={sectionClassName}>
-          <h3 className="mb-3 text-xl font-bold text-brown-800 dark:text-brown-300 sm:text-2xl">
+          <h3 className="mb-3 text-xl font-bold text-brown-800 dark:text-brown-100 sm:text-2xl">
             📝 Le paiement et la vente
           </h3>
           <p className="mb-3">
