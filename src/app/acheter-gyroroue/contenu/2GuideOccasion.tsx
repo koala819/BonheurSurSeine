@@ -213,17 +213,20 @@ export default function GuideOccasion() {
             🛞 Sur place : inspecter la roue
           </h3>
           <p className="mb-3">
-            Comme pour une voiture d&sapos;occasion, il est important de
-            vérifier l’état général de la roue, en particulier la batterie, qui
+            Comme pour une voiture d&apos;occasion, il est important de vérifier
+            l&apos;état général de la roue, et si possible sa batterie, qui
             représente une part importante de sa valeur.
+            <br />
+            Fais l&apos;inspection dans un endroit où toi et le vendeur vous
+            sentez tous les deux en sécurité.
           </p>
           <div>
-            <h4 className="mb-3 mt-5 text-lg font-bold text-brown-800 dark:text-brown-300">
-              Faire le tour de la roue
+            <h4 className="mb-3 mt-5 text-lg font-bold text-brown-800 dark:text-white">
+              🟤 Faire le tour de la roue
             </h4>
             <p className="mb-3">
               Une roue d’occasion a vécu&nbsp;: des traces d’usure ou de
-              frottement ne sont pas forcément un problème. Cherche surtout un{' '}
+              frottement sont normales. Cherche avant tout un{' '}
               <strong className="text-brown-800 dark:text-brown-200">
                 point critique pour la fiabilité ou la sécurité
               </strong>
@@ -234,56 +237,43 @@ export default function GuideOccasion() {
                 Regarde la{' '}
                 <strong className="text-brown-800 dark:text-brown-200">
                   coque
-                </strong>
-                , les pédales et le trolley&nbsp;: fissures, déformations ou jeu
-                inhabituel méritent d’être éclaircis.
+                </strong>{' '}
+                (fissures, infiltrations), les pédales et le fonctionnement du
+                trolley. Avec l&apos;accord du vendeur, enlève les powers pads
+                ou les protections amovibles qui pourraient masquer un choc.
               </li>
               <li>
                 Examine le{' '}
                 <strong className="text-brown-800 dark:text-brown-200">
                   pneu
                 </strong>{' '}
-                (usure, craquelures, hernie), la jante et, si la roue en a une,
-                le fonctionnement de la suspension. Un pneu à changer n’est pas
-                anodin&nbsp;: il faut ouvrir la roue pour sortir le moteur.
-                Compte quelques heures de travail ou un passage en atelier, et{' '}
+                (usure, craquelures), la{' '}
                 <strong className="text-brown-800 dark:text-brown-200">
-                  déduis-le du prix
-                </strong>
-                .
+                  jante
+                </strong>{' '}
+                et le fonctionnement de la suspension. Un pneu à changer
+                n&apos;est pas anodin&nbsp;: il faudra ouvrir la roue pour
+                sortir le moteur. Compte quelques heures de travail ou un
+                passage en atelier.
               </li>
+
               <li>
                 Roue éteinte et soulevée, fais tourner la roue à la main&nbsp;:
                 elle doit tourner librement, sans claquement ni frottement.
               </li>
               <li>
-                Avec l’accord du vendeur, enlève les protections amovibles qui
-                pourraient masquer un choc, sans démonter la roue.
+                Roue allumée, vérifie les bouttons, les feux, et le
+                fonctionnement du bluethooth. Si aucun signe inquiétant ne
+                s&apos;y oppose, demande au vendeur de réaliser un freespin.
               </li>
+
               <li>
-                Si aucun signe inquiétant ne s’y oppose, demande au vendeur
-                d’allumer la roue et vérifie les commandes, les feux et les
-                éventuelles alertes.
+                Vérifie que le chargeur est prévu pour la roue ou compatible
+                (tension, ampérage, prise). Une prise qui s&apos;adapte ne
+                suffit pas à confirmer la compatibilité.
               </li>
             </ul>
-            <p className="mb-3 mt-3">
-              Dans mon expérience, après environ{' '}
-              <strong className="text-brown-800 dark:text-brown-200">
-                quatre ans
-              </strong>
-              , les plastiques peuvent avoir vieilli ou subi des chocs. Ce n’est
-              pas une limite&nbsp;: regarde l’état réel de la roue.
-            </p>
-            <div className="rounded-xl border-l-4 border-brown-500 bg-brown-50 p-4 dark:border-brown-400 dark:bg-brown-950/50">
-              <p className="m-0">
-                <strong className="text-brown-800 dark:text-brown-200">
-                  Quand il y a un doute, il n’y a plus de doute.
-                </strong>{' '}
-                Si le vendeur n’est pas clair sur les réparations ou l’état de
-                la roue et qu’un point inquiétant reste sans réponse, passe ton
-                tour.
-              </p>
-            </div>
+
             <p className="mb-0 mt-3">
               Pour approfondir&nbsp;:{' '}
               <Link
@@ -303,18 +293,20 @@ export default function GuideOccasion() {
             </p>
           </div>
           <div>
-            <h4 className="mb-3 text-lg font-bold text-brown-800 dark:text-brown-300">
-              🔋 La batterie : un point essentiel
+            <h4 className="mb-3 mt-5 text-lg font-bold text-brown-800 dark:text-white">
+              🟤 La batterie
             </h4>
             <p className="mb-3">
-              La batterie représente une part importante de la valeur de la
-              roue. Son{' '}
+              Son{' '}
               <strong className="text-brown-800 dark:text-brown-200">
                 âge
               </strong>
-              , son usage, son stockage et son historique de charge
-              comptent&nbsp;: une roue qui a peu roulé n’a pas forcément une
-              batterie en bon état.
+              , son{' '}
+              <strong className="text-brown-800 dark:text-brown-200">
+                stockage
+              </strong>{' '}
+              et son nombre de charge comptent (une roue qui a peu roulé
+              n&apos;a pas forcément une batterie en bon état).
             </p>
             <ul className="list-outside list-disc space-y-2 pl-5">
               <li>
@@ -324,14 +316,12 @@ export default function GuideOccasion() {
                 </strong>{' '}
                 à ton arrivée. Dans l’application, la tension doit être proche
                 de la tension de charge maximale annoncée par le fabricant (par
-                exemple 100,8&nbsp;V pour une roue «&nbsp;100&nbsp;V&nbsp;»).
-                Après une accélération ou une petite côte, elle ne doit pas
-                s’effondrer.
+                exemple 100,8&nbsp;V).
               </li>
               <li>
                 Une jauge à{' '}
                 <strong className="text-brown-800 dark:text-brown-200">
-                  100&nbsp;% ne garantit pas la santé de la batterie
+                  100&nbsp;% ne garantit pas la pleine santé de la batterie
                 </strong>
                 . Une roue d’occasion peut aussi avoir moins d’autonomie qu’à
                 l’état neuf.
@@ -343,35 +333,17 @@ export default function GuideOccasion() {
                 </strong>{' '}
                 et d’une application compatible, consulte les informations
                 disponibles sur les cellules ou les packs. Elles peuvent
-                signaler un déséquilibre, sans garantir à elles seules l’état de
-                la batterie.
-              </li>
-              <li>
-                Vérifie que le chargeur est prévu pour la roue ou compatible,
-                notamment pour la tension, l’ampérage et la prise. Une prise qui
-                s’adapte ne suffit pas à confirmer la compatibilité.
+                signaler un déséquilibre.
               </li>
             </ul>
-            <p className="mb-0 mt-3">
-              Une roue bien entretenue peut parcourir 10&nbsp;000 à
-              20&nbsp;000&nbsp;km, mais le kilométrage ne dit pas tout de son
-              état. Dans mon expérience, autour de{' '}
-              <strong className="text-brown-800 dark:text-brown-200">
-                10&nbsp;000&nbsp;km
-              </strong>
-              , une batterie commence souvent à fatiguer. Ce n’est pas une
-              limite&nbsp;: son état dépend aussi de l’usage et du stockage. Si
-              la batterie est hors service, passe ton tour.
-            </p>
             <div className="mt-4 rounded-xl border-l-4 border-amber-500 bg-amber-50 p-4 dark:border-amber-400 dark:bg-amber-950">
               <p className="m-0">
-                ⚠️ Chaleur anormale, gonflement, odeur suspecte ou dommage
-                inquiétant&nbsp;:{' '}
                 <strong className="text-brown-800 dark:text-brown-200">
-                  ne roule pas et ne recharge pas la roue.
+                  Quand il y a un doute, il n&apos;y a plus de doute.
                 </strong>{' '}
-                Éloigne-toi et contacte un professionnel qualifié. En cas de
-                fumée ou de feu, appelle les secours (18 ou 112 en France).
+                Si le vendeur n&apos;est pas clair sur les réparations ou
+                l&apos;état de la roue et qu&apos;un point inquiétant reste sans
+                réponse, passe ton tour.
               </p>
             </div>
             <p className="mb-0 mt-3">
@@ -400,31 +372,25 @@ export default function GuideOccasion() {
             🛡️ L&apos;essai : vérifier le fonctionnement
           </h3>
           <p className="mb-3">
-            Pas besoin de rouler pendant des heures&nbsp;: un essai peut aider à
-            repérer ce qui cloche à basse vitesse. Il{' '}
-            <strong className="text-brown-800 dark:text-brown-200">
-              ne garantit pas l’état de la roue
-            </strong>
-            .
+            Un court essai peut aider à détecter rapidement une anomalie&nbsp;:
+            pas besoin de rouler pendant des heures.
           </p>
           <ul className="list-outside list-disc space-y-2 pl-5">
             <li>
-              Avec l’accord du vendeur, choisis un lieu adapté, porte tes
-              protections et vérifie les conditions d’assurance. Mets-toi
-              d’accord avec lui sur les conditions de l’essai, notamment en cas
-              de chute.
+              Avec l&apos;accord du vendeur, choisis un lieu adapté. Mets-toi
+              d&apos;accord avec lui sur les conditions de l&apos;essai,
+              notamment en cas de chute et son assurance.
             </li>
             <li>
-              Sois attentif à l’accélération, au freinage, aux appuis et aux
-              éventuels frottements ou clics. En cas de vibrations anormales,
-              coupures ou alertes, arrête l’essai.
+              Sois attentif au comportement de la roue&nbsp;: accélération,
+              freinage, suspespension, et éventuels frottements ou clics.
             </li>
             <li>
               <strong className="text-brown-800 dark:text-brown-200">
                 Tu débutes&nbsp;?
               </strong>{' '}
-              Ne force pas l’essai&nbsp;: fais-toi accompagner par un wheeler
-              expérimenté ou demande une démonstration au vendeur.
+              Ne force pas l&apos;essai. Demande une démonstration, ou fais-toi
+              accompagner par un wheeler expérimenté.
             </li>
           </ul>
         </section>
@@ -463,104 +429,7 @@ export default function GuideOccasion() {
             </Link>{' '}
             peut également s’appliquer entre particuliers, sous conditions.
           </p>
-
-          <div id="guide-vrac-occaz" className="scroll-mt-24">
-            <section
-              id="attestation-vente"
-              className="scroll-mt-24 rounded-xl border-l-4 border-brown-500 bg-brown-50 p-4 dark:border-brown-400 dark:bg-brown-950/50"
-            >
-              <h3 className="mb-2 flex items-center justify-between gap-3 text-lg font-bold md:text-lg">
-                📄 L’attestation de vente
-                <Link
-                  href="/5.guide/BSS-Exemple - Attestation de vente - lettre de cession.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Image
-                    src={vente}
-                    alt="Consulter le modèle d’attestation de vente en PDF"
-                    className="max-h-[40px] max-w-[70px] rounded-lg border border-black"
-                  />
-                </Link>
-              </h3>
-              <p className="mb-2">
-                Entre particuliers, la{' '}
-                <strong className="text-brown-800 dark:text-brown-200">
-                  lettre de cession
-                </strong>{' '}
-                formalise la vente. Remplis-la en deux exemplaires et signe-la
-                avec le vendeur.
-              </p>
-              <ul className="mb-2 list-outside list-disc space-y-2 pl-5">
-                <li>
-                  <strong className="text-brown-800 dark:text-brown-200">
-                    Pour le vendeur&nbsp;:
-                  </strong>{' '}
-                  elle permet de justifier la cession auprès de son assureur et
-                  de garder une trace en cas de contestation.
-                </li>
-                <li>
-                  <strong className="text-brown-800 dark:text-brown-200">
-                    Pour l’acheteur&nbsp;:
-                  </strong>{' '}
-                  elle documente l’achat et peut servir auprès de son assureur,
-                  en cas de litige ou lors d’une revente.
-                </li>
-              </ul>
-              <p className="mb-2">
-                Elle ne prouve pas à elle seule l’origine ou l’état de la roue
-                et ne supprime pas automatiquement les responsabilités des
-                parties.
-              </p>
-              <p className="mb-2">
-                Indique notamment l’identité des parties, le modèle, le numéro
-                de série s’il est disponible, le prix, la date, le lieu, les
-                défauts connus et les accessoires remis.
-              </p>
-              <p className="mb-2">
-                Modèle disponible&nbsp;:{' '}
-                <Link
-                  href="/5.guide/BSS-Exemple - Attestation de vente - lettre de cession.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="link-style font-semibold"
-                >
-                  consulter le PDF
-                </Link>{' '}
-                ou{' '}
-                <Link
-                  href="/5.guide/BSS-Exemple - Attestation de vente - lettre de cession.docx"
-                  download
-                  className="link-style font-semibold"
-                >
-                  télécharger le Word modifiable (.docx)
-                </Link>
-                .
-              </p>
-              <p className="mb-0">
-                <Link
-                  href="https://www.service-public.gouv.fr/particuliers/vosdroits/F31683"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="link-style font-semibold"
-                >
-                  Service-Public.fr
-                </Link>{' '}
-                précise quand une preuve écrite est nécessaire, notamment pour
-                une vente de plus de 1&nbsp;500&nbsp;€. Le{' '}
-                <Link
-                  href="https://www.service-public.gouv.fr/particuliers/vosdroits/R20300"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="link-style font-semibold"
-                >
-                  formulaire Cerfa
-                </Link>{' '}
-                concerne les véhicules immatriculés.
-              </p>
-            </section>
-          </div>
-          <p className="mb-0 mt-3">
+          <p className="mb-3 mt-3">
             Avant de rouler, pense à l’
             <Link
               href="/debuter-gyroroue#assurance"
@@ -577,6 +446,100 @@ export default function GuideOccasion() {
             </Link>
             .
           </p>
+          <div
+            id="attestation-vente"
+            className="scroll-mt-24 rounded-xl border-l-4 border-brown-500 bg-brown-50 p-4 dark:border-brown-400 dark:bg-brown-950/50"
+          >
+            <h3 className="mb-2 flex items-center justify-between gap-3 text-lg font-bold md:text-lg">
+              📄 L’attestation de vente
+              <Link
+                href="/5.guide/BSS-Exemple - Attestation de vente - lettre de cession.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Image
+                  src={vente}
+                  alt="Consulter le modèle d’attestation de vente en PDF"
+                  className="max-h-[40px] max-w-[70px] rounded-lg border border-black"
+                />
+              </Link>
+            </h3>
+            <p className="mb-2">
+              Entre particuliers, la{' '}
+              <strong className="text-brown-800 dark:text-brown-200">
+                lettre de cession
+              </strong>{' '}
+              formalise la vente.
+              <br />
+              Ce document indique notamment l&apos;identité des parties, le
+              modèle, le numéro de série, le prix, la date, le lieu, les défauts
+              connus et les accessoires remis.
+            </p>
+            <p className="mb-2">
+              Remplis-la en 2 exemplaires et signe-la avec le vendeur.
+            </p>
+            <ul className="mb-2 list-outside list-disc space-y-2 pl-5">
+              <li>
+                <strong className="text-brown-800 dark:text-brown-200">
+                  Pour le vendeur&nbsp;:
+                </strong>{' '}
+                elle permet de justifier la cession auprès de son assureur (la
+                responsabilité civile reste obligatoire tant que l&apos;EDPM
+                n&apos;est ni détruit ni revendu) et trace la vente en cas de
+                contestation.
+              </li>
+              <li>
+                <strong className="text-brown-800 dark:text-brown-200">
+                  Pour l&apos;acheteur&nbsp;:
+                </strong>{' '}
+                elle documente l&apos;achat et facilite les démarches en cas de
+                vol, de sinistre, de panne, de litige ou de nouvelle revente.
+              </li>
+            </ul>
+
+            <p className="mb-2">
+              À titre de repère, il existe un{' '}
+              <Link
+                href="https://www.service-public.gouv.fr/particuliers/vosdroits/R20300"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-style font-semibold"
+              >
+                formulaire Cerfa
+              </Link>{' '}
+              pour les véhicules immatriculés, tandis que le{' '}
+              <Link
+                href="https://www.service-public.gouv.fr/particuliers/vosdroits/F31683"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-style font-semibold"
+              >
+                site officiel Service-Public.fr
+              </Link>{' '}
+              précise les règles (requis au-delà de 1&nbsp;500€, informations à
+              faire apparaitre, etc.) pour les autres biens.
+            </p>
+            <p className="mb-0">
+              Modèle disponible&nbsp;:{' '}
+              <Link
+                href="/5.guide/BSS-Exemple - Attestation de vente - lettre de cession.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-style font-semibold"
+              >
+                consulter le PDF
+              </Link>{' '}
+              ou{' '}
+              <Link
+                href="/5.guide/BSS-Exemple - Attestation de vente - lettre de cession.docx"
+                download
+                className="link-style font-semibold"
+              >
+                télécharger le Word modifiable (.docx)
+              </Link>
+              .
+            </p>
+          </div>
         </section>
       </div>
 
