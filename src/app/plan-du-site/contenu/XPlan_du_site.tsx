@@ -102,7 +102,14 @@ const sections = [
         label: '🛞 Les principales marques',
         href: '/choisir-gyroroue#marques',
       },
-      { label: '🆕 Infos constructeurs', href: '/choisir-gyroroue#infos' },
+      {
+        label: '🏭 Les fabricants',
+        href: '/choisir-gyroroue#marques-sitesweb',
+      },
+      {
+        label: '🆕 Infos constructeurs',
+        href: '/choisir-gyroroue#marques-infos',
+      },
       {
         label: '👉 Faire son choix',
         href: '/choisir-gyroroue#besoins',

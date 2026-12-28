@@ -252,9 +252,13 @@ const Marques = () => {
         setOpenKeys(['1'])
         setScrollTarget('marques')
       }
-      if (hash === 'infos') {
+      if (hash === 'marques-infos') {
         setOpenKeys(['1'])
-        setScrollTarget('infos')
+        setScrollTarget('marques-infos')
+      }
+      if (hash === 'marques-sitesweb') {
+        setOpenKeys(['1'])
+        setScrollTarget('marques-sitesweb')
       }
     }
 
@@ -319,7 +323,6 @@ const Marques = () => {
               src={gyroroues}
               alt="5 gyroroues"
               width={500}
-              height={500}
               className="
                 rounded-2xl
                 shadow-md
@@ -415,7 +418,10 @@ const Marques = () => {
           </div>
 
           {/* LISTE DES MARQUES */}
-          <div className="sm:ml-2 md:ml-4 mb-4">
+          <div
+            id="marques-sitesweb"
+            className=" scroll-mt-24 sm:ml-2 md:ml-4 mb-4"
+          >
             <Accordion
               variant="splitted"
               isCompact
@@ -559,7 +565,7 @@ const Marques = () => {
 
           {/* ----------------------------------------------------- */}
           {/* Se tenir informer */}
-          <h4 className="mt-6 mb-2 scroll-mt-24" id="infos">
+          <h4 className="mt-6 mb-2 scroll-mt-24" id="marques-infos">
             🆕 Se tenir informé ?
           </h4>
           <div className="flex flex-col-reverse sm:flex-row items-center gap-1 mb-8">

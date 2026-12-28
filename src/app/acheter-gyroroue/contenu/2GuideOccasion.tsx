@@ -1,48 +1,82 @@
-import {
-  FileCheck2,
-  MessageCircleQuestion,
-  Search,
-  ShieldAlert,
-  Wrench,
-} from 'lucide-react'
+import { Download, FileText } from 'lucide-react'
+import type { ReactNode } from 'react'
 
 import Image from 'next/image'
 import Link from 'next/link'
+
+import { decalageAncre } from './ancres'
 
 import gyroroues from '@/public/3.acheter/gyroroues_bss_202402.jpg'
 import vente from '@/public/5.guide/Vente_occasion_bleu.jpeg'
 
 const etapes = [
-  { href: '#annonce', titre: 'L’annonce', icon: Search },
+  { id: 'annonce', titre: 'L’annonce', resume: 'Repérer une bonne affaire' },
   {
-    href: '#questions-a-poser',
+    id: 'questions-a-poser',
     titre: 'Les questions',
-    icon: MessageCircleQuestion,
+    resume: 'Connaître l’histoire de la roue',
   },
-  { href: '#inspection', titre: 'La roue', icon: Wrench },
-  { href: '#essai', titre: 'L’essai', icon: ShieldAlert },
-  { href: '#vente', titre: 'La vente', icon: FileCheck2 },
+  { id: 'inspection', titre: 'La roue', resume: 'Inspecter sur place' },
+  { id: 'essai', titre: 'L’essai', resume: 'Vérifier le fonctionnement' },
+  { id: 'vente', titre: 'La vente', resume: 'Payer et signer' },
 ]
 
-export default function GuideOccasion() {
-  const sectionClassName =
-    'scroll-mt-24 rounded-2xl bg-white p-4 shadow-sm dark:bg-slate-950/40 sm:p-6'
+const fort = 'text-brown-800 dark:text-brown-200'
 
+// Chaque étape garde son identifiant historique : le plan du site, « Tout savoir » et l'impression s'en servent.
+function Etape({
+  numero,
+  id,
+  titre,
+  children,
+}: {
+  numero: number
+  id: string
+  titre: ReactNode
+  children: ReactNode
+}) {
+  return (
+    <section
+      id={id}
+      aria-labelledby={`${id}-titre`}
+      className={`${decalageAncre} rounded-2xl bg-white p-4 shadow-sm dark:bg-slate-900 sm:p-6`}
+    >
+      <div className="mb-4 flex items-center gap-3">
+        <span
+          aria-hidden="true"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brown-700 text-lg font-bold text-white dark:bg-brown-300 dark:text-brown-950"
+        >
+          {numero}
+        </span>
+        <h3
+          id={`${id}-titre`}
+          className="m-0 text-xl font-bold text-brown-800 dark:text-brown-100 sm:text-2xl"
+        >
+          <span className="sr-only">Étape {numero}&nbsp;: </span>
+          {titre}
+        </h3>
+      </div>
+      {children}
+    </section>
+  )
+}
+
+export default function GuideOccasion() {
   return (
     <article
       id="acheter-occasion"
-      className="scroll-mt-52 my-8 space-y-4 bg-brown-50 dark:bg-slate-950/40 shadow-md rounded-lg p-2 md:p-4 lg:p-6 mb-6"
+      className={`${decalageAncre} space-y-5 rounded-2xl bg-brown-50 p-2 shadow-md dark:bg-slate-950/40 md:p-4 lg:p-6 print:hidden`}
     >
-      <div className="relative w-full h-48 md:h-64 lg:h-80 overflow-hidden rounded-lg shadow-lg">
+      <div className="relative h-36 w-full overflow-hidden rounded-xl shadow-lg md:h-48 lg:h-56">
         <Image
           src={gyroroues}
           alt="Plusieurs modèles de gyroroues alignés"
           fill
+          sizes="(min-width: 1280px) 1200px, 100vw"
           className="object-cover"
-          priority
         />
-        <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
-          <h2 className="text-white font-bold text-center">
+        <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
+          <h2 className="m-0 text-white font-bold text-center">
             Acheter une roue d&apos;occasion
           </h2>
         </div>
@@ -92,34 +126,80 @@ export default function GuideOccasion() {
           </Link>
           ).
         </p>
-        <p className="mb-2 mt-0"></p>
       </div>
 
-      {/*-----------------------------------------*/}
-      <nav aria-label="Sommaire du guide d’achat d’occasion">
-        <p className="mb-2 font-semibold text-slate-700 dark:text-slate-200">
-          Au programme&nbsp;:
+      {/* L'essentiel */}
+      <aside
+        aria-label="L’essentiel sur l’achat d’occasion"
+        className="rounded-2xl border border-brown-200 bg-white p-4 shadow-sm dark:border-brown-900 dark:bg-slate-900 sm:p-5"
+      >
+        <p className="mb-2 font-bold uppercase tracking-wide text-brown-800 dark:text-brown-300">
+          ⚡ L&apos;essentiel
         </p>
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
-          {etapes.map(({ href, titre, icon: Icon }) => (
-            <a
-              key={href}
-              href={href}
-              className="flex min-h-12 items-center gap-2 rounded-xl border border-brown-100 bg-white px-3 py-2 font-semibold text-brown-900 shadow-sm hover:border-brown-400 hover:bg-brown-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brown-700 dark:border-brown-900 dark:bg-brown-950 dark:text-brown-200 dark:hover:border-brown-400 dark:hover:bg-brown-900 dark:focus-visible:outline-brown-300"
-            >
-              <Icon aria-hidden="true" size={19} className="shrink-0" />
-              {titre}
-            </a>
+        <ul className="m-0 grid list-none gap-2 p-0 sm:grid-cols-2">
+          <li className="rounded-lg bg-brown-50 p-3 dark:bg-brown-950">
+            Une bonne occasion, c&apos;est{' '}
+            <strong className={fort}>
+              une roue adaptée à ton usage et dont tu connais l&apos;état
+            </strong>
+            .
+          </li>
+          <li className="rounded-lg bg-brown-50 p-3 dark:bg-brown-950">
+            Annonce suspecte, réponses floues, chargeur absent&nbsp;?{' '}
+            <strong className={fort}>Passe ton tour.</strong>
+          </li>
+          <li className="rounded-lg bg-brown-50 p-3 dark:bg-brown-950">
+            Sur place, regarde sont état et renseigne-toi sur{' '}
+            <strong className={fort}>la batterie</strong>.
+          </li>
+          <li className="rounded-lg bg-brown-50 p-3 dark:bg-brown-950">
+            Souvent oublié, remplis{' '}
+            <strong className={fort}>l&apos;attestation de vente </strong>
+            en 2&nbsp;exemplaires.
+          </li>
+        </ul>
+      </aside>
+
+      {/* Les 5 étapes */}
+      <nav aria-label="Les 5 étapes de l’achat d’occasion">
+        <p className="mb-2 font-semibold text-slate-700 dark:text-slate-200">
+          De l&apos;annonce à la vente, en 5&nbsp;étapes&nbsp;:
+        </p>
+        {/* Mobile : titre puis résumé ; tablette : une ligne par étape ; dès 850 px : 5 colonnes */}
+        <ol className="m-0 grid list-none grid-cols-1 gap-2 p-0 min-[850px]:grid-cols-5">
+          {etapes.map(({ id, titre, resume }, index) => (
+            <li key={id} className="min-w-0">
+              <a
+                href={`#${id}`}
+                className="flex h-full flex-col gap-1 rounded-xl border border-brown-100 bg-white px-3 py-2 shadow-sm hover:border-brown-400 hover:bg-brown-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brown-700 dark:border-brown-900 dark:bg-brown-950 dark:hover:border-brown-400 dark:hover:bg-brown-900 dark:focus-visible:outline-brown-300 sm:flex-row sm:items-center sm:gap-3 min-[850px]:flex-col min-[850px]:items-start min-[850px]:gap-1"
+              >
+                <p className="m-0 flex min-w-0 items-center gap-2 sm:w-44 sm:shrink-0 min-[850px]:w-full">
+                  <span
+                    aria-hidden="true"
+                    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brown-700 text-sm font-bold text-white dark:bg-brown-300 dark:text-brown-950"
+                  >
+                    {index + 1}
+                  </span>
+                  <span className="min-w-0 text-base font-bold leading-tight text-brown-900 dark:text-brown-200 min-[850px]:text-sm lg:text-base">
+                    {titre}
+                  </span>
+                </p>
+                <span className="text-xs text-slate-600 dark:text-slate-300 md:text-sm min-[850px]:text-xs lg:text-sm">
+                  {resume}
+                </span>
+              </a>
+            </li>
           ))}
-        </div>
+        </ol>
       </nav>
 
       {/*-----------------------------------------*/}
-      <div className="space-y-5 rounded-2xl">
-        <section id="annonce" className={sectionClassName}>
-          <h3 className="mb-3 text-xl font-bold text-brown-800 dark:text-brown-100 sm:text-2xl">
-            🔎 L&apos;annonce&nbsp;: une bonne affaire&nbsp;?
-          </h3>
+      <div className="space-y-5">
+        <Etape
+          numero={1}
+          id="annonce"
+          titre={<>🔎 L&apos;annonce&nbsp;: une bonne affaire&nbsp;?</>}
+        >
           <p className="mb-3">
             Le{' '}
             <strong className="text-brown-800 dark:text-brown-200">
@@ -152,13 +232,14 @@ export default function GuideOccasion() {
               celles qui sont correctement documentées.
             </p>
           </div>
-        </section>
+        </Etape>
 
         {/*-----------------------------------------*/}
-        <section id="questions-a-poser" className={sectionClassName}>
-          <h3 className="mb-3 text-xl font-bold text-brown-800 dark:text-brown-100 sm:text-2xl">
-            💬 Les questions à poser
-          </h3>
+        <Etape
+          numero={2}
+          id="questions-a-poser"
+          titre="💬 Les questions à poser"
+        >
           <p className="mb-3">
             Avant de vouloir négocier, renseigne-toi et pose des questions
             précises sur la roue&nbsp;:
@@ -213,13 +294,14 @@ export default function GuideOccasion() {
             Leur absence ne prouve pas à elle seule un problème, mais laisse des
             questions sans réponse.
           </p>
-        </section>
+        </Etape>
 
         {/*-----------------------------------------*/}
-        <section id="inspection" className={sectionClassName}>
-          <h3 className="mb-3 text-xl font-bold text-brown-800 dark:text-brown-100 sm:text-2xl">
-            🛞 Sur place&nbsp;: inspecter la roue
-          </h3>
+        <Etape
+          numero={3}
+          id="inspection"
+          titre={<>🛞 Sur place&nbsp;: inspecter la roue</>}
+        >
           <p className="mb-3">
             Comme pour une voiture d&apos;occasion, il est important de vérifier
             l&apos;état général de la roue, et si possible sa batterie, qui
@@ -298,10 +380,14 @@ export default function GuideOccasion() {
           <div>
             <h4
               id="batterie"
-              className="mb-3 mt-5 scroll-mt-24 text-lg font-bold text-brown-800 dark:text-white"
+              className={`${decalageAncre} mb-3 mt-5 text-lg font-bold text-brown-800 dark:text-white`}
             >
               🟤 La batterie
             </h4>
+            <p>
+              La batterie représente une part importante de la valeur de la
+              roue.
+            </p>
             <p className="mb-3">
               Son{' '}
               <strong className="text-brown-800 dark:text-brown-200">
@@ -368,13 +454,14 @@ export default function GuideOccasion() {
               </p>
             </div>
           </div>
-        </section>
+        </Etape>
 
         {/*-----------------------------------------*/}
-        <section id="essai" className={sectionClassName}>
-          <h3 className="mb-3 text-xl font-bold text-brown-800 dark:text-brown-100 sm:text-2xl">
-            🛡️ L&apos;essai&nbsp;: vérifier le fonctionnement
-          </h3>
+        <Etape
+          numero={4}
+          id="essai"
+          titre={<>🛡️ L&apos;essai&nbsp;: vérifier le fonctionnement</>}
+        >
           <p className="mb-3">
             Un court essai peut aider à détecter rapidement une anomalie&nbsp;:
             pas besoin de rouler pendant des heures.
@@ -385,8 +472,8 @@ export default function GuideOccasion() {
               <strong className="text-brown-800 dark:text-brown-200">
                 un lieu adapté.
               </strong>{' '}
-              Mets-toi d&apos;accord avec lui sur les conditions de
-              l&apos;essai, notamment en cas de chute et son assurance.
+              Mets-toi d&apos;accord avec lui sur les conditions de l&apos;essai
+              (notamment en cas de chute) et son assurance.
             </li>
             <li>
               Sois attentif au comportement de la roue&nbsp;: accélération,
@@ -400,13 +487,10 @@ export default function GuideOccasion() {
               accompagner par un wheeler expérimenté.
             </li>
           </ul>
-        </section>
+        </Etape>
 
         {/*-----------------------------------------*/}
-        <section id="vente" className={sectionClassName}>
-          <h3 className="mb-3 text-xl font-bold text-brown-800 dark:text-brown-100 sm:text-2xl">
-            📝 Le paiement et la vente
-          </h3>
+        <Etape numero={5} id="vente" titre="📝 Le paiement et la vente">
           <p className="mb-3">
             Mets-toi d&apos;accord avec le vendeur sur le{' '}
             <strong className="text-brown-800 dark:text-brown-200">
@@ -434,9 +518,9 @@ export default function GuideOccasion() {
           </p>
           <div
             id="attestation-vente"
-            className="scroll-mt-24 rounded-xl border-l-4 border-brown-500 bg-brown-50 p-4 dark:border-brown-400 dark:bg-brown-950"
+            className={`${decalageAncre} rounded-xl border-l-4 border-brown-500 bg-brown-50 p-4 dark:border-brown-400 dark:bg-brown-950`}
           >
-            <h3 className="mb-2 flex items-center justify-between gap-3 text-lg font-bold md:text-lg">
+            <h4 className="mb-2 flex items-center justify-between gap-3 text-lg font-bold md:text-lg">
               📄 L&apos;attestation de vente
               <Link
                 href="/5.guide/BSS-Exemple - Attestation de vente - lettre de cession.pdf"
@@ -449,7 +533,7 @@ export default function GuideOccasion() {
                   className="max-h-[40px] max-w-[70px] rounded-lg border border-black"
                 />
               </Link>
-            </h3>
+            </h4>
             <p className="mb-2">
               Entre particuliers, la{' '}
               <strong className="text-brown-800 dark:text-brown-200">
@@ -505,43 +589,29 @@ export default function GuideOccasion() {
               précise les règles (requis au-delà de 1&nbsp;500€, informations à
               faire apparaitre, etc.) pour les autres biens.
             </p>
-            <p className="mb-0">
-              Modèle disponible&nbsp;:{' '}
+            <p className="mb-2">Modèle disponible&nbsp;:</p>
+            <div className="flex flex-col gap-2 sm:flex-row">
               <Link
                 href="/5.guide/BSS-Exemple - Attestation de vente - lettre de cession.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="link-style font-semibold"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-brown-700 px-4 py-2 font-semibold text-white shadow-sm hover:bg-brown-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brown-700 dark:bg-brown-300 dark:text-brown-950 dark:hover:bg-brown-200"
               >
-                consulter le PDF
-              </Link>{' '}
-              ou{' '}
+                <FileText aria-hidden="true" size={18} />
+                Modèle&nbsp;PDF
+              </Link>
               <Link
                 href="/5.guide/BSS-Exemple - Attestation de vente - lettre de cession.docx"
                 download
-                className="link-style font-semibold"
+                className="inline-flex items-center justify-center gap-2 rounded-lg border border-brown-700 bg-white px-4 py-2 font-semibold text-brown-900 shadow-sm hover:bg-brown-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brown-700 dark:border-brown-300 dark:bg-slate-900 dark:text-brown-100 dark:hover:bg-brown-900"
               >
-                télécharger le Word modifiable (.docx)
+                <Download aria-hidden="true" size={18} />
+                Fichier&nbsp;Word modifiable
               </Link>
-              .
-            </p>
+            </div>
           </div>
-        </section>
+        </Etape>
       </div>
-
-      <p className="mt-4 text-xs text-gray-500 dark:text-gray-300">
-        rédigé par{' '}
-        <Link
-          href="https://linktr.ee/fabien.wheel"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="link-style"
-        >
-          Fabien.Wheel
-        </Link>
-        <br />
-        dernière mise à jour : décembre 2026
-      </p>
     </article>
   )
 }

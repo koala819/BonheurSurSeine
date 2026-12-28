@@ -86,7 +86,11 @@ const guides = [
     sections: [
       { label: 'Le marché', href: '/choisir-gyroroue#marche' },
       { label: 'Les marques', href: '/choisir-gyroroue#marques' },
-      { label: 'Les constructeurs', href: '/choisir-gyroroue#infos' },
+      {
+        label: 'Les fabricants',
+        href: '/choisir-gyroroue#marques-sitesweb',
+      },
+      { label: 'Les constructeurs', href: '/choisir-gyroroue#marques-infos' },
       { label: 'Identifier tes usages', href: '/choisir-gyroroue#besoins' },
       {
         label: '8 questions à se poser',

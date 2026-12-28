@@ -384,7 +384,7 @@ export function Top() {
                   {desktopItems.length > 0 && (
                     <ChevronDown
                       aria-hidden="true"
-                      className="h-3.5 w-3.5 opacity-85 transition-transform duration-200 ease-out group-hover:rotate-180 group-focus-within:rotate-180 motion-reduce:transition-none"
+                      className="hidden h-3.5 w-3.5 opacity-85 transition-transform lg:block duration-200 ease-out group-hover:rotate-180 group-focus-within:rotate-180 motion-reduce:transition-none"
                     />
                   )}
                 </Link>
@@ -437,7 +437,7 @@ export function Top() {
             asChild
             variant="outline"
             size="icon"
-            className="hidden border-white/70 bg-white/90 text-sky-900 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-text-link hover:bg-text-link/10 hover:shadow-md focus-visible:ring-text-link dark:border-sky-700 dark:bg-slate-800 dark:text-white dark:hover:border-orange-800 dark:hover:bg-slate-700 md:inline-flex motion-reduce:transform-none motion-reduce:transition-none"
+            className="inline-flex border-white/70 bg-white/90 text-sky-900 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-text-link hover:bg-text-link/10 hover:shadow-md focus-visible:ring-text-link dark:border-sky-700 dark:bg-slate-800 dark:text-white dark:hover:border-orange-800 dark:hover:bg-slate-700 motion-reduce:transform-none motion-reduce:transition-none"
           >
             <Link href="/plan-du-site" aria-label="Recherche" title="Recherche">
               <Search aria-hidden="true" className="h-5 w-5" />
@@ -549,15 +549,6 @@ export function Top() {
             </div>
           )
         })}
-
-        <Link
-          href="/plan-du-site"
-          onClick={() => setIsMenuOpen(false)}
-          className="mt-2 flex min-h-11 items-center gap-2 rounded-xl px-3 text-base font-semibold text-white transition-colors duration-150 hover:bg-text-link/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-text-link dark:hover:bg-orange-600/10 dark:focus-visible:outline-orange-600 motion-reduce:transition-none"
-        >
-          <Search aria-hidden="true" className="h-5 w-5" />
-          Recherche
-        </Link>
       </nav>
     </header>
   )
