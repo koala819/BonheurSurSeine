@@ -64,6 +64,7 @@ const Apprendre0 = () => {
       {/*---------------------------------------------------------*/}
       <div className="mx-2 my-1 rounded-xl bg-gradient-to-br from-indigo-50 via-blue-100 to-sky-100 shadow-md transition-shadow duration-200 ease-out hover:shadow-lg dark:from-slate-900 dark:via-sky-950 dark:to-indigo-950 dark:shadow-sky-950">
         <Accordion
+          keepContentMounted
           variant="light"
           className="px-0"
           itemClasses={{
@@ -195,6 +196,7 @@ const Apprendre0 = () => {
       {/*---------------------------------------------------------*/}
       <div className="mx-2 my-1 rounded-xl bg-gradient-to-br from-indigo-50 via-blue-100 to-sky-100 shadow-md transition-shadow duration-200 ease-out hover:shadow-lg dark:from-slate-900 dark:via-sky-950 dark:to-indigo-950 dark:shadow-sky-950">
         <Accordion
+          keepContentMounted
           variant="light"
           className="px-0"
           itemClasses={{
@@ -264,6 +266,7 @@ const Apprendre0 = () => {
       {/*---------------------------------------------------------*/}
       <div className="mx-2 my-1 rounded-xl bg-gradient-to-br from-indigo-50 via-blue-100 to-sky-100 shadow-md transition-shadow duration-200 ease-out hover:shadow-lg dark:from-slate-900 dark:via-sky-950 dark:to-indigo-950 dark:shadow-sky-950">
         <Accordion
+          keepContentMounted
           variant="light"
           className="px-0"
           itemClasses={{

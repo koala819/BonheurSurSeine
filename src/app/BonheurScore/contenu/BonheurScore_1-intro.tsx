@@ -133,6 +133,7 @@ export function BonheurScore1({
       {/*----------------------------------------------*/}
       {/*--------CAPSULES NOTATION BONHEURSCORE--------*/}
       <Accordion
+        keepContentMounted
         className="px-0"
         itemClasses={{
           base: 'overflow-hidden rounded-2xl border border-sky-200/90 transition-transform duration-100 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-sm group hover:-translate-y-[1px] hover:border-sky-300 hover:bg-sky-50/80 hover:shadow-md dark:hover:border-sky-800 dark:hover:bg-slate-950/30',

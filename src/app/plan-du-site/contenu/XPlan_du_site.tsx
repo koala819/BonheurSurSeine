@@ -99,8 +99,24 @@ const sections = [
     items: [
       { label: '🧭 Le marché', href: '/choisir-gyroroue#marche' },
       {
+        label: '🏙️ Le marché - Centre-Ville',
+        href: '/choisir-gyroroue#marche-centre-ville',
+      },
+      {
+        label: '🛣️ Le marché - Agglomération',
+        href: '/choisir-gyroroue#marche-agglomeration',
+      },
+      {
+        label: '⛰️ Le marché - Loisir',
+        href: '/choisir-gyroroue#marche-loisir',
+      },
+      {
         label: '🛞 Les principales marques',
         href: '/choisir-gyroroue#marques',
+      },
+      {
+        label: '🌍 Un marché de niche',
+        href: '/choisir-gyroroue#marques-niche',
       },
       {
         label: '🏭 Les fabricants',
@@ -115,6 +131,10 @@ const sections = [
         href: '/choisir-gyroroue#besoins',
       },
       {
+        label: '📋 Les critères de choix',
+        href: '/choisir-gyroroue#criteres-choix',
+      },
+      {
         label: '❓ 8 questions à se poser',
         href: '/choisir-gyroroue#8questions',
       },
@@ -123,6 +143,14 @@ const sections = [
         href: '/choisir-gyroroue#quiz_profil',
       },
       { label: '🪄 Comparer les modèles', href: '/choisir-gyroroue#comparer' },
+      {
+        label: '➡️ Comparer : pas si simple',
+        href: '/choisir-gyroroue#comparer-complexe',
+      },
+      {
+        label: '🔍 EUC Finder',
+        href: '/choisir-gyroroue#comparer-eucfinder',
+      },
     ],
   },
   {

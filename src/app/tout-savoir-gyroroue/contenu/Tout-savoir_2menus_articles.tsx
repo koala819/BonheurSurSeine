@@ -90,7 +90,7 @@ const guides = [
         label: 'Les fabricants',
         href: '/choisir-gyroroue#marques-sitesweb',
       },
-      { label: 'Les constructeurs', href: '/choisir-gyroroue#marques-infos' },
+      { label: "S'informer", href: '/choisir-gyroroue#marques-infos' },
       { label: 'Identifier tes usages', href: '/choisir-gyroroue#besoins' },
       {
         label: '8 questions à se poser',

@@ -202,7 +202,7 @@ export default function GuideNavigation({
                     <ChevronDown
                       size={17}
                       aria-hidden="true"
-                      className="shrink-0 transition-transform duration-[180ms] group-open:rotate-180 motion-reduce:transition-none"
+                      className="shrink-0 transition-transform [transition-duration:180ms] group-open:rotate-180 motion-reduce:transition-none"
                     />
                   </summary>
                   <nav

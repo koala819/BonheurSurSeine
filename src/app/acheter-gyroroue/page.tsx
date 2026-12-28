@@ -32,8 +32,8 @@ export default function Page() {
           eyebrowColor="brown"
           title="Acheter sa gyroroue"
         />
-        <div className="grid gap-4 md:grid-cols-2">
-          <div className="rounded-2xl border-l-4 border-brown-500 bg-gradient-to-br from-brown-100 via-brown-50 to-white p-5 shadow-sm dark:border-brown-400 dark:from-brown-950 dark:via-slate-900 dark:to-slate-900">
+        <div className="mx-auto grid max-w-6xl gap-4 md:grid-cols-2">
+          <div className="space-y-2">
             <p className="mb-2 mt-0">
               Choisir sa roue n&apos;est pas simple, alors autant que
               l&apos;achat se passe bien&nbsp;! Surtout que c&apos;est souvent
@@ -43,16 +43,18 @@ export default function Page() {
               </strong>{' '}
               pour certains modèles).
             </p>
-            <p className="mb-0">
-              💡 Voici{' '}
-              <strong className="text-brown-900 dark:text-brown-200">
-                les points à connaître
-              </strong>
-              , que tu achètes une roue neuve auprès d&apos;un professionnel ou
-              une roue d&apos;occasion.
-            </p>
+            <div className="mt-4 rounded-2xl bg-gradient-to-br from-brown-200 via-brown-100 to-brown-50 p-6 shadow-md transition-[box-shadow,transform] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg motion-reduce:transform-none motion-reduce:transition-none dark:from-brown-950/80 dark:via-brown-950 dark:to-brown-900 md:ml-2 md:mr-2">
+              <p className="mb-0">
+                💡 Voici{' '}
+                <strong className="text-brown-900 dark:text-brown-200">
+                  les points à connaître
+                </strong>
+                , que tu achètes une roue neuve auprès d&apos;un professionnel
+                ou une roue d&apos;occasion.
+              </p>
+            </div>
           </div>
-          <div className="relative min-h-52 overflow-hidden rounded-2xl shadow-sm">
+          <div className="relative min-h-52 overflow-hidden rounded-2xl shadow-lg">
             <Image
               src={illustrationAchat}
               alt="Futur wheeler qui réfléchit à l’achat d’une gyroroue"
@@ -60,6 +62,7 @@ export default function Page() {
               sizes="(min-width: 768px) 50vw, 100vw"
               className="object-cover object-center"
               priority
+              placeholder="blur"
             />
           </div>
         </div>
@@ -67,7 +70,7 @@ export default function Page() {
         {/* Les 3 parcours : affichés en grand par la barre de navigation */}
         <h2
           id="par-ou-commencer"
-          className="mb-0 text-xl font-bold text-brown-900 dark:text-brown-200 md:text-2xl"
+          className="mx-auto mb-0 !mt-8 max-w-6xl text-sm font-extrabold uppercase tracking-[0.08em] text-brown-700 dark:text-brown-300"
         >
           Par où commencer&nbsp;?
         </h2>

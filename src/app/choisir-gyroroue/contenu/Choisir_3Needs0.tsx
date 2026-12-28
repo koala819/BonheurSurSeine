@@ -65,7 +65,7 @@ const Needs = () => {
   return (
     <section
       id="besoins"
-      className="scroll-mt-24 my-8 bg-white dark:bg-slate-900 shadow-md rounded-lg p-2 md:p-4 lg:p-6"
+      className="scroll-mt-[132px] md:scroll-mt-[188px] my-8 bg-white dark:bg-slate-900 shadow-md rounded-lg p-2 md:p-4 lg:p-6"
     >
       <h2 className="ml-2 md:ml-0">Bien identifier tes usages</h2>
       {/*----------------------------------------------*/}
@@ -127,7 +127,7 @@ const Needs = () => {
       {/*----------------------------------------------*/}
       {/*--                 critères                 --*/}
       {/*----------------------------------------------*/}
-      <div className="mt-0 mb-4">
+      <div id="criteres-choix" className="scroll-mt-[132px] md:scroll-mt-[188px] mt-0 mb-4">
         <p className="mt-0 mb-0 font-semibold">
           <span className="text-2xl">👉 </span>
           <strong className="font-bold">
@@ -249,7 +249,7 @@ const Needs = () => {
       {/*----------------------------------------------*/}
       {/*--               8 QUESTIONS                --*/}
       {/*----------------------------------------------*/}
-      <div id="8questions" className="scroll-mt-56 mt-4 mb-4 space-y-0">
+      <div id="8questions" className="scroll-mt-[132px] md:scroll-mt-[188px] mt-4 mb-4 space-y-0">
         <p className="mt-0 mb-0 font-semibold">
           <span className="text-2xl">❓ </span>
           <strong className="underline font-bold text-lg">
@@ -306,7 +306,7 @@ const Needs = () => {
       {/*----------------------------------------------*/}
       {/*--         APPEL DU QUIZ INTERACTIF         --*/}
       {/*----------------------------------------------*/}
-      <div id="quiz_profil" className="scroll-mt-56">
+      <div id="quiz_profil" className="scroll-mt-[132px] md:scroll-mt-[188px]">
         <Quiz_Ecran />
       </div>
 

@@ -9,7 +9,7 @@ const Market = () => {
   return (
     <section
       id="marche"
-      className="scroll-mt-24 my-8 space-y-4 bg-white dark:bg-slate-900 shadow-md rounded-lg p-2 md:p-4 lg:p-6 mb-6"
+      className="scroll-mt-[132px] md:scroll-mt-[188px] my-8 space-y-4 bg-white dark:bg-slate-900 shadow-md rounded-lg p-2 md:p-4 lg:p-6 mb-6"
     >
       <h2 className="ml-2 md:ml-0">Le marché</h2>
       <p className="mt-0 mb-0 ml-2 md:ml-0">
@@ -25,6 +25,7 @@ const Market = () => {
       {/* LISTE DES CATEGORIES */}
       <div className="">
         <Accordion
+          keepContentMounted
           isCompact
           selectionMode="multiple"
           defaultExpandedKeys={['1', '2', '3']}
@@ -35,6 +36,8 @@ const Market = () => {
         >
           <AccordionItem
             key="1"
+            id="marche-centre-ville"
+            className="scroll-mt-[132px] md:scroll-mt-[188px]"
             aria-label="Centre-Ville"
             title={
               <span className="flex items-center gap-3">
@@ -136,6 +139,8 @@ const Market = () => {
           </AccordionItem>
           <AccordionItem
             key="2"
+            id="marche-agglomeration"
+            className="scroll-mt-[132px] md:scroll-mt-[188px]"
             aria-label="Agglomération"
             title={
               <span className="flex items-center gap-3">
@@ -225,6 +230,8 @@ const Market = () => {
           </AccordionItem>
           <AccordionItem
             key="3"
+            id="marche-loisir"
+            className="scroll-mt-[132px] md:scroll-mt-[188px]"
             aria-label="Loisir"
             title={
               <span className="flex items-center gap-3">

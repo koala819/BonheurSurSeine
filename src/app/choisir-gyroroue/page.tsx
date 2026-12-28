@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { TitrePageHeader } from '@/src/components/molecules/TitrePages'
 
 import Choice from '@/src/app/choisir-gyroroue/contenu/Choisir_0Choice'
+import NavigationChoisir from '@/src/app/choisir-gyroroue/contenu/Choisir_0Navigation'
 import Market from '@/src/app/choisir-gyroroue/contenu/Choisir_1Market'
 import Marques from '@/src/app/choisir-gyroroue/contenu/Choisir_2Marques'
 import Needs from '@/src/app/choisir-gyroroue/contenu/Choisir_3Needs0'
@@ -29,7 +30,16 @@ const Page = () => {
         <p className="mx-auto max-w-5xl text-left"></p>
         <Choice />
 
-        <div className="space-y-8">
+        <h2
+          id="choisir-au-programme"
+          className="mx-auto mb-3 mt-8 max-w-6xl text-sm font-extrabold uppercase tracking-[0.08em] text-purple-700 dark:text-purple-300"
+        >
+          Au programme&nbsp;?
+        </h2>
+        <NavigationChoisir />
+
+        {/* mt-8 : la compensation de la barre compacte s'appuie sur cette marge */}
+        <div className="mt-8 space-y-8">
           <Market />
           <Marques />
           <Needs />

@@ -252,6 +252,10 @@ const Marques = () => {
         setOpenKeys(['1'])
         setScrollTarget('marques')
       }
+      if (hash === 'marques-niche') {
+        setOpenKeys(['1'])
+        setScrollTarget('marques-niche')
+      }
       if (hash === 'marques-infos') {
         setOpenKeys(['1'])
         setScrollTarget('marques-infos')
@@ -272,16 +276,34 @@ const Marques = () => {
   }, [])
 
   // SCROLL DOUX
+  // Le contenu de l'accordéon est toujours présent (référencement) : on attend
+  // la fin de son ouverture, quand la cible ne bouge plus, avant de défiler.
   useEffect(() => {
     if (!scrollTarget) return
-    const el = document.getElementById(scrollTarget)
-    if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth' }), 300)
+    let frame = 0
+    let derniere = NaN
+    let stable = 0
+    const debut = performance.now()
+    const verifier = () => {
+      const el = document.getElementById(scrollTarget)
+      if (!el) return
+      const position = el.getBoundingClientRect().top + window.scrollY
+      stable = position === derniere ? stable + 1 : 0
+      derniere = position
+      if (stable >= 10 || performance.now() - debut > 2000) {
+        el.scrollIntoView({ behavior: 'smooth' })
+        return
+      }
+      frame = requestAnimationFrame(verifier)
+    }
+    frame = requestAnimationFrame(verifier)
+    return () => cancelAnimationFrame(frame)
   }, [scrollTarget])
 
   return (
     <section
       id="marques"
-      className="scroll-mt-24 my-8 space-y-4 bg-white dark:bg-slate-900
+      className="scroll-mt-[132px] md:scroll-mt-[188px] my-8 space-y-4 bg-white dark:bg-slate-900
       rounded-lg p-2 md:p-4 mb-6
       border border-gray-200 dark:border-slate-800
       shadow-md hover:shadow-lg transition-shadow duration-300
@@ -291,6 +313,7 @@ const Marques = () => {
        hover:-translate-y-[1px] motion-reduce:transform-none motion-reduce:transition-none"
     >
       <Accordion
+        keepContentMounted
         selectedKeys={openKeys}
         onSelectionChange={(keys) => setOpenKeys(Array.from(keys) as string[])}
       >
@@ -335,7 +358,12 @@ const Marques = () => {
 
           {/* INTRO */}
           <div className="mt-8 mb-1">
-            <h4 className="mt-4 mb-1">🌍 Un marché de niche</h4>
+            <h4
+              id="marques-niche"
+              className="scroll-mt-[132px] md:scroll-mt-[188px] mt-4 mb-1"
+            >
+              🌍 Un marché de niche
+            </h4>
             <p className="mt-0 mb-2">
               Contrairement aux grandes industries (vélo, automobile,
               électronique), le marché de la gyroroue reste un secteur{' '}
@@ -420,9 +448,10 @@ const Marques = () => {
           {/* LISTE DES MARQUES */}
           <div
             id="marques-sitesweb"
-            className=" scroll-mt-24 sm:ml-2 md:ml-4 mb-4"
+            className="scroll-mt-[132px] md:scroll-mt-[188px] sm:ml-2 md:ml-4 mb-4"
           >
             <Accordion
+              keepContentMounted
               variant="splitted"
               isCompact
               itemClasses={{
@@ -565,7 +594,7 @@ const Marques = () => {
 
           {/* ----------------------------------------------------- */}
           {/* Se tenir informer */}
-          <h4 className="mt-6 mb-2 scroll-mt-24" id="marques-infos">
+          <h4 className="scroll-mt-[132px] md:scroll-mt-[188px] mt-6 mb-2" id="marques-infos">
             🆕 Se tenir informé ?
           </h4>
           <div className="flex flex-col-reverse sm:flex-row items-center gap-1 mb-8">

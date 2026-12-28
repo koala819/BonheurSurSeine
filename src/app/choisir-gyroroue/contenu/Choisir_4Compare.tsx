@@ -11,7 +11,7 @@ const Compare = () => {
   return (
     <section
       id="comparer"
-      className="scroll-mt-24 my-8 space-y-4 bg-white dark:bg-slate-900 shadow-md rounded-lg p-6 mb-6"
+      className="scroll-mt-[132px] md:scroll-mt-[188px] my-8 space-y-4 bg-white dark:bg-slate-900 shadow-md rounded-lg p-6 mb-6"
     >
       <h2>Comparer</h2>
 
@@ -26,7 +26,9 @@ const Compare = () => {
       </div>
       {/*---------------------CONSTATS--------------------------- */}
       <div className="pt-4">
-        <h4 className="mb-1">➡️ Pas si simple</h4>
+        <h4 id="comparer-complexe" className="scroll-mt-[132px] md:scroll-mt-[188px] mb-1">
+          ➡️ Pas si simple
+        </h4>
         <ul className="list-disc pl-8 space-y-1">
           <li>
             Bien que très petit, le marché propose énormément de modèles.
@@ -127,7 +129,9 @@ const Compare = () => {
       </div>
       {/*---------------------EUC FINDER--------------------------- */}
       <div className="pt-4">
-        <h4 className="mb-1">➡️ EUC Finder</h4>
+        <h4 id="comparer-eucfinder" className="scroll-mt-[132px] md:scroll-mt-[188px] mb-1">
+          ➡️ EUC Finder
+        </h4>
         <div className="flex flex-col min-[520px]:flex-row items-center gap-5 mb-6">
           {/* LOGO */}
           <div className="flex-shrink-0">

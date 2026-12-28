@@ -49,7 +49,7 @@ const parties: Partie[] = [
     label: 'Checklist',
     icone: '📋',
     titre: 'La checklist',
-    texte: 'Aide mémoire pour l’achat d’occasion.',
+    texte: 'Aide-mémoire pour l’achat d’occasion.',
     sousParties: [],
   },
 ]

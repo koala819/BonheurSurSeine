@@ -12,7 +12,7 @@ const Choice = () => {
       {/* Image avec citation */}
 
       {/* Contenu en 2 colonnes */}
-      <div className="max-w-6xl mx-auto grid md:grid-cols-[minmax(400px,1fr)_1fr] gap-2 items-start">
+      <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-4">
         {/* Colonne de gauche */}
         <div className="space-y-2 text-justify text-gray-800 dark:text-gray-200 leading-relaxed">
           <p className="">
@@ -39,37 +39,36 @@ const Choice = () => {
             </strong>
             .
           </p>
-          <div>
-            <div className="mt-4 space-y-1 rounded-2xl bg-gradient-to-br from-purple-200 via-purple-100 to-purple-50 p-6 text-center shadow-md transition-[box-shadow,transform] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg motion-reduce:transform-none motion-reduce:transition-none dark:from-purple-950/80 dark:via-purple-950 dark:to-purple-900 md:ml-2 md:mr-2 md:mt-0">
-              <p>
-                ➡️ J&apos;invite chacun, quand il le peut, à{' '}
-                <strong className="text-purple-800 dark:text-purple-300">
-                  tester les roues pour se faire son propre avis
-                </strong>
-                .
-              </p>
-              <p>
-                ⚠️ Et pour t&apos;aider à y voir clair, tu trouveras ci-dessous{' '}
-                <Link
-                  href="/choisir-gyroroue#8questions"
-                  className="link-style font-bold text-purple-800 dark:text-purple-300"
-                >
-                  8&nbsp;questions <i>essentielles</i>
-                </Link>{' '}
-                à te poser pour faire ton choix.
-              </p>
-            </div>
+
+          <div className="mt-4 space-y-1 rounded-2xl bg-gradient-to-br from-purple-200 via-purple-100 to-purple-50 p-6 text-center shadow-md transition-[box-shadow,transform] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg motion-reduce:transform-none motion-reduce:transition-none dark:from-purple-950/80 dark:via-purple-950 dark:to-purple-900 md:ml-2 md:mr-2">
+            <p>
+              ➡️ J&apos;invite chacun, quand il le peut, à{' '}
+              <strong className="text-purple-800 dark:text-purple-300">
+                tester les roues pour se faire son propre avis
+              </strong>
+              .
+            </p>
+            <p>
+              ⚠️ Et pour t&apos;aider à y voir clair, tu trouveras ci-dessous{' '}
+              <Link
+                href="/choisir-gyroroue#8questions"
+                className="link-style font-bold text-purple-800 dark:text-purple-300"
+              >
+                8&nbsp;questions <i>essentielles</i>
+              </Link>{' '}
+              à te poser pour faire ton choix.
+            </p>
           </div>
         </div>
 
         {/* Colonne de droite */}
-        <div className="relative max-w-4xl mx-auto order-first md:order-last">
+        <div className="relative min-h-52 overflow-hidden rounded-2xl shadow-lg">
           <Image
             src={HeroPhoto}
             alt="Personne avec une roue"
-            width={900}
-            height={500}
-            className="w-full max-w-lg mx-auto rounded-2xl object-cover object-center shadow-lg h-auto"
+            fill
+            sizes="(min-width: 768px) 50vw, 100vw"
+            className="object-cover object-center"
             priority
             placeholder="blur"
           />
@@ -79,6 +78,7 @@ const Choice = () => {
           </div>
         </div>
       </div>
+
       {/* Invitation Discord */}
       <div className="mt-4 text-center ">
         <Link
