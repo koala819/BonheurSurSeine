@@ -371,7 +371,9 @@ export function Top() {
                   className="inline-flex items-center gap-1 whitespace-nowrap rounded-xl px-1 py-1.5 text-xs font-semibold text-white transition-colors duration-150 ease-out hover:bg-text-link/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-text-link dark:hover:bg-orange-900/50 dark:focus-visible:outline-orange-600 lg:px-3 lg:text-sm motion-reduce:transition-none"
                 >
                   <span className="relative inline-flex flex-col items-center">
-                    <span className="capitalize lg:text-xl">{group.label}</span>
+                    <span className="capitalize sm:text-base md:text-lg lg:text-xl">
+                      {group.label}
+                    </span>
                     {active && (
                       <span
                         aria-hidden="true"
@@ -417,7 +419,7 @@ export function Top() {
                                   : 'border-l-2 border-transparent text-slate-700 hover:border-text-link hover:bg-text-link/10 hover:text-slate-950 dark:text-slate-200 dark:hover:border-orange-600 dark:hover:bg-orange-900/30 dark:hover:text-white'
                               }`}
                             >
-                              <span className="text-[14px]">
+                              <span className="text-[14px] lg:text-[16px]">
                                 🔸{item.label}
                               </span>
                             </Link>

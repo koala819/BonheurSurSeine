@@ -20,27 +20,6 @@ export const metadata: Metadata = {
   },
 }
 
-const parcours = [
-  {
-    href: '#acheter-neuf',
-    icone: '🛒',
-    titre: 'J’achète neuf',
-    texte: 'Vendeur, garantie, magasin ou en ligne.',
-  },
-  {
-    href: '#acheter-occasion',
-    icone: '🔎',
-    titre: 'En occasion',
-    texte: 'De l’annonce à la vente, en 5\u00a0étapes.',
-  },
-  {
-    href: '#acheter-checklist-occasion',
-    icone: '📋',
-    titre: 'La checklist',
-    texte: 'Aide mémoire pour l’achat d’occasion.',
-  },
-]
-
 export default function Page() {
   return (
     <div
@@ -85,42 +64,17 @@ export default function Page() {
           </div>
         </div>
 
-        {/* Les 3 parcours */}
-        <nav aria-labelledby="par-ou-commencer">
-          <h2
-            id="par-ou-commencer"
-            className="mb-3 text-xl font-bold text-brown-900 dark:text-brown-200 md:text-2xl"
-          >
-            Par où commencer&nbsp;?
-          </h2>
-          <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-3">
-            {parcours.map(({ href, icone, titre, texte }) => (
-              <li key={href}>
-                <a
-                  href={href}
-                  className="group flex h-full flex-col gap-2 rounded-2xl border border-brown-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-brown-500 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brown-700 motion-reduce:transition-none motion-reduce:hover:translate-y-0 dark:border-brown-900 dark:bg-slate-900 dark:hover:border-brown-500"
-                >
-                  <span className="flex w-full items-center gap-1">
-                    <span aria-hidden="true" className="text-2xl">
-                      {icone}
-                    </span>
-                    <span className="text-base font-bold text-brown-900 dark:text-brown-200 md:text-lg">
-                      {titre}
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className="ml-auto text-xl text-brown-700 transition-transform group-hover:translate-x-1 motion-reduce:transition-none dark:text-brown-300"
-                    >
-                      →
-                    </span>
-                  </span>
-                  <span className="text-sm text-slate-600 dark:text-slate-300">
-                    {texte}
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
+        {/* Les 3 parcours : affichés en grand par la barre de navigation */}
+        <h2
+          id="par-ou-commencer"
+          className="mb-0 text-xl font-bold text-brown-900 dark:text-brown-200 md:text-2xl"
+        >
+          Par où commencer&nbsp;?
+        </h2>
+      </div>
+
+      <NavigationAchat
+        complement={
           <p className="mb-0 mt-3 text-center text-sm md:text-base">
             Ta roue n&apos;est pas encore choisie&nbsp;?{' '}
             <Link
@@ -131,10 +85,8 @@ export default function Page() {
             </Link>
             .
           </p>
-        </nav>
-      </div>
-
-      <NavigationAchat />
+        }
+      />
 
       <AchatNeuf />
 

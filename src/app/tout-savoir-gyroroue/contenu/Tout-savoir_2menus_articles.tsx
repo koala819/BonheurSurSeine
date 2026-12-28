@@ -118,8 +118,16 @@ const guides = [
     sections: [
       { label: 'Acheter neuf', href: '/acheter-gyroroue#acheter-neuf' },
       {
+        label: 'Le vendeur',
+        href: '/acheter-gyroroue#acheter-neuf-vendeur',
+      },
+      {
         label: 'La garantie',
         href: '/acheter-gyroroue#acheter-neuf-garantie',
+      },
+      {
+        label: 'Où acheter',
+        href: '/acheter-gyroroue#acheter-neuf-ou',
       },
       {
         label: 'Acheter d’occasion',

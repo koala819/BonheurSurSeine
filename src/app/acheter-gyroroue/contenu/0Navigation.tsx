@@ -1,15 +1,28 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import {
+  type ReactNode,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react'
 
 type Lien = { id: string; label: string }
-type Partie = Lien & { icone: string; sousParties: Lien[] }
+type Partie = Lien & {
+  icone: string
+  titre: string
+  texte: string
+  sousParties: Lien[]
+}
 
 const parties: Partie[] = [
   {
     id: 'acheter-neuf',
     label: 'Neuve',
     icone: '🛒',
+    titre: 'J’achète neuf',
+    texte: 'Vendeur, garantie, magasin ou en ligne.',
     sousParties: [
       { id: 'acheter-neuf-vendeur', label: 'Le vendeur' },
       { id: 'acheter-neuf-garantie', label: 'La garantie' },
@@ -21,6 +34,8 @@ const parties: Partie[] = [
     id: 'acheter-occasion',
     label: 'D’occasion',
     icone: '🔎',
+    titre: 'En occasion',
+    texte: 'De l’annonce à la vente, en 5\u00a0étapes.',
     sousParties: [
       { id: 'annonce', label: '1. L’annonce' },
       { id: 'questions-a-poser', label: '2. Les questions' },
@@ -33,14 +48,26 @@ const parties: Partie[] = [
     id: 'acheter-checklist-occasion',
     label: 'Checklist',
     icone: '📋',
+    titre: 'La checklist',
+    texte: 'Aide mémoire pour l’achat d’occasion.',
     sousParties: [],
   },
 ]
 
 type Actif = { partie: string | null; sousPartie: string | null }
 
-export default function NavigationAchat() {
+// En haut de page, la barre affiche les 3 parcours en grandes cartes (avec
+// `complement` en dessous) ; dès qu'elle se colle sous l'en-tête, elle passe
+// en version compacte.
+export default function NavigationAchat({
+  complement,
+}: {
+  complement?: ReactNode
+}) {
   const barre = useRef<HTMLElement>(null)
+  const compactActuel = useRef(false)
+  const hauteurDeployee = useRef(0)
+  const [compact, setCompact] = useState(false)
   const [actif, setActif] = useState<Actif>({
     partie: null,
     sousPartie: null,
@@ -53,7 +80,24 @@ export default function NavigationAchat() {
     let frame = 0
     const update = () => {
       frame = 0
-      const limite = (barre.current?.getBoundingClientRect().bottom ?? 0) + 40
+      const nav = barre.current
+      if (!nav) return
+
+      // La barre est collée dès que sa place normale (sous le bloc précédent) passe sous l'en-tête
+      const style = getComputedStyle(nav)
+      const haut = parseFloat(style.top) || 0
+      const precedent = nav.previousElementSibling
+      const hautNormal = precedent
+        ? precedent.getBoundingClientRect().bottom + parseFloat(style.marginTop)
+        : nav.getBoundingClientRect().top
+      const colle = hautNormal < haut
+      if (colle && !compactActuel.current) {
+        hauteurDeployee.current = nav.offsetHeight
+      }
+      compactActuel.current = colle
+      setCompact(colle)
+
+      const limite = nav.getBoundingClientRect().bottom + 40
       const depassee = (id: string) => {
         const element = document.getElementById(id)
         return !!element && element.getBoundingClientRect().top <= limite
@@ -97,6 +141,21 @@ export default function NavigationAchat() {
     }
   }, [])
 
+  // En passant en compact, la barre rétrécit : une marge compense la différence
+  // pour que le contenu en dessous ne remonte pas d'un coup. Elle fusionne avec
+  // la marge haute du bloc suivant, d'où son ajout.
+  useLayoutEffect(() => {
+    const nav = barre.current
+    if (!nav) return
+    const suivant = nav.nextElementSibling
+    const margeSuivant = suivant
+      ? parseFloat(getComputedStyle(suivant).marginTop) || 0
+      : 0
+    nav.style.marginBottom = compact
+      ? `${Math.max(0, hauteurDeployee.current - nav.offsetHeight) + margeSuivant}px`
+      : ''
+  }, [compact])
+
   // Une ancre placée dans un bloc repliable ouvre ce bloc
   useEffect(() => {
     const ouvrir = () => {
@@ -122,56 +181,102 @@ export default function NavigationAchat() {
     <nav
       ref={barre}
       aria-label="Navigation dans la page"
-      className="sticky top-[65px] z-40 -mx-2 border-b border-brown-200 bg-white/95 px-2 shadow-sm backdrop-blur dark:border-brown-900 dark:bg-slate-900/95 sm:-mx-4 sm:px-4 md:top-[81px] md:-mx-6 md:px-6 lg:-mx-8 lg:px-8 print:hidden"
+      className={`sticky top-[65px] z-40 -mx-2 !mt-3 px-2 sm:-mx-4 sm:px-4 md:top-[81px] md:-mx-6 md:px-6 lg:-mx-8 lg:px-8 print:hidden ${
+        compact
+          ? 'border-b border-brown-200 bg-white/95 shadow-sm backdrop-blur dark:border-brown-900 dark:bg-slate-900/95'
+          : ''
+      }`}
     >
-      <ul className="m-0 flex list-none gap-0.5 p-0 py-1.5 sm:gap-1">
-        {parties.map(({ id, label, icone }) => {
-          const estActif = actif.partie === id
-          return (
-            <li key={id} className="min-w-0 flex-1">
-              <a
-                href={`#${id}`}
-                aria-current={estActif ? 'location' : undefined}
-                className={`flex min-h-10 items-center justify-center gap-1.5 rounded-lg px-1 font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brown-700 motion-reduce:transition-none ${
-                  estActif
-                    ? 'bg-brown-700 text-white dark:bg-brown-600'
-                    : 'text-brown-900 hover:bg-brown-100 dark:text-brown-200 dark:hover:bg-brown-900'
-                }`}
-              >
-                <span aria-hidden="true" className="hidden text-base sm:inline">
-                  {icone}
-                </span>
-                <span className="truncate text-sm md:text-base">{label}</span>
-              </a>
-            </li>
-          )
-        })}
-      </ul>
-      {/* Hauteur fixe : la barre ne saute pas quand la ligne est vide */}
-      <ul
-        className={`m-0 hidden min-h-[38px] list-none gap-1.5 overflow-x-auto p-0 pb-2 md:flex ${
-          centrer ? 'justify-center' : ''
-        }`}
-      >
-        {partieAffichee.sousParties.map(({ id, label }) => {
-          const estActif = actif.sousPartie === id
-          return (
-            <li key={id}>
-              <a
-                href={`#${id}`}
-                aria-current={estActif ? 'location' : undefined}
-                className={`block whitespace-nowrap rounded-full border px-3 py-1 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brown-700 motion-reduce:transition-none ${
-                  estActif
-                    ? 'border-brown-600 bg-brown-100 text-brown-900 dark:border-brown-400 dark:bg-brown-900 dark:text-brown-100'
-                    : 'border-brown-200 text-slate-700 hover:border-brown-400 hover:bg-brown-50 dark:border-brown-900 dark:text-slate-300 dark:hover:border-brown-600 dark:hover:bg-brown-950'
-                }`}
-              >
-                {label}
-              </a>
-            </li>
-          )
-        })}
-      </ul>
+      {!compact && (
+        <>
+          <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-3">
+            {parties.map(({ id, icone, titre, texte }) => (
+              <li key={id}>
+                <a
+                  href={`#${id}`}
+                  className="group flex h-full flex-col gap-2 rounded-2xl border border-brown-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-brown-500 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brown-700 motion-reduce:transition-none motion-reduce:hover:translate-y-0 dark:border-brown-900 dark:bg-slate-900 dark:hover:border-brown-500"
+                >
+                  <span className="flex w-full items-center gap-1">
+                    <span aria-hidden="true" className="text-2xl">
+                      {icone}
+                    </span>
+                    <span className="text-base font-bold text-brown-900 dark:text-brown-200 md:text-lg">
+                      {titre}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="ml-auto text-xl text-brown-700 transition-transform group-hover:translate-x-1 motion-reduce:transition-none dark:text-brown-300"
+                    >
+                      →
+                    </span>
+                  </span>
+                  <span className="text-sm text-slate-600 dark:text-slate-300">
+                    {texte}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          {complement}
+        </>
+      )}
+      {compact && (
+        <>
+          <ul className="m-0 flex list-none gap-0.5 p-0 py-1.5 sm:gap-1">
+            {parties.map(({ id, label, icone }) => {
+              const estActif = actif.partie === id
+              return (
+                <li key={id} className="min-w-0 flex-1">
+                  <a
+                    href={`#${id}`}
+                    aria-current={estActif ? 'location' : undefined}
+                    className={`flex min-h-10 items-center justify-center gap-1.5 rounded-lg px-1 font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brown-700 motion-reduce:transition-none ${
+                      estActif
+                        ? 'bg-brown-700 text-white dark:bg-brown-600'
+                        : 'text-brown-900 hover:bg-brown-100 dark:text-brown-200 dark:hover:bg-brown-900'
+                    }`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="hidden text-base sm:inline"
+                    >
+                      {icone}
+                    </span>
+                    <span className="truncate text-sm md:text-base">
+                      {label}
+                    </span>
+                  </a>
+                </li>
+              )
+            })}
+          </ul>
+          {/* Hauteur fixe : la barre ne saute pas quand la ligne est vide */}
+          <ul
+            className={`m-0 hidden min-h-[38px] list-none gap-1.5 overflow-x-auto p-0 pb-2 md:flex ${
+              centrer ? 'justify-center' : ''
+            }`}
+          >
+            {partieAffichee.sousParties.map(({ id, label }) => {
+              const estActif = actif.sousPartie === id
+              return (
+                <li key={id}>
+                  <a
+                    href={`#${id}`}
+                    aria-current={estActif ? 'location' : undefined}
+                    className={`block whitespace-nowrap rounded-full border px-3 py-1 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brown-700 motion-reduce:transition-none ${
+                      estActif
+                        ? 'border-brown-600 bg-brown-100 text-brown-900 dark:border-brown-400 dark:bg-brown-900 dark:text-brown-100'
+                        : 'border-brown-200 text-slate-700 hover:border-brown-400 hover:bg-brown-50 dark:border-brown-900 dark:text-slate-300 dark:hover:border-brown-600 dark:hover:bg-brown-950'
+                    }`}
+                  >
+                    {label}
+                  </a>
+                </li>
+              )
+            })}
+          </ul>
+        </>
+      )}
     </nav>
   )
 }

@@ -130,8 +130,20 @@ const sections = [
     items: [
       { label: '🛒 Acheter neuf', href: '/acheter-gyroroue#acheter-neuf' },
       {
+        label: '🛒 Acheter neuf - le bon vendeur',
+        href: '/acheter-gyroroue#acheter-neuf-vendeur',
+      },
+      {
         label: '🛒 Acheter neuf - la garantie',
         href: '/acheter-gyroroue#acheter-neuf-garantie',
+      },
+      {
+        label: '🛒 Acheter neuf - où acheter',
+        href: '/acheter-gyroroue#acheter-neuf-ou',
+      },
+      {
+        label: "🛒 Acheter neuf - à l'étranger",
+        href: '/acheter-gyroroue#acheter-neuf-marques',
       },
       {
         label: '🔎 Acheter d’occasion',
