@@ -6,8 +6,8 @@ import Link from 'next/link'
 
 import { decalageAncre } from './ancres'
 
+import vente from '@/public/3.acheter/Vente_occasion_bleu.jpeg'
 import gyroroues from '@/public/3.acheter/gyroroues_bss_202402.jpg'
-import vente from '@/public/5.guide/Vente_occasion_bleu.jpeg'
 
 const etapes = [
   { id: 'annonce', titre: 'L’annonce', resume: 'Repérer une bonne affaire' },
@@ -592,7 +592,7 @@ export default function GuideOccasion() {
             <p className="mb-2">Modèle disponible&nbsp;:</p>
             <div className="flex flex-col gap-2 sm:flex-row">
               <Link
-                href="/5.guide/BSS-Exemple - Attestation de vente - lettre de cession.pdf"
+                href="/3.acheter/BSS-Exemple - Attestation de vente - lettre de cession (2026-12).pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 rounded-lg bg-brown-700 px-4 py-2 font-semibold text-white shadow-sm hover:bg-brown-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brown-700 dark:bg-brown-300 dark:text-brown-950 dark:hover:bg-brown-200"
@@ -601,7 +601,7 @@ export default function GuideOccasion() {
                 Modèle&nbsp;PDF
               </Link>
               <Link
-                href="/5.guide/BSS-Exemple - Attestation de vente - lettre de cession.docx"
+                href="/3.acheter/BSS-Exemple - Attestation de vente - lettre de cession (2026-12).docx"
                 download
                 className="inline-flex items-center justify-center gap-2 rounded-lg border border-brown-700 bg-white px-4 py-2 font-semibold text-brown-900 shadow-sm hover:bg-brown-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brown-700 dark:border-brown-300 dark:bg-slate-900 dark:text-brown-100 dark:hover:bg-brown-900"
               >

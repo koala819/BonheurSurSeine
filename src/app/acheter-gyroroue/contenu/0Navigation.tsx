@@ -67,6 +67,8 @@ export default function NavigationAchat({
   const barre = useRef<HTMLElement>(null)
   const compactActuel = useRef(false)
   const hauteurDeployee = useRef(0)
+  // Estimation mobile, remplacée par la mesure au premier passage en compact
+  const hauteurCompacte = useRef(53)
   const [compact, setCompact] = useState(false)
   const [actif, setActif] = useState<Actif>({
     partie: null,
@@ -83,17 +85,16 @@ export default function NavigationAchat({
       const nav = barre.current
       if (!nav) return
 
-      // La barre est collée dès que sa place normale (sous le bloc précédent) passe sous l'en-tête
+      // La barre passe en compact quand, sous l'en-tête, il ne reste des cartes que la hauteur de la version compacte
       const style = getComputedStyle(nav)
       const haut = parseFloat(style.top) || 0
       const precedent = nav.previousElementSibling
       const hautNormal = precedent
         ? precedent.getBoundingClientRect().bottom + parseFloat(style.marginTop)
         : nav.getBoundingClientRect().top
-      const colle = hautNormal < haut
-      if (colle && !compactActuel.current) {
-        hauteurDeployee.current = nav.offsetHeight
-      }
+      if (!compactActuel.current) hauteurDeployee.current = nav.offsetHeight
+      const colle =
+        hautNormal + hauteurDeployee.current < haut + hauteurCompacte.current
       compactActuel.current = colle
       setCompact(colle)
 
@@ -147,6 +148,7 @@ export default function NavigationAchat({
   useLayoutEffect(() => {
     const nav = barre.current
     if (!nav) return
+    if (compact) hauteurCompacte.current = nav.offsetHeight
     const suivant = nav.nextElementSibling
     const margeSuivant = suivant
       ? parseFloat(getComputedStyle(suivant).marginTop) || 0
@@ -181,10 +183,10 @@ export default function NavigationAchat({
     <nav
       ref={barre}
       aria-label="Navigation dans la page"
-      className={`sticky top-[65px] z-40 -mx-2 !mt-3 px-2 sm:-mx-4 sm:px-4 md:top-[81px] md:-mx-6 md:px-6 lg:-mx-8 lg:px-8 print:hidden ${
+      className={`top-[65px] z-40 -mx-2 !mt-3 px-2 sm:-mx-4 sm:px-4 md:top-[81px] md:-mx-6 md:px-6 lg:-mx-8 lg:px-8 print:hidden ${
         compact
-          ? 'border-b border-brown-200 bg-white/95 shadow-sm backdrop-blur dark:border-brown-900 dark:bg-slate-900/95'
-          : ''
+          ? 'sticky border-b border-brown-200 bg-white/95 shadow-sm backdrop-blur dark:border-brown-900 dark:bg-slate-900/95'
+          : 'static'
       }`}
     >
       {!compact && (
