@@ -1,12 +1,6 @@
 'use client'
 
-import {
-  type ReactNode,
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-} from 'react'
+import { type ReactNode, useEffect, useRef, useState } from 'react'
 
 type Lien = { id: string; label: string }
 type Partie = Lien & {
@@ -56,19 +50,17 @@ const parties: Partie[] = [
 
 type Actif = { partie: string | null; sousPartie: string | null }
 
-// En haut de page, la barre affiche les 3 parcours en grandes cartes (avec
-// `complement` en dessous) ; dès qu'elle se colle sous l'en-tête, elle passe
-// en version compacte.
+// En haut de page, les 3 parcours s'affichent en grandes cartes (avec
+// `complement` en dessous) ; quand elles sortent de l'écran, une barre compacte
+// apparaît sous l'en-tête. La hauteur de la page ne change jamais, sinon le
+// navigateur recale le défilement.
 export default function NavigationAchat({
   complement,
 }: {
   complement?: ReactNode
 }) {
   const barre = useRef<HTMLElement>(null)
-  const compactActuel = useRef(false)
-  const hauteurDeployee = useRef(0)
-  // Estimation mobile, remplacée par la mesure au premier passage en compact
-  const hauteurCompacte = useRef(53)
+  const cartes = useRef<HTMLElement>(null)
   const [compact, setCompact] = useState(false)
   const [actif, setActif] = useState<Actif>({
     partie: null,
@@ -83,20 +75,13 @@ export default function NavigationAchat({
     const update = () => {
       frame = 0
       const nav = barre.current
-      if (!nav) return
+      if (!nav?.parentElement || !cartes.current) return
 
-      // La barre passe en compact quand, sous l'en-tête, il ne reste des cartes que la hauteur de la version compacte
-      const style = getComputedStyle(nav)
-      const haut = parseFloat(style.top) || 0
-      const precedent = nav.previousElementSibling
-      const hautNormal = precedent
-        ? precedent.getBoundingClientRect().bottom + parseFloat(style.marginTop)
-        : nav.getBoundingClientRect().top
-      if (!compactActuel.current) hauteurDeployee.current = nav.offsetHeight
-      const colle =
-        hautNormal + hauteurDeployee.current < haut + hauteurCompacte.current
-      compactActuel.current = colle
-      setCompact(colle)
+      // La barre apparaît quand les cartes restantes tiennent dans sa hauteur
+      const haut = parseFloat(getComputedStyle(nav.parentElement).top) || 0
+      setCompact(
+        cartes.current.getBoundingClientRect().bottom < haut + nav.offsetHeight,
+      )
 
       const limite = nav.getBoundingClientRect().bottom + 40
       const depassee = (id: string) => {
@@ -142,22 +127,6 @@ export default function NavigationAchat({
     }
   }, [])
 
-  // En passant en compact, la barre rétrécit : une marge compense la différence
-  // pour que le contenu en dessous ne remonte pas d'un coup. Elle fusionne avec
-  // la marge haute du bloc suivant, d'où son ajout.
-  useLayoutEffect(() => {
-    const nav = barre.current
-    if (!nav) return
-    if (compact) hauteurCompacte.current = nav.offsetHeight
-    const suivant = nav.nextElementSibling
-    const margeSuivant = suivant
-      ? parseFloat(getComputedStyle(suivant).marginTop) || 0
-      : 0
-    nav.style.marginBottom = compact
-      ? `${Math.max(0, hauteurDeployee.current - nav.offsetHeight) + margeSuivant}px`
-      : ''
-  }, [compact])
-
   // Une ancre placée dans un bloc repliable ouvre ce bloc
   useEffect(() => {
     const ouvrir = () => {
@@ -180,50 +149,16 @@ export default function NavigationAchat({
   const centrer = partieAffichee.id === 'acheter-occasion'
 
   return (
-    <nav
-      ref={barre}
-      aria-label="Navigation dans la page"
-      className={`top-[65px] z-40 -mx-2 !mt-3 px-2 sm:-mx-4 sm:px-4 md:top-[81px] md:-mx-6 md:px-6 lg:-mx-8 lg:px-8 print:hidden ${
-        compact
-          ? 'sticky border-b border-brown-200 bg-white/95 shadow-sm backdrop-blur dark:border-brown-900 dark:bg-slate-900/95'
-          : 'static'
-      }`}
-    >
-      {!compact && (
-        <>
-          <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-3">
-            {parties.map(({ id, icone, titre, texte }) => (
-              <li key={id}>
-                <a
-                  href={`#${id}`}
-                  className="group flex h-full flex-col gap-2 rounded-2xl border border-brown-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-brown-500 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brown-700 motion-reduce:transition-none motion-reduce:hover:translate-y-0 dark:border-brown-900 dark:bg-slate-900 dark:hover:border-brown-500"
-                >
-                  <span className="flex w-full items-center gap-1">
-                    <span aria-hidden="true" className="text-2xl">
-                      {icone}
-                    </span>
-                    <span className="text-base font-bold text-brown-900 dark:text-brown-200 md:text-lg">
-                      {titre}
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className="ml-auto text-xl text-brown-700 transition-transform group-hover:translate-x-1 motion-reduce:transition-none dark:text-brown-300"
-                    >
-                      →
-                    </span>
-                  </span>
-                  <span className="text-sm text-slate-600 dark:text-slate-300">
-                    {texte}
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-          {complement}
-        </>
-      )}
-      {compact && (
-        <>
+    <>
+      {/* Hauteur nulle : la barre compacte ne prend aucune place dans la page */}
+      <div className="sticky top-[65px] z-40 !m-0 h-0 md:top-[81px] print:hidden">
+        <nav
+          ref={barre}
+          aria-label="Navigation dans la page"
+          className={`-mx-2 border-b border-brown-200 bg-white/95 px-2 shadow-sm backdrop-blur dark:border-brown-900 dark:bg-slate-900/95 sm:-mx-4 sm:px-4 md:-mx-6 md:px-6 lg:-mx-8 lg:px-8 ${
+            compact ? '' : 'invisible'
+          }`}
+        >
           <ul className="m-0 flex list-none gap-0.5 p-0 py-1.5 sm:gap-1">
             {parties.map(({ id, label, icone }) => {
               const estActif = actif.partie === id
@@ -277,8 +212,44 @@ export default function NavigationAchat({
               )
             })}
           </ul>
-        </>
-      )}
-    </nav>
+        </nav>
+      </div>
+
+      <nav
+        ref={cartes}
+        aria-label="Sommaire de la page"
+        className="!mt-3 print:hidden"
+      >
+        <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-3">
+          {parties.map(({ id, icone, titre, texte }) => (
+            <li key={id}>
+              <a
+                href={`#${id}`}
+                className="group flex h-full flex-col gap-2 rounded-2xl border border-brown-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-brown-500 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brown-700 motion-reduce:transition-none motion-reduce:hover:translate-y-0 dark:border-brown-900 dark:bg-slate-900 dark:hover:border-brown-500"
+              >
+                <span className="flex w-full items-center gap-1">
+                  <span aria-hidden="true" className="text-2xl">
+                    {icone}
+                  </span>
+                  <span className="text-base font-bold text-brown-900 dark:text-brown-200 md:text-lg">
+                    {titre}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="ml-auto text-xl text-brown-700 transition-transform group-hover:translate-x-1 motion-reduce:transition-none dark:text-brown-300"
+                  >
+                    →
+                  </span>
+                </span>
+                <span className="text-sm text-slate-600 dark:text-slate-300">
+                  {texte}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        {complement}
+      </nav>
+    </>
   )
 }
