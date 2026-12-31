@@ -83,303 +83,391 @@ const CodeRoute = () => {
         à connaître.
       </p>
       {/*-------------------------------------------*/}
-      {/* Section avec 2 capsules de même hauteur */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-        {/* Capsule CIRCULATION */}
-        <div className="bg-gradient-to-br from-stone-200 to-stone-100 dark:from-stone-900 dark:to-stone-800 border border-stone-200 dark:border-stone-700 p-4 rounded-xl flex flex-col">
-          <h4
-            id="code-circulation"
-            className="scroll-mt-24 font-semibold mb-3 text-stone-900 dark:text-stone-200"
-          >
-            🚴‍♂️ CIRCULATION
+      {/* Les règles : obligations, interdictions et disposition particulière */}
+      <div
+        id="code-circulation"
+        className="grid scroll-mt-24 grid-cols-1 gap-4 mb-4 md:grid-cols-2"
+      >
+        {/* OBLIGATIONS */}
+        <section
+          id="code-equipement"
+          className="scroll-mt-24 rounded-xl border border-emerald-300 bg-emerald-50 p-4 dark:border-emerald-800 dark:bg-emerald-950/30"
+        >
+          <h4 className="mb-3 font-semibold text-emerald-800 dark:text-emerald-200">
+            LES OBLIGATIONS
           </h4>
-          <ul className="list-disc space-y-2 list-outside ml-4 text-sm flex-1 text-gray-800 dark:text-gray-100">
-            <li className="text-sm">
-              Interdiction de circuler sur les{' '}
-              <span className="text-sm font-semibold text-amber-950 dark:text-amber-100/80">
-                trottoirs
-              </span>{' '}
-              (
-              <Link
-                href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048035783/"
-                target="_blank"
-                className="link-style-code-de-la-route"
-              >
-                R412-43-1
-              </Link>
-              ).
-            </li>
-            <li className="text-sm">
-              Obligation d&apos;emprunter les{' '}
-              <span className="text-sm font-semibold text-amber-950 dark:text-amber-100/80">
-                pistes cyclables
-              </span>{' '}
-              si elles existent (
-              <Link
-                href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048035783/"
-                target="_blank"
-                className="link-style-code-de-la-route"
-              >
-                R412-43-1
-              </Link>
-              ).
-            </li>
-            <li className="text-sm">
-              Interdiction de circuler sur les routes où la vitesse est
-              &gt;50km/h et sur les routes{' '}
-              <span className="text-sm font-semibold text-amber-950 dark:text-amber-100/80">
-                hors agglomération
+          <ul className="space-y-3 text-sm text-gray-800 dark:text-gray-100">
+            <li className="flex items-start gap-2">
+              <span aria-hidden="true" className="shrink-0 font-bold">
+                ✓
               </span>
-              , sauf sur pistes cyclables et voies vertes (
-              <Link
-                href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048035783/"
-                target="_blank"
-                className="link-style-code-de-la-route"
-              >
-                R412-43-1
-              </Link>
-              ).
+              <span>
+                <span className="text-sm font-semibold text-amber-950 dark:text-amber-100/80">
+                  Âge minimum : 14 ans
+                </span>{' '}
+                (
+                <Link
+                  href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048035778"
+                  target="_blank"
+                  className="link-style-code-de-la-route"
+                >
+                  §I R412-43-3
+                </Link>
+                ).
+              </span>
             </li>
-            <li className="text-sm">
-              Interdiction de tenir un{' '}
-              <span className="text-sm font-semibold text-amber-950 dark:text-amber-100/80">
-                téléphone en main
-              </span>{' '}
-              (
-              <Link
-                href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000041910422/"
-                target="_blank"
-                className="link-style-code-de-la-route"
-              >
-                R412-6-1
-              </Link>{' '}
-              et{' '}
-              <Link
-                href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000019277064/"
-                target="_blank"
-                className="link-style-code-de-la-route"
-              >
-                R412-6-2
-              </Link>
-              ).
+            <li className="flex items-start gap-2">
+              <span aria-hidden="true" className="shrink-0 font-bold">
+                ✓
+              </span>
+              <span>
+                Emprunter les{' '}
+                <span className="text-sm font-semibold text-amber-950 dark:text-amber-100/80">
+                  pistes cyclables
+                </span>{' '}
+                si elles existent (
+                <Link
+                  href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048035783/"
+                  target="_blank"
+                  className="link-style-code-de-la-route"
+                >
+                  R412-43-1
+                </Link>
+                ).
+              </span>
             </li>
-            <li className="text-sm">
-              Interdiction de porter des{' '}
-              <span className="text-sm font-semibold text-amber-950 dark:text-amber-100/80">
-                écouteurs ou oreillettes
-              </span>{' '}
-              (
-              <Link
-                href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000041910422"
-                target="_blank"
-                className="link-style-code-de-la-route"
-              >
-                R412-6-1
-              </Link>
-              ).
+            <li className="flex items-start gap-2">
+              <span aria-hidden="true" className="shrink-0 font-bold">
+                ✓
+              </span>
+              <span>
+                <span className="text-sm font-semibold text-amber-950 dark:text-amber-100/80">
+                  Vitesse maximale de 25 km/h
+                </span>{' '}
+                par construction ou par bridage (
+                <Link
+                  href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000039478722/"
+                  target="_blank"
+                  className="link-style-code-de-la-route"
+                >
+                  §6.15 du R311-1
+                </Link>
+                ,{' '}
+                <Link
+                  href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042266055"
+                  target="_blank"
+                  className="link-style-code-de-la-route"
+                >
+                  R317-23-1
+                </Link>{' '}
+                et{' '}
+                <Link
+                  href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000039276031"
+                  target="_blank"
+                  className="link-style-code-de-la-route"
+                >
+                  R321-4-2
+                </Link>
+                ).
+              </span>
             </li>
-            <li className="text-sm">
-              Utilisation possible du{' '}
-              <span className="text-sm font-semibold text-amber-950 dark:text-amber-100/80">
-                panneau M12
-              </span>{' '}
-              (cf.{' '}
-              <Link
-                href="/le-petit-dico-bonheur"
-                className="link-style-code-de-la-route"
-              >
-                Le P&apos;tit Dico du Bonheur
-              </Link>
-              ) en cédant le passage aux piétons et aux autres usagers (
-              <Link
-                href="https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000049319384/2024-03-24#LEGIARTI000049319384"
-                target="_blank"
-                className="link-style-code-de-la-route"
-              >
-                article 2-1 màj le 15/03/2024
-              </Link>
-              ).
+            <li className="flex items-start gap-2">
+              <span aria-hidden="true" className="shrink-0 font-bold">
+                ✓
+              </span>
+              <span>
+                Être équipé d&apos;
+                <span className="text-sm font-semibold text-amber-950 dark:text-amber-100/80">
+                  une sonnette
+                </span>{' '}
+                (klaxon électrique non valable{' '}
+                <Link
+                  href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000039277997"
+                  target="_blank"
+                  className="link-style-code-de-la-route whitespace-nowrap"
+                >
+                  R313-33
+                </Link>
+                ).
+              </span>
             </li>
-            <li className="text-sm">
-              <span className="text-sm font-semibold text-amber-950 dark:text-amber-100/80">
-                Âge minimum : 14 ans
-              </span>{' '}
-              (
-              <Link
-                href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048035778"
-                target="_blank"
-                className="link-style-code-de-la-route"
-              >
-                §I R412-43-3
-              </Link>
-              ).
+            <li className="flex items-start gap-2">
+              <span aria-hidden="true" className="shrink-0 font-bold">
+                ✓
+              </span>
+              <span>
+                <span className="text-sm font-semibold text-amber-950 dark:text-amber-100/80">
+                  Feux de position fixes
+                </span>{' '}
+                et non éblouissants&nbsp;: blanc à l&apos;avant, rouge à
+                l&apos;arrière (
+                <Link
+                  href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042266173/"
+                  target="_blank"
+                  className="link-style-code-de-la-route"
+                >
+                  §X. R313-4
+                </Link>
+                ,{' '}
+                <Link
+                  href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042266169/"
+                  target="_blank"
+                  className="link-style-code-de-la-route"
+                >
+                  §V. R313-5
+                </Link>
+                ,{' '}
+                <Link
+                  href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042266141"
+                  target="_blank"
+                  className="link-style-code-de-la-route"
+                >
+                  §IIbis. R313-14
+                </Link>
+                ,{' '}
+                <Link
+                  href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032401362"
+                  target="_blank"
+                  className="link-style-code-de-la-route"
+                >
+                  R313-25
+                </Link>
+                ).
+              </span>
+            </li>
+            <li className="flex items-start gap-2">
+              <span aria-hidden="true" className="shrink-0 font-bold">
+                ✓
+              </span>
+              <span>
+                <span className="text-sm font-semibold text-amber-950 dark:text-amber-100/80">
+                  Catadioptres
+                </span>
+                &nbsp;: blanc à l&apos;avant, rouge à l&apos;arrière, orange sur
+                les côtés (
+                <Link
+                  href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042266173/"
+                  target="_blank"
+                  className="link-style-code-de-la-route"
+                >
+                  V. R313-18
+                </Link>
+                ,{' '}
+                <Link
+                  href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042266173/"
+                  target="_blank"
+                  className="link-style-code-de-la-route"
+                >
+                  III. R313-19
+                </Link>
+                ,{' '}
+                <Link
+                  href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042266173/"
+                  target="_blank"
+                  className="link-style-code-de-la-route"
+                >
+                  IV. R313-20
+                </Link>
+                ).
+              </span>
+            </li>
+            <li className="flex items-start gap-2">
+              <span aria-hidden="true" className="shrink-0 font-bold">
+                ✓
+              </span>
+              <span>
+                Porter un{' '}
+                <span className="text-sm font-semibold text-amber-950 dark:text-amber-100/80">
+                  équipement rétro-réfléchissant
+                </span>{' '}
+                lorsque la visibilité est insuffisante (
+                <Link
+                  href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000050678293"
+                  target="_blank"
+                  className="link-style-code-de-la-route"
+                >
+                  IV. R412-43-3
+                </Link>{' '}
+                et{' '}
+                <Link
+                  href="https://www.legifrance.gouv.fr/loda/id/JORFTEXT000042089061"
+                  target="_blank"
+                  className="link-style-code-de-la-route"
+                >
+                  arrêté du 24 juin 2020
+                </Link>
+                ).
+              </span>
             </li>
           </ul>
-        </div>
+        </section>
 
-        {/* Capsule ÉQUIPEMENTS */}
-        <div className="bg-gradient-to-br from-stone-200 to-stone-100 dark:from-stone-900 dark:to-stone-800 border border-stone-200 dark:border-stone-700 p-4 rounded-xl flex flex-col">
-          <h4
-            id="code-equipement"
-            className="scroll-mt-24 font-semibold mb-3 text-stone-900 dark:text-stone-200"
-          >
-            🛠️ ÉQUIPEMENT
+        {/* INTERDICTIONS */}
+        <section className="rounded-xl border border-red-300 bg-red-50 p-4 dark:border-red-800 dark:bg-red-950/30">
+          <h4 className="mb-3 font-semibold text-red-800 dark:text-red-200">
+            LES INTERDICTIONS
           </h4>
-          <ul className="list-disc space-y-2 list-outside ml-4 text-sm flex-1 text-stone-800 dark:text-stone-100">
-            <li className="text-sm">
-              <span className="text-sm font-semibold text-amber-950 dark:text-amber-100/80">
-                Vitesse maximale de 25 km/h
-              </span>{' '}
-              par construction ou par bridage (
-              <Link
-                href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000039478722/"
-                target="_blank"
-                className="link-style-code-de-la-route"
-              >
-                §6.15 du R311-1
-              </Link>
-              ,{' '}
-              <Link
-                href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042266055"
-                target="_blank"
-                className="link-style-code-de-la-route"
-              >
-                R317-23-1
-              </Link>{' '}
-              et{' '}
-              <Link
-                href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000039276031"
-                target="_blank"
-                className="link-style-code-de-la-route"
-              >
-                R321-4-2
-              </Link>
-              ).
-            </li>
-            <li className="text-sm">
-              <span className="text-sm font-semibold text-amber-950 dark:text-amber-100/80">
-                Sonnette obligatoire
+          <ul className="space-y-3 text-sm text-gray-800 dark:text-gray-100">
+            <li className="flex items-start gap-2">
+              <span aria-hidden="true" className="shrink-0 font-bold">
+                ✕
               </span>
-              , klaxon électrique non valable (
-              <Link
-                href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000039277997"
-                target="_blank"
-                className="link-style-code-de-la-route"
-              >
-                R313-33
-              </Link>
-              ).
+              <span>
+                Interdiction de circuler sur les{' '}
+                <span className="text-sm font-semibold text-amber-950 dark:text-amber-100/80">
+                  trottoirs
+                </span>{' '}
+                (
+                <Link
+                  href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048035783/"
+                  target="_blank"
+                  className="link-style-code-de-la-route"
+                >
+                  R412-43-1
+                </Link>
+                ).
+              </span>
             </li>
-            <li className="text-sm">
-              <span className="text-sm font-semibold text-amber-950 dark:text-amber-100/80">
-                Feux de position fixes
-              </span>{' '}
-              et non éblouissants&nbsp;: blanc à l&apos;avant, rouge à
-              l&apos;arrière (
-              <Link
-                href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042266173/"
-                target="_blank"
-                className="link-style-code-de-la-route"
-              >
-                §X. R313-4
-              </Link>
-              ,{' '}
-              <Link
-                href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042266169/"
-                target="_blank"
-                className="link-style-code-de-la-route"
-              >
-                §V. R313-5
-              </Link>
-              ,{' '}
-              <Link
-                href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042266141"
-                target="_blank"
-                className="link-style-code-de-la-route"
-              >
-                §IIbis. R313-14
-              </Link>
-              ,{' '}
-              <Link
-                href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032401362"
-                target="_blank"
-                className="link-style-code-de-la-route"
-              >
-                R313-25
-              </Link>
-              ).
+            <li className="flex items-start gap-2">
+              <span aria-hidden="true" className="shrink-0 font-bold">
+                ✕
+              </span>
+              <span>
+                Interdiction de circuler sur les routes où la vitesse est
+                &gt;50km/h et sur les routes{' '}
+                <span className="text-sm font-semibold text-amber-950 dark:text-amber-100/80">
+                  hors agglomération
+                </span>
+                , sauf sur pistes cyclables et voies vertes (
+                <Link
+                  href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048035783/"
+                  target="_blank"
+                  className="link-style-code-de-la-route"
+                >
+                  R412-43-1
+                </Link>
+                ).
+              </span>
             </li>
-            <li className="text-sm">
-              <span className="text-sm font-semibold text-amber-950 dark:text-amber-100/80">
-                Catadioptres
-              </span>{' '}
-              nécessaires&nbsp;: blanc à l&apos;avant, rouge à l&apos;arrière,
-              orange sur les côtés (
-              <Link
-                href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042266173/"
-                target="_blank"
-                className="link-style-code-de-la-route"
-              >
-                V. R313-18
-              </Link>
-              ,{' '}
-              <Link
-                href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042266173/"
-                target="_blank"
-                className="link-style-code-de-la-route"
-              >
-                III. R313-19
-              </Link>
-              ,{' '}
-              <Link
-                href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042266173/"
-                target="_blank"
-                className="link-style-code-de-la-route"
-              >
-                IV. R313-20
-              </Link>
-              ).
+            <li className="flex items-start gap-2">
+              <span aria-hidden="true" className="shrink-0 font-bold">
+                ✕
+              </span>
+              <span>
+                Interdiction de tenir un{' '}
+                <span className="text-sm font-semibold text-amber-950 dark:text-amber-100/80">
+                  téléphone en main
+                </span>{' '}
+                (
+                <Link
+                  href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000041910422/"
+                  target="_blank"
+                  className="link-style-code-de-la-route whitespace-nowrap"
+                >
+                  R412-6-1
+                </Link>{' '}
+                et{' '}
+                <Link
+                  href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000019277064/"
+                  target="_blank"
+                  className="link-style-code-de-la-route whitespace-nowrap"
+                >
+                  R412-6-2
+                </Link>
+                ).
+              </span>
             </li>
-            <li className="text-sm">
-              Interdiction de{' '}
-              <span className="text-sm font-semibold text-amber-950 dark:text-amber-100/80">
-                pousser ou tracter
-              </span>{' '}
-              une charge ou un véhicule (
-              <Link
-                href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000039276191"
-                target="_blank"
-                className="link-style-code-de-la-route"
-              >
-                §I R412-43-2
-              </Link>
-              ).
+            <li className="flex items-start gap-2">
+              <span aria-hidden="true" className="shrink-0 font-bold">
+                ✕
+              </span>
+              <span>
+                Interdiction de porter des{' '}
+                <span className="text-sm font-semibold text-amber-950 dark:text-amber-100/80">
+                  écouteurs ou oreillettes
+                </span>{' '}
+                (
+                <Link
+                  href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000041910422"
+                  target="_blank"
+                  className="link-style-code-de-la-route"
+                >
+                  R412-6-1
+                </Link>
+                ).
+              </span>
             </li>
-            <li className="text-sm">
-              Porter un{' '}
-              <span className="text-sm font-semibold text-amber-950 dark:text-amber-100/80">
-                équipement rétro-réfléchissant
-              </span>{' '}
-              lorsque la visibilité est insuffisante (
-              <Link
-                href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000050678293"
-                target="_blank"
-                className="link-style-code-de-la-route"
-              >
-                IV. R412-43-3
-              </Link>{' '}
-              et{' '}
-              <Link
-                href="https://www.legifrance.gouv.fr/loda/id/JORFTEXT000042089061"
-                target="_blank"
-                className="link-style-code-de-la-route"
-              >
-                arrêté du 24 juin 2020
-              </Link>
-              ).
+            <li className="flex items-start gap-2">
+              <span aria-hidden="true" className="shrink-0 font-bold">
+                ✕
+              </span>
+              <span>
+                Interdiction de{' '}
+                <span className="text-sm font-semibold text-amber-950 dark:text-amber-100/80">
+                  pousser ou tracter
+                </span>{' '}
+                une charge ou un véhicule (
+                <Link
+                  href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000039276191"
+                  target="_blank"
+                  className="link-style-code-de-la-route whitespace-nowrap"
+                >
+                  §I R412-43-2
+                </Link>
+                ).
+              </span>
+            </li>
+            <li className="flex items-start gap-2">
+              <span aria-hidden="true" className="shrink-0 font-bold">
+                ✕
+              </span>
+              <span>
+                Interdiction de{' '}
+                <span className="text-sm font-semibold text-amber-950 dark:text-amber-100/80">
+                  transporter un passager
+                </span>{' '}
+                (
+                <Link
+                  href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000050678293/"
+                  target="_blank"
+                  className="link-style-code-de-la-route"
+                >
+                  R412-43-3
+                </Link>
+                ).
+              </span>
             </li>
           </ul>
-        </div>
+        </section>
+      </div>
+
+      {/* CAS PARTICULIER */}
+      <div className="mb-4 rounded-xl border border-stone-300 bg-stone-100 p-4 dark:border-stone-700 dark:bg-stone-800">
+        <h4 className="mb-2 font-semibold text-gray-900 dark:text-gray-200">
+          À SAVOIR : LE PANNEAU M12
+        </h4>
+        <p className="text-sm text-gray-800 dark:text-gray-100">
+          Utilisation possible du{' '}
+          <span className="text-sm font-semibold text-amber-950 dark:text-amber-100/80">
+            panneau M12
+          </span>{' '}
+          (cf.{' '}
+          <Link
+            href="/le-petit-dico-bonheur"
+            className="link-style-code-de-la-route"
+          >
+            Le P&apos;tit Dico du Bonheur
+          </Link>
+          ) en cédant le passage aux piétons et aux autres usagers (
+          <Link
+            href="https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000049319384/2024-03-24#LEGIARTI000049319384"
+            target="_blank"
+            className="link-style-code-de-la-route"
+          >
+            article 2-1 màj le 15/03/2024
+          </Link>
+          ).
+        </p>
       </div>
 
       {/*-------------------------------------------*/}
@@ -402,7 +490,7 @@ const CodeRoute = () => {
       </div>
 
       {/*-------------------------------------------*/}
-      <div className="bg-gradient-to-br from-taupe-100 to-taupe-50 dark:from-taupe-900 dark:to-taupe-800 border border-slate-200 dark:border-taupe-700 p-4 rounded-xl flex flex-col">
+      <div className="bg-gradient-to-br from-taupe-100 to-taupe-50 dark:from-taupe-900 dark:to-taupe-800   p-4 rounded-xl flex flex-col border border-stone-300 bg-stone-100 dark:border-stone-700">
         <h4
           id="code-casque"
           className="scroll-mt-24 font-semibold mb-2 text-gray-900 dark:text-gray-200"
@@ -461,7 +549,7 @@ const CodeRoute = () => {
           ⚠️ Attention&nbsp;:
         </h4>
         <p className="text-gray-800 dark:text-gray-100">
-          Depuis 2026, les ports du{' '}
+          Depuis le printemps2026, les ports du{' '}
           <span className="font-bold text-yellow-600 dark:text-yellow-400">
             casque
           </span>{' '}
@@ -469,7 +557,7 @@ const CodeRoute = () => {
           <span className="font-bold text-yellow-600 dark:text-yellow-400">
             gilet jaune
           </span>{' '}
-          (équipement rétroréfléchissant de jour comme de nuit) sont{' '}
+          (équipement rétroréfléchissant de jour comme de nuit) deviennent{' '}
           <span className="font-bold underline text-yellow-600 dark:text-yellow-400">
             obligatoires dans certains départements
           </span>{' '}
