@@ -3,21 +3,23 @@ import { headers } from 'next/headers'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
-import { listerModeration } from '@/src/app/espace-bonheur/services/gestion-avis-idees'
-import { obtenirServicesAdministration } from '@/src/app/espace-bonheur/services/services-administration'
-import { obtenirTableauDeBord } from '@/src/app/espace-bonheur/services/tableau-de-bord'
+import { listerModeration } from '@/src/app/espace-bonheur/contenu/services/gestion-avis-idees'
+import { obtenirServicesAdministration } from '@/src/app/espace-bonheur/contenu/services/services-administration'
+import { obtenirTableauDeBord } from '@/src/app/espace-bonheur/contenu/services/tableau-de-bord'
+import { obtenirEtatVideosYoutube } from '@/src/app/espace-bonheur/contenu/services/videos-youtube'
 
 import { TitrePageHeader } from '@/src/components/molecules/TitrePages'
 
-import { OngletAvisDuSite } from './onglets/avis-du-site'
-import { moisParis } from './onglets/avis-du-site-filtre'
-import { OngletBoiteAIdees } from './onglets/boite-a-idees'
-import { moisParis as moisParisIdees } from './onglets/boite-a-idees-filtre'
-import { OngletMessagesEucGame } from './onglets/messages-euc-game'
-import { moisParis as moisParisMessagesEuc } from './onglets/messages-euc-game-filtre'
-import { CarteAvisSite } from './tableau-de-bord/avis-site'
-import { CarteIdees } from './tableau-de-bord/idees'
-import { CarteMessagesEuc } from './tableau-de-bord/messages-euc'
+import { OngletAvisDuSite } from './contenu/onglets/avis-du-site'
+import { moisParis } from './contenu/onglets/avis-du-site-filtre'
+import { OngletBoiteAIdees } from './contenu/onglets/boite-a-idees'
+import { moisParis as moisParisIdees } from './contenu/onglets/boite-a-idees-filtre'
+import { OngletMessagesEucGame } from './contenu/onglets/messages-euc-game'
+import { moisParis as moisParisMessagesEuc } from './contenu/onglets/messages-euc-game-filtre'
+import { CarteAvisSite } from './contenu/tableau-de-bord/avis-site'
+import { CarteIdees } from './contenu/tableau-de-bord/idees'
+import { CarteMessagesEuc } from './contenu/tableau-de-bord/messages-euc'
+import { ActualisationYoutube } from './contenu/videos-youtube/actualisation'
 
 import { ConnexionFormulaire } from '@/src/app/espace-bonheur/authentification/connexion-formulaire'
 import { DeconnexionBouton } from '@/src/app/espace-bonheur/authentification/deconnexion-bouton'
@@ -92,8 +94,9 @@ export default async function Administration({
     notFound()
   const page = numeroPage(parametres.p)
   if (onglet === 'idees') await ensureVideoSuggestionsDb()
-  const [bilan, moderation] = await Promise.all([
+  const [bilan, videosYoutube, moderation] = await Promise.all([
     obtenirTableauDeBord(auth, database, enTetes),
+    obtenirEtatVideosYoutube(),
     onglet
       ? listerModeration(auth, client, enTetes, onglet, 'tous', page)
       : null,
@@ -113,44 +116,47 @@ export default async function Administration({
           title="Espace Bonheur"
         />
 
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="min-w-0 break-all text-left text-sm">
-            Connecté avec : <strong>{session.user.email}</strong>
+        <div className="flex items-center justify-between gap-2">
+          <p
+            className="!mb-0 min-w-0 truncate text-left text-xs sm:text-sm md:text-sm"
+            title={session.user.email}
+          >
+            Connecté&nbsp;: <strong>{session.user.email}</strong>
           </p>
-          <div className="ml-auto">
+          <div className="ml-auto text-xs sm:text-sm">
             <DeconnexionBouton administration />
           </div>
         </div>
       </header>
       <section className="space-y-4">
         <div>
-          <h2 className="!mb-0 !text-xl font-semibold">
-            Tableau de bord / Synthèse de l&apos;activité
-          </h2>
+          <h2 className="!mb-0 !text-xl font-semibold">Tableau de bord</h2>
         </div>
-        <div className="grid gap-4 lg:grid-cols-3">
+        <div className="grid gap-3 md:grid-cols-3">
           <CarteAvisSite bilan={bilan.avisSite} />
           <CarteMessagesEuc bilan={bilan.avisEuc} />
           <CarteIdees bilan={bilan.idees} />
         </div>
+      </section>
+      <ActualisationYoutube etat={videosYoutube} />
+      <section className="space-y-4">
+        <h2 className="!mb-0 !text-xl font-semibold">Gestion des contenus</h2>
         <p className="text-sm text-slate-600 dark:text-slate-300">
           Les avis et messages masqués ou bloqués ne nécessitent pas forcément
           une action.
         </p>
-      </section>
-      <section className="space-y-4">
-        <h2 className="!mb-0 !text-xl font-semibold">Gestion des contenus</h2>
         <nav
           aria-label="Rubriques de l’administration"
-          className="flex flex-wrap items-center gap-x-6 gap-y-3"
+          className="flex items-stretch gap-1 sm:gap-2 lg:gap-6"
         >
-          <div className="flex flex-wrap gap-2">
+          <div className="flex min-w-0 gap-1 sm:gap-2">
             {onglets.map(({ valeur, libelle }) => (
               <Link
                 key={valeur}
                 href={`/espace-bonheur?onglet=${valeur}`}
+                scroll={false}
                 aria-current={onglet === valeur ? 'page' : undefined}
-                className={`rounded-lg px-4 py-2 font-semibold ${onglet === valeur ? 'bg-cyan-800 text-white dark:bg-cyan-700' : 'border border-cyan-700 text-cyan-800 dark:border-cyan-300 dark:text-cyan-100'}`}
+                className={`flex min-w-0 items-center justify-center rounded-lg px-2 py-2 text-center text-sm font-semibold sm:px-4 md:text-base ${onglet === valeur ? 'bg-cyan-800 text-white dark:bg-cyan-700' : 'border border-cyan-700 text-cyan-800 dark:border-cyan-300 dark:text-cyan-100'}`}
               >
                 {libelle}
               </Link>
@@ -159,9 +165,12 @@ export default async function Administration({
           {onglet && (
             <Link
               href="/espace-bonheur"
-              className="ml-auto px-4 py-2 underline"
+              scroll={false}
+              title="Fermer la rubrique"
+              className="ml-auto flex shrink-0 items-center gap-1 rounded-lg border border-slate-400 px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-500 dark:text-slate-200 dark:hover:bg-slate-700 md:text-base lg:px-4"
             >
-              Fermer la rubrique
+              <span aria-hidden="true">✕</span>
+              <span className="sr-only lg:not-sr-only">Fermer la rubrique</span>
             </Link>
           )}
         </nav>

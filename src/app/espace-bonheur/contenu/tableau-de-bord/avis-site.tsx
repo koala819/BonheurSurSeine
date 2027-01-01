@@ -6,12 +6,12 @@ import type { BilanAvis } from '../services/tableau-de-bord'
 
 export function CarteAvisSite({ bilan }: { bilan: BilanAvis | null }) {
   return (
-    <section className="space-y-4 rounded-2xl border border-cyan-100 bg-white p-5 shadow-sm dark:border-cyan-800 dark:bg-slate-800">
-      <div className="flex items-center gap-3">
-        <div className="rounded-xl bg-cyan-100 p-2 text-cyan-800 dark:bg-cyan-900 dark:text-cyan-100">
-          <MessageCircle aria-hidden="true" size={22} />
+    <section className="space-y-2 rounded-xl border border-cyan-100 bg-white p-3 shadow-sm dark:border-cyan-800 dark:bg-slate-950">
+      <div className="flex items-center gap-2">
+        <div className="rounded-lg bg-cyan-100 p-1.5 text-cyan-800 dark:bg-cyan-900 dark:text-cyan-100">
+          <MessageCircle aria-hidden="true" size={18} />
         </div>
-        <h3 className="!mb-0 !text-xl font-semibold">Avis du site</h3>
+        <h3 className="!mb-0 !text-base font-semibold">Avis du site</h3>
         <Link
           href="/mille-merci#tonavis"
           target="_blank"
@@ -24,7 +24,7 @@ export function CarteAvisSite({ bilan }: { bilan: BilanAvis | null }) {
         </Link>
       </div>
       {bilan ? (
-        <dl className="space-y-2">
+        <dl className="space-y-1 text-sm">
           <div className="flex justify-between gap-3">
             <dt>Avis publiés</dt>
             <dd className="font-semibold">{bilan.publies}</dd>

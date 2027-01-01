@@ -3,9 +3,10 @@
 import { revalidatePath } from 'next/cache'
 import { headers } from 'next/headers'
 
-import { moderer } from '@/src/app/espace-bonheur/services/gestion-avis-idees'
-import { obtenirServicesAdministration } from '@/src/app/espace-bonheur/services/services-administration'
-import { verifierAdministrateur } from '@/src/app/espace-bonheur/services/verification-administrateur'
+import { moderer } from '@/src/app/espace-bonheur/contenu/services/gestion-avis-idees'
+import { obtenirServicesAdministration } from '@/src/app/espace-bonheur/contenu/services/services-administration'
+import { verifierAdministrateur } from '@/src/app/espace-bonheur/contenu/services/verification-administrateur'
+
 import {
   LimiteInscription,
   demanderReinitialisationAvecLimite,
@@ -56,8 +57,31 @@ export async function demanderReinitialisationAdmin(
   }
 }
 
+// Mise à jour forcée du cache YouTube, sans attendre la tâche du vendredi.
+export async function actualiserVideosYoutube(): Promise<ResultatAction> {
+  const { auth } = obtenirServicesAdministration()
+  try {
+    await verifierAdministrateur(auth, new Headers(await headers()))
+    // Import différé : la base YouTube n'est requise que pour cette action.
+    const { refreshChannelVideoCache } = await import(
+      '@/src/lib/youtube-video-cache'
+    )
+    await refreshChannelVideoCache()
+    revalidatePath('/espace-bonheur')
+    return { erreur: false, message: 'Mise à jour réussie.' }
+  } catch (erreur) {
+    // eslint-disable-next-line no-console
+    console.error('Échec de la mise à jour des vidéos YouTube', erreur)
+    return {
+      erreur: true,
+      message:
+        'Mise à jour impossible. La liste précédente est conservée ; réessaie plus tard.',
+    }
+  }
+}
+
 // Modération des avis et des idées : validation et contrôle de l'administrateur.
-// Les opérations sont effectuées par moderer dans services/gestion-avis-idees.ts.
+// Les opérations sont effectuées par moderer dans contenu/services/gestion-avis-idees.ts.
 export async function modererElement(
   _precedent: ResultatAction,
   formulaire: FormData,

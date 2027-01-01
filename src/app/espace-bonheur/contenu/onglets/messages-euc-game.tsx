@@ -7,7 +7,7 @@ import type {
   FiltreModeration,
 } from '../services/gestion-avis-idees'
 
-import { modererElement } from '../moderation-actions'
+import { modererElement } from '../../moderation-actions'
 import {
   analyserDate,
   filtrerMessagesEucGame,
@@ -89,6 +89,7 @@ export function OngletMessagesEucGame({
   elements: ElementModeration[]
 }) {
   const [filtre, setFiltre] = useState(filtreInitial)
+  const [filtresOuverts, setFiltresOuverts] = useState(false)
   const [inclureDatesInconnues, setInclureDatesInconnues] = useState(false)
   const [debut, setDebut] = useState<number | null>(null)
   const [fin, setFin] = useState<number | null>(null)
@@ -176,173 +177,186 @@ export function OngletMessagesEucGame({
       </p>
       <section
         aria-label="Filtres des messages EUC-Game"
-        className="space-y-4 rounded-xl border border-slate-300 bg-slate-50 p-4 dark:border-slate-600 dark:bg-slate-800 sm:p-5"
+        className="space-y-2 rounded-xl border border-slate-300 bg-slate-50 p-3 dark:border-slate-600 dark:bg-slate-800"
       >
-        <h3 className="!mb-0 !text-lg font-semibold">Filtres</h3>
-        <div className="grid gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,3fr)]">
-          <div className="min-w-0 space-y-3">
-            <p className="font-semibold">Statut</p>
-            <div
-              aria-label="Filtrer la modération"
-              className="flex flex-col gap-2"
-              role="group"
-            >
-              {filtres.map(({ valeur, libelle }) => (
-                <button
-                  key={valeur}
-                  type="button"
-                  onClick={() => setFiltre(valeur)}
-                  aria-pressed={filtre === valeur}
-                  className={`rounded-lg px-3 py-1.5 text-left ${filtre === valeur ? 'bg-cyan-800 font-semibold text-white dark:bg-cyan-700' : 'border border-cyan-700 text-cyan-800 dark:border-cyan-300 dark:text-cyan-100'}`}
-                >
-                  {libelle}
-                </button>
-              ))}
-            </div>
-          </div>
-          <div className="min-w-0 space-y-3 border-t border-slate-200 pt-4 dark:border-slate-600 md:border-l md:border-t-0 md:pl-5 md:pt-0">
-            <p className="font-semibold">Période</p>
-            {periode && debutActif !== null && finActif !== null ? (
-              <div>
-                <p aria-live="polite">
-                  De {libelleMois(debutActif)} à {libelleMois(finActif)}
-                </p>
-                <div
-                  aria-label="Nombre de messages par trimestre, sur tout l’historique"
-                  className="mt-4 flex h-16 items-end gap-1"
-                  role="img"
-                >
-                  {messagesParTrimestre.map(({ trimestre, nombre }) => (
-                    <span
-                      key={trimestre}
-                      className={`min-w-[3px] flex-1 rounded-t-sm ${
-                        trimestre * 3 + 2 >= debutActif &&
-                        trimestre * 3 <= finActif
-                          ? 'bg-cyan-600 dark:bg-cyan-400'
-                          : 'bg-slate-300 dark:bg-slate-600'
-                      }`}
-                      style={{
-                        height:
-                          maximumTrimestriel > 0 && nombre > 0
-                            ? `${Math.max(6, (nombre / maximumTrimestriel) * 100)}%`
-                            : '0%',
-                      }}
-                      title={`T${(trimestre % 4) + 1} ${Math.floor(trimestre / 4)} : ${nombre} message(s)`}
-                    />
-                  ))}
-                </div>
-                <div
-                  aria-label="Sélectionner les mois de début et de fin"
-                  className="relative mt-3 h-7"
-                  role="group"
-                >
-                  <span className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-slate-300 dark:bg-slate-600" />
-                  <span
-                    className="absolute top-1/2 h-1 -translate-y-1/2 rounded-full bg-cyan-600"
-                    style={{
-                      left: `${positionDebut}%`,
-                      right: `${100 - positionFin}%`,
-                    }}
-                  />
-                  <input
-                    aria-label="Début de la période"
-                    aria-valuetext={libelleMois(debutActif)}
-                    className="messages-date-range z-20"
-                    style={{ top: debutActif === finActif ? '30%' : '50%' }}
-                    disabled={etendue === 0}
-                    type="range"
-                    step={1}
-                    min={periode.min}
-                    max={periode.max}
-                    value={debutActif}
-                    onChange={(event) => {
-                      setDebut(Math.min(Number(event.target.value), finActif))
-                      setFin(finActif)
-                      setInclureDatesInconnues(false)
-                    }}
-                  />
-                  <input
-                    aria-label="Fin de la période"
-                    aria-valuetext={libelleMois(finActif)}
-                    className="messages-date-range z-10"
-                    style={{ top: debutActif === finActif ? '70%' : '50%' }}
-                    disabled={etendue === 0}
-                    type="range"
-                    step={1}
-                    min={periode.min}
-                    max={periode.max}
-                    value={finActif}
-                    onChange={(event) => {
-                      setDebut(debutActif)
-                      setFin(Math.max(Number(event.target.value), debutActif))
-                      setInclureDatesInconnues(false)
-                    }}
-                  />
-                </div>
-                <div className="mt-1 flex justify-between gap-2 text-sm text-slate-600 dark:text-slate-300">
-                  <p className="text-xs md:text-xs">
-                    {libelleMois(periode.min)}
-                  </p>
-                  <p className="text-xs md:text-xs">
-                    {libelleMois(periode.max)}
-                  </p>
-                </div>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p aria-live="polite" className="text-sm md:text-sm">
+            {elementsAffiches.length} message(s) affiché(s)
+          </p>
+          <button
+            type="button"
+            aria-expanded={filtresOuverts}
+            aria-controls="filtres-messages-euc"
+            onClick={() => setFiltresOuverts((ouverts) => !ouverts)}
+            className="ml-auto rounded-lg border border-cyan-700 px-2.5 py-1 text-sm font-semibold text-cyan-800 dark:border-cyan-300 dark:text-cyan-100"
+          >
+            Filtres <span aria-hidden="true">{filtresOuverts ? '▴' : '▾'}</span>
+          </button>
+        </div>
+        <div
+          id="filtres-messages-euc"
+          hidden={!filtresOuverts}
+          className="border-t border-slate-200 pt-2 dark:border-slate-600"
+        >
+          <div className="grid gap-2 md:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] md:gap-4">
+            <div className="min-w-0 space-y-1">
+              <p className="text-sm font-semibold md:text-sm">Statut</p>
+              <div
+                aria-label="Filtrer la modération"
+                className="flex flex-wrap gap-1.5"
+                role="group"
+              >
+                {filtres.map(({ valeur, libelle }) => (
+                  <button
+                    key={valeur}
+                    type="button"
+                    onClick={() => setFiltre(valeur)}
+                    aria-pressed={filtre === valeur}
+                    className={`rounded-lg px-2.5 py-1 text-left text-sm ${filtre === valeur ? 'bg-cyan-800 font-semibold text-white dark:bg-cyan-700' : 'border border-cyan-700 text-cyan-800 dark:border-cyan-300 dark:text-cyan-100'}`}
+                  >
+                    {libelle}
+                  </button>
+                ))}
               </div>
-            ) : (
-              <p className="text-sm">Aucun message avec une date valide.</p>
-            )}
-            <div className="flex flex-wrap gap-2">
-              <button
-                type="button"
-                aria-pressed={
-                  debutActif === moisCourant - 11 &&
-                  finActif === moisCourant &&
-                  !inclureDatesInconnues
-                }
-                className={`rounded-lg border px-3 py-1.5 text-sm ${debutActif === moisCourant - 11 && finActif === moisCourant && !inclureDatesInconnues ? 'border-cyan-800 bg-cyan-800 text-white dark:border-cyan-700 dark:bg-cyan-700' : 'border-cyan-700 text-cyan-800 dark:border-cyan-300 dark:text-cyan-100'}`}
-                onClick={() => {
-                  setDebut(null)
-                  setFin(null)
-                  setInclureDatesInconnues(false)
-                }}
-              >
-                12 derniers mois
-              </button>
-              <button
-                type="button"
-                aria-pressed={toutePeriode && inclureDatesInconnues}
-                className={`rounded-lg border px-3 py-1.5 text-sm ${toutePeriode && inclureDatesInconnues ? 'border-cyan-800 bg-cyan-800 text-white dark:border-cyan-700 dark:bg-cyan-700' : 'border-cyan-700 text-cyan-800 dark:border-cyan-300 dark:text-cyan-100'}`}
-                onClick={() => {
-                  setDebut(periode?.min ?? null)
-                  setFin(periode?.max ?? null)
-                  setInclureDatesInconnues(true)
-                }}
-              >
-                Tout l’historique
-              </button>
             </div>
-            {moisElements.includes(null) && (
-              <label className="mt-2 flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
-                <input
-                  type="checkbox"
-                  checked={toutePeriode && inclureDatesInconnues}
-                  disabled={!toutePeriode}
-                  onChange={(event) =>
-                    setInclureDatesInconnues(event.target.checked)
+            <div className="min-w-0 space-y-1.5 border-t border-slate-200 pt-2 dark:border-slate-600 md:border-l md:border-t-0 md:pl-4 md:pt-0">
+              <p className="text-sm font-semibold md:text-sm">Période</p>
+              {periode && debutActif !== null && finActif !== null ? (
+                <div>
+                  <p aria-live="polite" className="text-sm md:text-sm">
+                    De {libelleMois(debutActif)} à {libelleMois(finActif)}
+                  </p>
+                  <div
+                    aria-label="Nombre de messages par trimestre, sur tout l’historique"
+                    className="mt-1 flex h-8 items-end gap-1 md:h-12"
+                    role="img"
+                  >
+                    {messagesParTrimestre.map(({ trimestre, nombre }) => (
+                      <span
+                        key={trimestre}
+                        className={`min-w-[3px] flex-1 rounded-t-sm ${
+                          trimestre * 3 + 2 >= debutActif &&
+                          trimestre * 3 <= finActif
+                            ? 'bg-cyan-600 dark:bg-cyan-400'
+                            : 'bg-slate-300 dark:bg-slate-600'
+                        }`}
+                        style={{
+                          height:
+                            maximumTrimestriel > 0 && nombre > 0
+                              ? `${Math.max(6, (nombre / maximumTrimestriel) * 100)}%`
+                              : '0%',
+                        }}
+                        title={`T${(trimestre % 4) + 1} ${Math.floor(trimestre / 4)} : ${nombre} message(s)`}
+                      />
+                    ))}
+                  </div>
+                  <div
+                    aria-label="Sélectionner les mois de début et de fin"
+                    className="relative mt-1 h-7"
+                    role="group"
+                  >
+                    <span className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-slate-300 dark:bg-slate-600" />
+                    <span
+                      className="absolute top-1/2 h-1 -translate-y-1/2 rounded-full bg-cyan-600"
+                      style={{
+                        left: `${positionDebut}%`,
+                        right: `${100 - positionFin}%`,
+                      }}
+                    />
+                    <input
+                      aria-label="Début de la période"
+                      aria-valuetext={libelleMois(debutActif)}
+                      className="messages-date-range z-20"
+                      style={{ top: debutActif === finActif ? '30%' : '50%' }}
+                      disabled={etendue === 0}
+                      type="range"
+                      step={1}
+                      min={periode.min}
+                      max={periode.max}
+                      value={debutActif}
+                      onChange={(event) => {
+                        setDebut(Math.min(Number(event.target.value), finActif))
+                        setFin(finActif)
+                        setInclureDatesInconnues(false)
+                      }}
+                    />
+                    <input
+                      aria-label="Fin de la période"
+                      aria-valuetext={libelleMois(finActif)}
+                      className="messages-date-range z-10"
+                      style={{ top: debutActif === finActif ? '70%' : '50%' }}
+                      disabled={etendue === 0}
+                      type="range"
+                      step={1}
+                      min={periode.min}
+                      max={periode.max}
+                      value={finActif}
+                      onChange={(event) => {
+                        setDebut(debutActif)
+                        setFin(Math.max(Number(event.target.value), debutActif))
+                        setInclureDatesInconnues(false)
+                      }}
+                    />
+                  </div>
+                  <div className="mt-1 flex justify-between gap-2 text-sm text-slate-600 dark:text-slate-300">
+                    <p className="text-xs md:text-xs">
+                      {libelleMois(periode.min)}
+                    </p>
+                    <p className="text-xs md:text-xs">
+                      {libelleMois(periode.max)}
+                    </p>
+                  </div>
+                </div>
+              ) : (
+                <p className="text-sm">Aucun message avec une date valide.</p>
+              )}
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  aria-pressed={
+                    debutActif === moisCourant - 11 &&
+                    finActif === moisCourant &&
+                    !inclureDatesInconnues
                   }
-                />
-                Inclure les messages sans date valide (tout l’historique
-                uniquement)
-              </label>
-            )}
+                  className={`rounded-lg border px-2.5 py-1 text-sm ${debutActif === moisCourant - 11 && finActif === moisCourant && !inclureDatesInconnues ? 'border-cyan-800 bg-cyan-800 text-white dark:border-cyan-700 dark:bg-cyan-700' : 'border-cyan-700 text-cyan-800 dark:border-cyan-300 dark:text-cyan-100'}`}
+                  onClick={() => {
+                    setDebut(null)
+                    setFin(null)
+                    setInclureDatesInconnues(false)
+                  }}
+                >
+                  12 derniers mois
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={toutePeriode && inclureDatesInconnues}
+                  className={`rounded-lg border px-2.5 py-1 text-sm ${toutePeriode && inclureDatesInconnues ? 'border-cyan-800 bg-cyan-800 text-white dark:border-cyan-700 dark:bg-cyan-700' : 'border-cyan-700 text-cyan-800 dark:border-cyan-300 dark:text-cyan-100'}`}
+                  onClick={() => {
+                    setDebut(periode?.min ?? null)
+                    setFin(periode?.max ?? null)
+                    setInclureDatesInconnues(true)
+                  }}
+                >
+                  Tout l’historique
+                </button>
+              </div>
+              {moisElements.includes(null) && (
+                <label className="mt-2 flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
+                  <input
+                    type="checkbox"
+                    checked={toutePeriode && inclureDatesInconnues}
+                    disabled={!toutePeriode}
+                    onChange={(event) =>
+                      setInclureDatesInconnues(event.target.checked)
+                    }
+                  />
+                  Inclure les messages sans date valide (tout l’historique
+                  uniquement)
+                </label>
+              )}
+            </div>
           </div>
         </div>
-        <p
-          aria-live="polite"
-          className="border-t border-slate-200 pt-3 text-sm dark:border-slate-600"
-        >
-          {elementsAffiches.length} message(s) affiché(s)
-        </p>
       </section>
       {elementsAffiches.length === 0 && <p>Aucun élément dans cette liste.</p>}
       <ul className="divide-y divide-slate-300 dark:divide-slate-700">

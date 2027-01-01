@@ -6,12 +6,12 @@ import type { BilanIdees } from '../services/tableau-de-bord'
 
 export function CarteIdees({ bilan }: { bilan: BilanIdees | null }) {
   return (
-    <section className="space-y-4 rounded-2xl border border-amber-100 bg-white p-5 shadow-sm dark:border-amber-800 dark:bg-slate-800">
-      <div className="flex items-center gap-3">
-        <div className="rounded-xl bg-amber-100 p-2 text-amber-800 dark:bg-amber-900 dark:text-amber-100">
-          <Lightbulb aria-hidden="true" size={22} />
+    <section className="space-y-2 rounded-xl border border-amber-100 bg-white p-3 shadow-sm dark:border-amber-800 dark:bg-slate-950">
+      <div className="flex items-center gap-2">
+        <div className="rounded-lg bg-amber-100 p-1.5 text-amber-800 dark:bg-amber-900 dark:text-amber-100">
+          <Lightbulb aria-hidden="true" size={18} />
         </div>
-        <h3 className="!mb-0 !text-xl font-semibold">Boîte à idées</h3>
+        <h3 className="!mb-0 !text-base font-semibold">Boîte à idées</h3>
         <Link
           href="/boite-a-idees#parcourir"
           target="_blank"
@@ -24,7 +24,7 @@ export function CarteIdees({ bilan }: { bilan: BilanIdees | null }) {
         </Link>
       </div>
       {bilan ? (
-        <dl className="space-y-2">
+        <dl className="space-y-1 text-sm">
           <div className="flex justify-between gap-3">
             <dt>En attente</dt>
             <dd className="font-semibold">{bilan.attente}</dd>

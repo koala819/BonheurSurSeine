@@ -1,4 +1,4 @@
-import type { creerAuthentification } from '../authentification/auth'
+import type { creerAuthentification } from '../../authentification/auth'
 import { verifierAdministrateur } from './verification-administrateur'
 
 import type { Client, InValue } from '@libsql/client'

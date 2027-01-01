@@ -6,12 +6,12 @@ import type { BilanAvis } from '../services/tableau-de-bord'
 
 export function CarteMessagesEuc({ bilan }: { bilan: BilanAvis | null }) {
   return (
-    <section className="space-y-4 rounded-2xl border border-violet-100 bg-white p-5 shadow-sm dark:border-violet-800 dark:bg-slate-800">
-      <div className="flex items-center gap-3">
-        <div className="rounded-xl bg-violet-100 p-2 text-violet-800 dark:bg-violet-900 dark:text-violet-100">
-          <Gamepad2 aria-hidden="true" size={22} />
+    <section className="space-y-2 rounded-xl border border-violet-100 bg-white p-3 shadow-sm dark:border-violet-800 dark:bg-slate-950">
+      <div className="flex items-center gap-2">
+        <div className="rounded-lg bg-violet-100 p-1.5 text-violet-800 dark:bg-violet-900 dark:text-violet-100">
+          <Gamepad2 aria-hidden="true" size={18} />
         </div>
-        <h3 className="!mb-0 !text-xl font-semibold">EUC-Game</h3>
+        <h3 className="!mb-0 !text-base font-semibold">EUC-Game</h3>
         <Link
           href="/game-euc"
           target="_blank"
@@ -24,7 +24,7 @@ export function CarteMessagesEuc({ bilan }: { bilan: BilanAvis | null }) {
         </Link>
       </div>
       {bilan ? (
-        <dl className="space-y-2">
+        <dl className="space-y-1 text-sm">
           <div className="flex justify-between gap-3">
             <dt>Messages publiés</dt>
             <dd className="font-semibold">{bilan.publies}</dd>

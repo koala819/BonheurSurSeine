@@ -35,6 +35,8 @@ déploiement. En local et en production, elle utilise `CLIENT_URL`.
 
 La tâche `/api/videos-youtube/batch_liste_ytbe` est appelée le vendredi à
 20 h et 21 h UTC ; elle ne met à jour le cache qu'à 22 h, heure de Paris.
+Un administrateur peut aussi forcer la mise à jour à tout moment depuis
+`/espace-bonheur`.
 
 ```bash
 pnpm install
@@ -89,7 +91,7 @@ boîte à idées ne dépendent ni de la base contributeur ni de Stripe.
 L'administration affiche un tableau de bord des avis, messages et idées, puis sépare
 les avis du site, les messages EUC-Game et la boîte à idées en trois onglets.
 Le contenu de chaque onglet dispose de son fichier dans
-`src/app/espace-bonheur/onglets/` : `avis-du-site.tsx`, `messages-euc-game.tsx`
+`src/app/espace-bonheur/contenu/onglets/` : `avis-du-site.tsx`, `messages-euc-game.tsx`
 et `boite-a-idees.tsx`. Chaque onglet possède une interface autonome
 (affichage, filtres, styles et boutons), sans composant d'interface mutualisé.
 Seuls les services serveur de lecture et de modération restent communs.

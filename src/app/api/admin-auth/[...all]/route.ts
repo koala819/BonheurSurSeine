@@ -1,4 +1,4 @@
-import { obtenirServicesAdministration } from '@/src/app/espace-bonheur/services/services-administration'
+import { obtenirServicesAdministration } from '@/src/app/espace-bonheur/contenu/services/services-administration'
 import { creerGestionnaireAuthentification } from '@/src/app/espace-bonheur/authentification/auth-http'
 
 export const dynamic = 'force-dynamic'

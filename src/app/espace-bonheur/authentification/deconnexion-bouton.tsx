@@ -40,7 +40,7 @@ export function DeconnexionBouton({
         type="button"
         onClick={deconnecter}
         disabled={enCours}
-        className="rounded border border-slate-500 px-3 py-1 font-medium disabled:opacity-60"
+        className="whitespace-nowrap rounded border border-slate-500 px-3 py-1 font-medium disabled:opacity-60"
       >
         {enCours ? 'Déconnexion…' : 'Se déconnecter'}
       </button>

@@ -7,7 +7,7 @@ import type {
   FiltreModeration,
 } from '../services/gestion-avis-idees'
 
-import { modererElement } from '../moderation-actions'
+import { modererElement } from '../../moderation-actions'
 import {
   type ParticipationIdees,
   type TriIdees,
@@ -110,6 +110,7 @@ export function OngletBoiteAIdees({
   elements: ElementModeration[]
 }) {
   const [filtre, setFiltre] = useState(filtreInitial)
+  const [filtresOuverts, setFiltresOuverts] = useState(false)
   const [participation, setParticipation] = useState<ParticipationIdees>('tous')
   const [recherche, setRecherche] = useState('')
   const [tri, setTri] = useState<TriIdees>('recentes')
@@ -218,212 +219,23 @@ export function OngletBoiteAIdees({
     <section className="space-y-4 rounded-2xl border border-gray-100 bg-white p-5 shadow-lg dark:border-cyan-800 dark:bg-cyan-900/40 sm:p-6">
       <h2 className="!mb-0 !text-xl font-semibold">Boîte à idées</h2>
       <p>
-        Parcours d’une idée : En attente → Publiée → Réalisée. À chaque étape,
-        elle peut être masquée : elle n’est alors plus visible publiquement,
-        mais son état et ses votes sont conservés.
+        Parcours&nbsp;: En attente → Publiée → Réalisée. À chaque étape,
+        elle peut être masquée (non visible publiquement, mais son état et ses votes sont conservés).
       </p>
       <section
         aria-label="Filtres de la boîte à idées"
-        className="space-y-4 rounded-xl border border-slate-300 bg-slate-50 p-4 dark:border-slate-600 dark:bg-slate-800 sm:p-5"
+        className="space-y-2 rounded-xl border border-slate-300 bg-slate-50 p-3 dark:border-slate-600 dark:bg-slate-800"
       >
-        <h3 className="!mb-0 !text-lg font-semibold">Filtres</h3>
-        <label className="block space-y-2">
-          <span className="text-sm font-semibold md:text-sm">
-            Rechercher une idée
-          </span>
-          <input
-            type="search"
-            aria-label="Rechercher dans le titre et la description"
-            placeholder="Rechercher dans le titre et la description…"
-            value={recherche}
-            onChange={(event) => setRecherche(event.target.value)}
-            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-cyan-600 focus:outline-none dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100"
-          />
-        </label>
-        <div className="grid gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,2fr)]">
-          <div className="min-w-0 space-y-3">
-            <p className="font-semibold">Statut</p>
-            <div
-              aria-label="Filtrer les idées par statut"
-              role="group"
-              className="flex flex-col gap-2"
-            >
-              {filtres.map(({ valeur, libelle }) => (
-                <button
-                  key={valeur}
-                  type="button"
-                  aria-pressed={filtre === valeur}
-                  onClick={() => setFiltre(valeur)}
-                  className={`${valeur === 'archives' ? 'mt-2 ' : ''}rounded-lg px-3 py-1.5 text-left ${filtre === valeur ? 'bg-cyan-800 font-semibold text-white dark:bg-cyan-700' : 'border border-cyan-700 text-cyan-800 dark:border-cyan-300 dark:text-cyan-100'}`}
-                >
-                  {libelle}
-                </button>
-              ))}
-            </div>
-          </div>
-          <div className="min-w-0 space-y-3 border-t border-slate-200 pt-4 dark:border-slate-600 md:border-l md:border-t-0 md:pl-5 md:pt-0">
-            <p className="font-semibold">Participation</p>
-            <div
-              aria-label="Filtrer les idées par participation"
-              role="group"
-              className="flex flex-col gap-2"
-            >
-              {participations.map(({ valeur, libelle }) => (
-                <button
-                  key={valeur}
-                  type="button"
-                  aria-pressed={participation === valeur}
-                  onClick={() => setParticipation(valeur)}
-                  className={`rounded-lg px-3 py-1.5 text-left ${participation === valeur ? 'bg-cyan-800 font-semibold text-white dark:bg-cyan-700' : 'border border-cyan-700 text-cyan-800 dark:border-cyan-300 dark:text-cyan-100'}`}
-                >
-                  {libelle}
-                </button>
-              ))}
-            </div>
-          </div>
-          <div className="min-w-0 space-y-3 border-t border-slate-200 pt-4 dark:border-slate-600 md:border-l md:border-t-0 md:pl-5 md:pt-0">
-            <p className="font-semibold">Période de proposition</p>
-            {periode && debutActif !== null && finActif !== null ? (
-              <div>
-                <p aria-live="polite">
-                  De {libelleMois(debutActif)} à {libelleMois(finActif)}
-                </p>
-                <div
-                  aria-label="Nombre d’idées proposées par trimestre, sur tout l’historique"
-                  role="img"
-                  className="mt-4 flex h-16 items-end gap-1"
-                >
-                  {ideesParTrimestre.map(({ trimestre, nombre }) => (
-                    <span
-                      key={trimestre}
-                      className={`min-w-[3px] flex-1 rounded-t-sm ${trimestre * 3 + 2 >= debutActif && trimestre * 3 <= finActif ? 'bg-cyan-600 dark:bg-cyan-400' : 'bg-slate-300 dark:bg-slate-600'}`}
-                      style={{
-                        height:
-                          maximumTrimestriel > 0 && nombre > 0
-                            ? `${Math.max(6, (nombre / maximumTrimestriel) * 100)}%`
-                            : '0%',
-                      }}
-                      title={`T${(trimestre % 4) + 1} ${Math.floor(trimestre / 4)} : ${nombre} idée(s)`}
-                    />
-                  ))}
-                </div>
-                <div
-                  aria-label="Sélectionner les mois de début et de fin"
-                  role="group"
-                  className="relative mt-3 h-7"
-                >
-                  <span className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-slate-300 dark:bg-slate-600" />
-                  <span
-                    className="absolute top-1/2 h-1 -translate-y-1/2 rounded-full bg-cyan-600"
-                    style={{
-                      left: `${positionDebut}%`,
-                      right: `${100 - positionFin}%`,
-                    }}
-                  />
-                  <input
-                    aria-label="Début de la période"
-                    aria-valuetext={libelleMois(debutActif)}
-                    className="idees-date-range z-20"
-                    style={{ top: debutActif === finActif ? '30%' : '50%' }}
-                    disabled={etendue === 0}
-                    type="range"
-                    step={1}
-                    min={periode.min}
-                    max={periode.max}
-                    value={debutActif}
-                    onChange={(event) => {
-                      setDebut(Math.min(Number(event.target.value), finActif))
-                      setFin(finActif)
-                      setInclureDatesInconnues(false)
-                    }}
-                  />
-                  <input
-                    aria-label="Fin de la période"
-                    aria-valuetext={libelleMois(finActif)}
-                    className="idees-date-range z-10"
-                    style={{ top: debutActif === finActif ? '70%' : '50%' }}
-                    disabled={etendue === 0}
-                    type="range"
-                    step={1}
-                    min={periode.min}
-                    max={periode.max}
-                    value={finActif}
-                    onChange={(event) => {
-                      setDebut(debutActif)
-                      setFin(Math.max(Number(event.target.value), debutActif))
-                      setInclureDatesInconnues(false)
-                    }}
-                  />
-                </div>
-                <div className="mt-1 flex justify-between gap-2 text-slate-600 dark:text-slate-300">
-                  <p className="text-xs md:text-xs">
-                    {libelleMois(periode.min)}
-                  </p>
-                  <p className="text-xs md:text-xs">
-                    {libelleMois(periode.max)}
-                  </p>
-                </div>
-              </div>
-            ) : (
-              <p className="text-sm">Aucune idée avec une date valide.</p>
-            )}
-            <div className="flex flex-wrap gap-2">
-              <button
-                type="button"
-                aria-pressed={toutePeriode && inclureDatesInconnues}
-                className={`rounded-lg border px-3 py-1.5 text-sm ${toutePeriode && inclureDatesInconnues ? 'border-cyan-800 bg-cyan-800 text-white dark:border-cyan-700 dark:bg-cyan-700' : 'border-cyan-700 text-cyan-800 dark:border-cyan-300 dark:text-cyan-100'}`}
-                onClick={() => {
-                  setDebut(null)
-                  setFin(null)
-                  setInclureDatesInconnues(true)
-                }}
-              >
-                Tout l’historique
-              </button>
-              <button
-                type="button"
-                disabled={!periode}
-                aria-pressed={
-                  debutActif === moisCourant - 11 &&
-                  finActif === moisCourant &&
-                  !inclureDatesInconnues
-                }
-                className={`rounded-lg border px-3 py-1.5 text-sm disabled:opacity-60 ${debutActif === moisCourant - 11 && finActif === moisCourant && !inclureDatesInconnues ? 'border-cyan-800 bg-cyan-800 text-white dark:border-cyan-700 dark:bg-cyan-700' : 'border-cyan-700 text-cyan-800 dark:border-cyan-300 dark:text-cyan-100'}`}
-                onClick={() => {
-                  setDebut(moisCourant - 11)
-                  setFin(moisCourant)
-                  setInclureDatesInconnues(false)
-                }}
-              >
-                12 derniers mois
-              </button>
-            </div>
-            {moisElements.includes(null) && (
-              <label className="mt-2 flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
-                <input
-                  type="checkbox"
-                  checked={toutePeriode && inclureDatesInconnues}
-                  disabled={!toutePeriode}
-                  onChange={(event) =>
-                    setInclureDatesInconnues(event.target.checked)
-                  }
-                />
-                Inclure les idées sans date valide (tout l’historique
-                uniquement)
-              </label>
-            )}
-          </div>
-        </div>
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-3 dark:border-slate-600">
-          <p aria-live="polite" className="text-sm">
+        <div className="flex flex-wrap items-center gap-2">
+          <p aria-live="polite" className="text-sm md:text-sm">
             {elementsAffiches.length} idée(s) affichée(s)
           </p>
-          <label className="flex min-w-0 flex-wrap items-center gap-2 text-sm">
+          <label className="order-last flex w-full min-w-0 flex-wrap items-center gap-2 text-sm sm:order-none sm:ml-auto sm:w-auto">
             Trier
             <select
               aria-label="Trier les idées"
               value={tri}
-              className="max-w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100"
+              className="max-w-full rounded-lg border border-slate-300 bg-white px-2 py-1 text-sm text-slate-900 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100"
               onChange={(event) => {
                 const valeur = event.target.value
                 if (
@@ -439,6 +251,210 @@ export function OngletBoiteAIdees({
               <option value="votes">Plus soutenues</option>
             </select>
           </label>
+          <button
+            type="button"
+            aria-expanded={filtresOuverts}
+            aria-controls="filtres-idees"
+            onClick={() => setFiltresOuverts((ouverts) => !ouverts)}
+            className="ml-auto rounded-lg border border-cyan-700 px-2.5 py-1 text-sm font-semibold text-cyan-800 dark:border-cyan-300 dark:text-cyan-100 sm:ml-0"
+          >
+            Filtres <span aria-hidden="true">{filtresOuverts ? '▴' : '▾'}</span>
+          </button>
+        </div>
+        <div
+          id="filtres-idees"
+          hidden={!filtresOuverts}
+          className="space-y-2 border-t border-slate-200 pt-2 dark:border-slate-600"
+        >
+          <label className="block space-y-1">
+            <span className="text-sm font-semibold max-md:sr-only md:text-sm">
+              Rechercher une idée
+            </span>
+            <input
+              type="search"
+              aria-label="Rechercher dans le titre et la description"
+              placeholder="Rechercher dans le titre et la description…"
+              value={recherche}
+              onChange={(event) => setRecherche(event.target.value)}
+              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-900 focus:border-cyan-600 focus:outline-none dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100"
+            />
+          </label>
+          <div className="grid gap-2 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,2fr)] md:gap-4">
+            <div className="min-w-0 space-y-1">
+              <p className="text-sm font-semibold md:text-sm">Statut</p>
+              <div
+                aria-label="Filtrer les idées par statut"
+                role="group"
+                className="flex flex-wrap gap-1.5"
+              >
+                {filtres.map(({ valeur, libelle }) => (
+                  <button
+                    key={valeur}
+                    type="button"
+                    aria-pressed={filtre === valeur}
+                    onClick={() => setFiltre(valeur)}
+                    className={`rounded-lg px-2.5 py-1 text-left text-sm ${filtre === valeur ? 'bg-cyan-800 font-semibold text-white dark:bg-cyan-700' : 'border border-cyan-700 text-cyan-800 dark:border-cyan-300 dark:text-cyan-100'}`}
+                  >
+                    {libelle}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="min-w-0 space-y-1 border-t border-slate-200 pt-2 dark:border-slate-600 md:border-l md:border-t-0 md:pl-4 md:pt-0">
+              <p className="text-sm font-semibold md:text-sm">Participation</p>
+              <div
+                aria-label="Filtrer les idées par participation"
+                role="group"
+                className="flex flex-wrap gap-1.5"
+              >
+                {participations.map(({ valeur, libelle }) => (
+                  <button
+                    key={valeur}
+                    type="button"
+                    aria-pressed={participation === valeur}
+                    onClick={() => setParticipation(valeur)}
+                    className={`rounded-lg px-2.5 py-1 text-left text-sm ${participation === valeur ? 'bg-cyan-800 font-semibold text-white dark:bg-cyan-700' : 'border border-cyan-700 text-cyan-800 dark:border-cyan-300 dark:text-cyan-100'}`}
+                  >
+                    {libelle}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="min-w-0 space-y-1.5 border-t border-slate-200 pt-2 dark:border-slate-600 md:border-l md:border-t-0 md:pl-4 md:pt-0">
+              <p className="text-sm font-semibold md:text-sm">
+                Période de proposition
+              </p>
+              {periode && debutActif !== null && finActif !== null ? (
+                <div>
+                  <p aria-live="polite" className="text-sm md:text-sm">
+                    De {libelleMois(debutActif)} à {libelleMois(finActif)}
+                  </p>
+                  <div
+                    aria-label="Nombre d’idées proposées par trimestre, sur tout l’historique"
+                    role="img"
+                    className="mt-1 flex h-8 items-end gap-1 md:h-12"
+                  >
+                    {ideesParTrimestre.map(({ trimestre, nombre }) => (
+                      <span
+                        key={trimestre}
+                        className={`min-w-[3px] flex-1 rounded-t-sm ${trimestre * 3 + 2 >= debutActif && trimestre * 3 <= finActif ? 'bg-cyan-600 dark:bg-cyan-400' : 'bg-slate-300 dark:bg-slate-600'}`}
+                        style={{
+                          height:
+                            maximumTrimestriel > 0 && nombre > 0
+                              ? `${Math.max(6, (nombre / maximumTrimestriel) * 100)}%`
+                              : '0%',
+                        }}
+                        title={`T${(trimestre % 4) + 1} ${Math.floor(trimestre / 4)} : ${nombre} idée(s)`}
+                      />
+                    ))}
+                  </div>
+                  <div
+                    aria-label="Sélectionner les mois de début et de fin"
+                    role="group"
+                    className="relative mt-1 h-7"
+                  >
+                    <span className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-slate-300 dark:bg-slate-600" />
+                    <span
+                      className="absolute top-1/2 h-1 -translate-y-1/2 rounded-full bg-cyan-600"
+                      style={{
+                        left: `${positionDebut}%`,
+                        right: `${100 - positionFin}%`,
+                      }}
+                    />
+                    <input
+                      aria-label="Début de la période"
+                      aria-valuetext={libelleMois(debutActif)}
+                      className="idees-date-range z-20"
+                      style={{ top: debutActif === finActif ? '30%' : '50%' }}
+                      disabled={etendue === 0}
+                      type="range"
+                      step={1}
+                      min={periode.min}
+                      max={periode.max}
+                      value={debutActif}
+                      onChange={(event) => {
+                        setDebut(Math.min(Number(event.target.value), finActif))
+                        setFin(finActif)
+                        setInclureDatesInconnues(false)
+                      }}
+                    />
+                    <input
+                      aria-label="Fin de la période"
+                      aria-valuetext={libelleMois(finActif)}
+                      className="idees-date-range z-10"
+                      style={{ top: debutActif === finActif ? '70%' : '50%' }}
+                      disabled={etendue === 0}
+                      type="range"
+                      step={1}
+                      min={periode.min}
+                      max={periode.max}
+                      value={finActif}
+                      onChange={(event) => {
+                        setDebut(debutActif)
+                        setFin(Math.max(Number(event.target.value), debutActif))
+                        setInclureDatesInconnues(false)
+                      }}
+                    />
+                  </div>
+                  <div className="mt-1 flex justify-between gap-2 text-slate-600 dark:text-slate-300">
+                    <p className="text-xs md:text-xs">
+                      {libelleMois(periode.min)}
+                    </p>
+                    <p className="text-xs md:text-xs">
+                      {libelleMois(periode.max)}
+                    </p>
+                  </div>
+                </div>
+              ) : (
+                <p className="text-sm">Aucune idée avec une date valide.</p>
+              )}
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  aria-pressed={toutePeriode && inclureDatesInconnues}
+                  className={`rounded-lg border px-2.5 py-1 text-sm ${toutePeriode && inclureDatesInconnues ? 'border-cyan-800 bg-cyan-800 text-white dark:border-cyan-700 dark:bg-cyan-700' : 'border-cyan-700 text-cyan-800 dark:border-cyan-300 dark:text-cyan-100'}`}
+                  onClick={() => {
+                    setDebut(null)
+                    setFin(null)
+                    setInclureDatesInconnues(true)
+                  }}
+                >
+                  Tout l’historique
+                </button>
+                <button
+                  type="button"
+                  disabled={!periode}
+                  aria-pressed={
+                    debutActif === moisCourant - 11 &&
+                    finActif === moisCourant &&
+                    !inclureDatesInconnues
+                  }
+                  className={`rounded-lg border px-2.5 py-1 text-sm disabled:opacity-60 ${debutActif === moisCourant - 11 && finActif === moisCourant && !inclureDatesInconnues ? 'border-cyan-800 bg-cyan-800 text-white dark:border-cyan-700 dark:bg-cyan-700' : 'border-cyan-700 text-cyan-800 dark:border-cyan-300 dark:text-cyan-100'}`}
+                  onClick={() => {
+                    setDebut(moisCourant - 11)
+                    setFin(moisCourant)
+                    setInclureDatesInconnues(false)
+                  }}
+                >
+                  12 derniers mois
+                </button>
+              </div>
+              {moisElements.includes(null) && (
+                <label className="mt-2 flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
+                  <input
+                    type="checkbox"
+                    checked={toutePeriode && inclureDatesInconnues}
+                    disabled={!toutePeriode}
+                    onChange={(event) =>
+                      setInclureDatesInconnues(event.target.checked)
+                    }
+                  />
+                  Inclure les idées sans date valide (tout l’historique
+                  uniquement)
+                </label>
+              )}
+            </div>
+          </div>
         </div>
       </section>
       {elementsAffiches.length === 0 && (
