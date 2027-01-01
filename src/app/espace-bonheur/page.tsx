@@ -145,56 +145,73 @@ export default async function Administration({
           Les avis et messages masqués ou bloqués ne nécessitent pas forcément
           une action.
         </p>
-        <nav
-          aria-label="Rubriques de l’administration"
-          className="flex items-stretch gap-1 sm:gap-2 lg:gap-6"
-        >
-          <div className="flex min-w-0 gap-1 sm:gap-2">
-            {onglets.map(({ valeur, libelle }) => (
-              <Link
-                key={valeur}
-                href={`/espace-bonheur?onglet=${valeur}`}
-                scroll={false}
-                aria-current={onglet === valeur ? 'page' : undefined}
-                className={`flex min-w-0 items-center justify-center rounded-lg px-2 py-2 text-center text-sm font-semibold sm:px-4 md:text-base ${onglet === valeur ? 'bg-cyan-800 text-white dark:bg-cyan-700' : 'border border-cyan-700 text-cyan-800 dark:border-cyan-300 dark:text-cyan-100'}`}
-              >
-                {libelle}
-              </Link>
-            ))}
-          </div>
-          {onglet && (
-            <Link
-              href="/espace-bonheur"
-              scroll={false}
-              title="Fermer la rubrique"
-              className="ml-auto flex shrink-0 items-center gap-1 rounded-lg border border-slate-400 px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-500 dark:text-slate-200 dark:hover:bg-slate-700 md:text-base lg:px-4"
-            >
-              <span aria-hidden="true">✕</span>
-              <span className="sr-only lg:not-sr-only">Fermer la rubrique</span>
-            </Link>
+        <div>
+          <nav
+            aria-label="Rubriques de l’administration"
+            className="flex items-stretch"
+          >
+            <div className="flex min-w-0">
+              {onglets.map(({ valeur, libelle }) => (
+                <Link
+                  key={valeur}
+                  href={`/espace-bonheur?onglet=${valeur}`}
+                  scroll={false}
+                  aria-current={onglet === valeur ? 'page' : undefined}
+                  className={`-mr-px flex min-w-0 items-center justify-center rounded-t-xl border px-2 py-2 text-center text-sm font-semibold sm:px-4 md:text-base ${
+                    onglet === valeur
+                      ? 'border-t-[3px] border-slate-300 border-b-transparent border-t-cyan-600 bg-white text-cyan-900 dark:border-cyan-800 dark:border-b-transparent dark:border-t-cyan-300 dark:bg-cyan-900/40 dark:text-white'
+                      : 'border-slate-300 bg-slate-200 text-slate-600 hover:bg-slate-100 dark:border-cyan-800 dark:bg-slate-900/40 dark:text-slate-300 dark:hover:bg-cyan-900/20'
+                  }`}
+                >
+                  {libelle}
+                </Link>
+              ))}
+            </div>
+            <div className="flex flex-1 items-center justify-end border-b border-slate-300 pb-1 pl-2 dark:border-cyan-800">
+              {onglet && (
+                <Link
+                  href="/espace-bonheur"
+                  scroll={false}
+                  title="Fermer la rubrique"
+                  className="flex shrink-0 items-center gap-1 rounded-lg border border-slate-400 px-3 py-1.5 text-sm font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-500 dark:text-slate-200 dark:hover:bg-slate-700 lg:px-4"
+                >
+                  <span aria-hidden="true">✕</span>
+                  <span className="sr-only lg:not-sr-only">
+                    Fermer la rubrique
+                  </span>
+                </Link>
+              )}
+            </div>
+          </nav>
+          {!onglet && (
+            <div className="border border-t-0 border-slate-300 bg-white px-5 py-4 shadow-lg dark:border-cyan-800 dark:bg-cyan-900/40">
+              <p className="!mb-0 text-center text-sm text-slate-600 dark:text-slate-300 md:text-sm">
+                Choisis une rubrique pour afficher son contenu.
+              </p>
+            </div>
           )}
-        </nav>
-        {onglet === 'avis-site' && moderation && (
-          <OngletAvisDuSite
-            moisCourant={moisParis(new Date())}
-            filtre={filtre}
-            elements={moderation.elements}
-          />
-        )}
-        {onglet === 'avis-euc' && moderation && (
-          <OngletMessagesEucGame
-            moisCourant={moisParisMessagesEuc(new Date())}
-            filtre={filtre}
-            elements={moderation.elements}
-          />
-        )}
-        {onglet === 'idees' && moderation && (
-          <OngletBoiteAIdees
-            moisCourant={moisParisIdees(new Date())}
-            filtre={filtre}
-            elements={moderation.elements}
-          />
-        )}
+          {onglet === 'avis-site' && moderation && (
+            <OngletAvisDuSite
+              moisCourant={moisParis(new Date())}
+              filtre={filtre}
+              elements={moderation.elements}
+            />
+          )}
+          {onglet === 'avis-euc' && moderation && (
+            <OngletMessagesEucGame
+              moisCourant={moisParisMessagesEuc(new Date())}
+              filtre={filtre}
+              elements={moderation.elements}
+            />
+          )}
+          {onglet === 'idees' && moderation && (
+            <OngletBoiteAIdees
+              moisCourant={moisParisIdees(new Date())}
+              filtre={filtre}
+              elements={moderation.elements}
+            />
+          )}
+        </div>
       </section>
     </section>
   )

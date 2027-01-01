@@ -216,7 +216,7 @@ export function OngletBoiteAIdees({
     { valeur: 'sans-vote', libelle: 'Sans vote' },
   ]
   return (
-    <section className="space-y-4 rounded-2xl border border-gray-100 bg-white p-5 shadow-lg dark:border-cyan-800 dark:bg-cyan-900/40 sm:p-6">
+    <section className="space-y-4 rounded-b-2xl border border-t-0 border-slate-300 bg-white p-4 shadow-lg dark:border-cyan-800 dark:bg-cyan-900/40">
       <h2 className="!mb-0 !text-xl font-semibold">Boîte à idées</h2>
       <p>
         Parcours&nbsp;: En attente → Publiée → Réalisée. À chaque étape,
