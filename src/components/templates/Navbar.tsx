@@ -508,7 +508,7 @@ export function Top() {
                     : undefined
                 }
                 onClick={() => setIsMenuOpen(false)}
-                className={`flex min-h-11 w-full items-center justify-between rounded-xl px-3 text-left text-base font-semibold text-white transition-all duration-150 hover:translate-x-0.5 hover:bg-text-link/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-text-link dark:hover:bg-orange-600/20 dark:focus-visible:outline-orange-600 motion-reduce:transform-none motion-reduce:transition-none ${
+                className={`flex min-h-10 w-full items-center justify-between rounded-xl px-3 text-left text-base font-semibold text-white transition-all duration-150 hover:translate-x-0.5 hover:bg-text-link/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-text-link dark:hover:bg-orange-600/20 dark:focus-visible:outline-orange-600 motion-reduce:transform-none motion-reduce:transition-none ${
                   active
                     ? 'border-l-2 border-text-link dark:border-orange-600'
                     : ''
@@ -535,7 +535,7 @@ export function Top() {
                             if (hash) setCurrentHash(hash)
                             setIsMenuOpen(false)
                           }}
-                          className={`flex min-h-10 items-center rounded-r-lg border-l-2 px-3 py-1 text-[0.9375rem] leading-[1.2] text-white transition-all duration-150 ease-out hover:translate-x-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-text-link dark:focus-visible:outline-orange-600 motion-reduce:transform-none motion-reduce:transition-none ${
+                          className={`flex min-h-9 items-center rounded-r-lg border-l-2 px-3 py-0 text-[0.9375rem] leading-normal text-white transition-all duration-150 ease-out hover:translate-x-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-text-link dark:focus-visible:outline-orange-600 motion-reduce:transform-none motion-reduce:transition-none ${
                             itemActive
                               ? 'border-text-link font-semibold hover:bg-text-link/10 dark:border-orange-600 dark:hover:bg-orange-600/20'
                               : 'border-transparent hover:border-text-link hover:bg-text-link/10 dark:hover:border-orange-600 dark:hover:bg-orange-600/20'
